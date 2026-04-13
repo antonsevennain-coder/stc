@@ -1,0 +1,17 @@
+ALTER TABLE patients ADD COLUMN IF NOT EXISTS diagnosis_detail TEXT;
+ALTER TABLE patients ADD COLUMN IF NOT EXISTS secondary_diagnosis TEXT;
+ALTER TABLE patients ADD COLUMN IF NOT EXISTS room_unit TEXT;
+ALTER TABLE patients ADD COLUMN IF NOT EXISTS attending_physician TEXT;
+ALTER TABLE patients ADD COLUMN IF NOT EXISTS caregiver_name TEXT;
+ALTER TABLE patients ADD COLUMN IF NOT EXISTS caregiver_phone TEXT;
+ALTER TABLE patients ADD COLUMN IF NOT EXISTS allergies TEXT;
+ALTER TABLE patients ADD COLUMN IF NOT EXISTS functional_status TEXT;
+ALTER TABLE patients ADD COLUMN IF NOT EXISTS discharge_condition TEXT;
+ALTER TABLE patients ADD COLUMN IF NOT EXISTS follow_up_facility TEXT;
+ALTER TABLE patients ADD COLUMN IF NOT EXISTS transport_plan TEXT;
+ALTER TABLE patients ADD COLUMN IF NOT EXISTS care_plan TEXT;
+ALTER TABLE patients ADD COLUMN IF NOT EXISTS follow_up_notes TEXT;
+ALTER TABLE patients ADD COLUMN IF NOT EXISTS comorbidities TEXT;
+ALTER TABLE patients ADD COLUMN IF NOT EXISTS procedures TEXT;
+ALTER TABLE patients ADD COLUMN IF NOT EXISTS discharge_checklist TEXT;
+ALTER TABLE patients ADD COLUMN IF NOT EXISTS education_checklist TEXT;

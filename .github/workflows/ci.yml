@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  pull_request:
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    env:
+      PORT: 4301
+      DB_FILE: ./backend/data/ci.sqlite
+      JWT_SECRET: ci-super-secret-2026
+      AUTH_TOKEN_TTL: 8h
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            backend/package-lock.json
+            Frontend/package-lock.json
+
+      - name: Install backend dependencies
+        run: npm --prefix backend install
+
+      - name: Run backend migrations
+        run: npm --prefix backend run migrate
+
+      - name: Run backend tests
+        run: npm --prefix backend test
+
+      - name: Install frontend dependencies
+        run: npm --prefix Frontend install
+
+      - name: Run frontend integration tests
+        run: npm --prefix Frontend test
+
+      - name: Build frontend
+        run: npm --prefix Frontend run build

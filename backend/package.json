@@ -1,0 +1,29 @@
+{
+  "name": "stc-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "db:up": "docker compose -f ..\\docker-compose.yml up -d postgres",
+    "db:down": "docker compose -f ..\\docker-compose.yml down",
+    "db:logs": "docker compose -f ..\\docker-compose.yml logs -f postgres",
+    "dev": "node --watch src/server.js",
+    "password:hash": "node src/scripts/hashPassword.js",
+    "start": "node src/server.js",
+    "migrate": "node src/db/migrate.js",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.5.0",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "pg": "^8.14.1",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "pg-mem": "^3.0.5",
+    "supertest": "^7.1.0",
+    "vitest": "^3.1.3"
+  }
+}

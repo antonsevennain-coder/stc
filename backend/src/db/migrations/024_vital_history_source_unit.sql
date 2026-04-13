@@ -1,0 +1,1 @@
+ALTER TABLE vital_history ADD COLUMN IF NOT EXISTS source_unit TEXT;

@@ -1,0 +1,46 @@
+{
+  "name": "stc-system",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "cap:sync": "npx cap sync android",
+    "cap:copy": "npx cap copy android",
+    "cap:add:android": "npx cap add android",
+    "android:sync": "npm run build && npx cap sync android",
+    "android:open": "npx cap open android",
+    "android:apk:debug": "npm run build && npx cap sync android && cd android && gradlew.bat assembleDebug",
+    "android:apk:pasien:debug": "npm run build && npx cap sync android && cd android && gradlew.bat assemblePasienDebug",
+    "android:apk:kader:debug": "npm run build && npx cap sync android && cd android && gradlew.bat assembleKaderDebug",
+    "android:apk:release": "npm run build && npx cap sync android && cd android && gradlew.bat assembleRelease",
+    "android:apk:pasien:release": "npm run build && npx cap sync android && cd android && gradlew.bat assemblePasienRelease",
+    "android:apk:kader:release": "npm run build && npx cap sync android && cd android && gradlew.bat assembleKaderRelease",
+    "android:aab:release": "npm run build && npx cap sync android && cd android && gradlew.bat bundleRelease",
+    "android:aab:pasien:release": "npm run build && npx cap sync android && cd android && gradlew.bat bundlePasienRelease",
+    "android:aab:kader:release": "npm run build && npx cap sync android && cd android && gradlew.bat bundleKaderRelease"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.3.0",
+    "@capacitor/app": "^8.1.0",
+    "@capacitor/core": "^8.3.0",
+    "@capacitor/keyboard": "^8.0.3",
+    "lucide-react": "^0.468.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.3.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17",
+    "vite": "^6.0.5",
+    "vitest": "^3.1.3"
+  }
+}

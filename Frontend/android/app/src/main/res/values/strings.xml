@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">STC System</string>
+    <string name="title_activity_main">STC System</string>
+    <string name="package_name">id.subangtransisicare.stc</string>
+    <string name="custom_url_scheme">id.subangtransisicare.stc</string>
+</resources>

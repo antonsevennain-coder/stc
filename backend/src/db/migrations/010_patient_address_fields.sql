@@ -1,0 +1,5 @@
+ALTER TABLE patients ADD COLUMN IF NOT EXISTS address_line TEXT;
+ALTER TABLE patients ADD COLUMN IF NOT EXISTS address_village TEXT;
+ALTER TABLE patients ADD COLUMN IF NOT EXISTS address_district TEXT;
+ALTER TABLE patients ADD COLUMN IF NOT EXISTS address_city TEXT;
+ALTER TABLE patients ADD COLUMN IF NOT EXISTS address_postal_code TEXT;

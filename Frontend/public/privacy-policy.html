@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Kebijakan Privasi - Subang Transisi Care</title>
+    <meta
+      name="description"
+      content="Kebijakan Privasi Subang Transisi Care untuk kepatuhan Google Play Store kategori kesehatan dan Undang-Undang Pelindungan Data Pribadi Indonesia."
+    />
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #eef6f6;
+        --panel: rgba(255, 255, 255, 0.88);
+        --panel-strong: #ffffff;
+        --text: #16323a;
+        --muted: #4e6972;
+        --accent: #0f766e;
+        --accent-soft: #dff5f2;
+        --border: rgba(15, 118, 110, 0.16);
+        --shadow: 0 24px 60px rgba(15, 23, 42, 0.12);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Segoe UI", "Noto Sans", sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(circle at top left, rgba(20, 184, 166, 0.16), transparent 32%),
+          radial-gradient(circle at top right, rgba(14, 165, 233, 0.12), transparent 24%),
+          linear-gradient(180deg, #f8fbfb 0%, var(--bg) 100%);
+        line-height: 1.7;
+      }
+
+      a {
+        color: var(--accent);
+      }
+
+      .shell {
+        width: min(1100px, calc(100% - 32px));
+        margin: 0 auto;
+        padding: 32px 0 56px;
+      }
+
+      .hero {
+        position: relative;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.42);
+        border-radius: 32px;
+        padding: 32px;
+        background:
+          linear-gradient(135deg, rgba(13, 148, 136, 0.96), rgba(8, 145, 178, 0.92)),
+          #0f766e;
+        color: #f8fffe;
+        box-shadow: var(--shadow);
+      }
+
+      .hero::after {
+        content: "";
+        position: absolute;
+        inset: auto -40px -60px auto;
+        width: 220px;
+        height: 220px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.08);
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 14px;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.08);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+      }
+
+      .hero h1 {
+        max-width: 760px;
+        margin: 18px 0 10px;
+        font-size: clamp(2rem, 5vw, 3.4rem);
+        line-height: 1.05;
+      }
+
+      .hero p {
+        max-width: 780px;
+        margin: 0;
+        color: rgba(248, 255, 254, 0.9);
+        font-size: 1rem;
+      }
+
+      .hero-meta {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 14px;
+        margin-top: 24px;
+      }
+
+      .hero-meta div {
+        padding: 16px 18px;
+        border-radius: 22px;
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+      }
+
+      .hero-meta strong {
+        display: block;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        color: rgba(240, 253, 250, 0.78);
+      }
+
+      .hero-meta span {
+        display: block;
+        margin-top: 6px;
+        font-weight: 700;
+      }
+
+      .layout {
+        display: grid;
+        grid-template-columns: 280px minmax(0, 1fr);
+        gap: 24px;
+        margin-top: 26px;
+      }
+
+      .toc,
+      .content,
+      .notice,
+      .contact-box {
+        border: 1px solid var(--border);
+        border-radius: 28px;
+        background: var(--panel);
+        backdrop-filter: blur(18px);
+        box-shadow: var(--shadow);
+      }
+
+      .toc {
+        position: sticky;
+        top: 24px;
+        align-self: start;
+        padding: 24px;
+      }
+
+      .toc h2,
+      .content h2,
+      .contact-box h2 {
+        margin: 0 0 12px;
+        font-size: 1.1rem;
+      }
+
+      .toc ol {
+        margin: 0;
+        padding-left: 18px;
+        color: var(--muted);
+      }
+
+      .toc li + li {
+        margin-top: 10px;
+      }
+
+      .toc a {
+        text-decoration: none;
+      }
+
+      .content {
+        padding: 30px;
+      }
+
+      .content section + section {
+        margin-top: 32px;
+        padding-top: 28px;
+        border-top: 1px solid rgba(15, 118, 110, 0.12);
+      }
+
+      .content h2 {
+        font-size: 1.45rem;
+      }
+
+      .content p,
+      .content li {
+        color: var(--muted);
+      }
+
+      .content ul,
+      .content ol {
+        padding-left: 20px;
+      }
+
+      .content li + li {
+        margin-top: 8px;
+      }
+
+      .notice {
+        margin: 24px 0;
+        padding: 20px 22px;
+        background: linear-gradient(180deg, #f6fffd 0%, var(--accent-soft) 100%);
+      }
+
+      .notice strong {
+        display: block;
+        margin-bottom: 6px;
+        color: #0f5e59;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 14px;
+      }
+
+      .card {
+        padding: 18px;
+        border-radius: 22px;
+        background: var(--panel-strong);
+        border: 1px solid rgba(15, 118, 110, 0.12);
+      }
+
+      .card strong {
+        display: block;
+        margin-bottom: 8px;
+      }
+
+      .contact-box {
+        margin-top: 26px;
+        padding: 26px;
+      }
+
+      .contact-box p,
+      .footer p {
+        color: var(--muted);
+      }
+
+      .footer {
+        margin-top: 20px;
+        text-align: center;
+        font-size: 0.95rem;
+      }
+
+      code {
+        padding: 2px 6px;
+        border-radius: 8px;
+        background: rgba(15, 118, 110, 0.08);
+        color: #0f5e59;
+      }
+
+      @media (max-width: 920px) {
+        .layout {
+          grid-template-columns: 1fr;
+        }
+
+        .toc {
+          position: static;
+        }
+
+        .hero,
+        .content,
+        .toc,
+        .contact-box {
+          border-radius: 24px;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .shell {
+          width: min(100% - 20px, 1100px);
+          padding-top: 18px;
+        }
+
+        .hero,
+        .content,
+        .toc,
+        .contact-box {
+          padding: 22px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="hero">
+        <div class="eyebrow">Subang Transisi Care • Kebijakan Privasi</div>
+        <h1>Kebijakan Privasi untuk aplikasi kesehatan dan koordinasi layanan transisi pasien.</h1>
+        <p>
+          Dokumen ini dirancang untuk mendukung kepatuhan publikasi aplikasi kategori medis/kesehatan,
+          sekaligus mengadopsi prinsip-prinsip utama Undang-Undang Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi
+          di Indonesia.
+        </p>
+        <div class="hero-meta">
+          <div>
+            <strong>Versi</strong>
+            <span>1.0</span>
+          </div>
+          <div>
+            <strong>Tanggal Berlaku</strong>
+            <span>12 April 2026</span>
+          </div>
+          <div>
+            <strong>Cakupan</strong>
+            <span>Web, Android, modul tenaga kesehatan, kader, dan pasien</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="layout">
+        <aside class="toc" aria-label="Daftar isi kebijakan privasi">
+          <h2>Daftar Isi</h2>
+          <ol>
+            <li><a href="#ringkasan">Ringkasan Komitmen</a></li>
+            <li><a href="#cakupan">Ruang Lingkup</a></li>
+            <li><a href="#data">Data yang Diproses</a></li>
+            <li><a href="#tujuan">Tujuan dan Dasar Pemrosesan</a></li>
+            <li><a href="#penggunaan-kesehatan">Kewajiban Khusus Aplikasi Kesehatan</a></li>
+            <li><a href="#berbagi">Pembagian dan Akses Data</a></li>
+            <li><a href="#retensi">Retensi Data</a></li>
+            <li><a href="#keamanan">Keamanan Data</a></li>
+            <li><a href="#hak">Hak Subjek Data</a></li>
+            <li><a href="#anak">Data Anak dan Pendamping</a></li>
+            <li><a href="#lintas-negara">Transfer Lintas Negara</a></li>
+            <li><a href="#perubahan">Perubahan Kebijakan</a></li>
+            <li><a href="#kontak">Kontak Privasi</a></li>
+          </ol>
+        </aside>
+
+        <article class="content">
+          <section id="ringkasan">
+            <h2>Ringkasan Komitmen</h2>
+            <p>
+              Subang Transisi Care (STC) memproses data pribadi dan data kesehatan untuk mendukung transisi perawatan pasien,
+              koordinasi klinis antar fasilitas layanan kesehatan, pemantauan pasien, kunjungan kader, dan tindak lanjut Puskesmas.
+              Kami menerapkan prinsip pembatasan tujuan, minimalisasi data, keamanan, akuntabilitas, dan hak subjek data.
+            </p>
+            <div class="notice">
+              <strong>Poin penting</strong>
+              Kami tidak menjual data kesehatan pribadi, tidak menggunakan data kesehatan untuk periklanan yang dipersonalisasi,
+              dan membatasi akses data hanya kepada pihak yang memiliki kebutuhan layanan, operasional, keamanan, atau kewajiban hukum yang sah.
+            </div>
+          </section>
+
+          <section id="cakupan">
+            <h2>Ruang Lingkup</h2>
+            <p>Kebijakan ini berlaku untuk:</p>
+            <ul>
+              <li>Aplikasi web STC yang dapat diakses melalui browser.</li>
+              <li>Aplikasi Android STC Kader dan MySTC Pasien.</li>
+              <li>Fitur login, dashboard klinis, notifikasi, pemantauan terapi, self-check, evaluasi CDSS, rujukan, dan log integrasi.</li>
+              <li>Pengguna dengan peran pasien, keluarga/pendamping, kader, petugas Puskesmas, petugas RS, admin, dan pihak berwenang yang sah.</li>
+            </ul>
+          </section>
+
+          <section id="data">
+            <h2>Data yang Diproses</h2>
+            <div class="grid">
+              <div class="card">
+                <strong>Data identitas dan akun</strong>
+                <p>Nama, username, peran pengguna, nama unit/fasilitas, status akun, dan metadata autentikasi.</p>
+              </div>
+              <div class="card">
+                <strong>Data kesehatan</strong>
+                <p>Diagnosis, obat, tekanan darah, gula darah, berat badan, gejala, tindak lanjut, status workflow, dan catatan klinis.</p>
+              </div>
+              <div class="card">
+                <strong>Data layanan dan koordinasi</strong>
+                <p>Assignment kader, notifikasi, log sinkronisasi, status alert, status kunjungan, dan riwayat intervensi.</p>
+              </div>
+              <div class="card">
+                <strong>Data teknis terbatas</strong>
+                <p>Token sesi, status koneksi, cap waktu, dan informasi perangkat/aplikasi yang diperlukan untuk keamanan serta operasional.</p>
+              </div>
+            </div>
+            <p>
+              Data kesehatan termasuk kategori data pribadi yang bersifat spesifik/sensitif. Karena itu, pemrosesannya tunduk pada kontrol akses yang lebih ketat,
+              pembatasan penggunaan, dan perlindungan tambahan sesuai prinsip aplikasi kesehatan dan UU PDP.
+            </p>
+          </section>
+
+          <section id="tujuan">
+            <h2>Tujuan dan Dasar Pemrosesan</h2>
+            <p>Data diproses untuk tujuan berikut:</p>
+            <ul>
+              <li>mengautentikasi pengguna dan mengelola akses berbasis peran;</li>
+              <li>mengoordinasikan transisi pasien dari RS ke Puskesmas, kader, dan pasien/keluarga;</li>
+              <li>mendukung monitoring klinis, self-check, evaluasi risiko, notifikasi, dan tindak lanjut kesehatan;</li>
+              <li>memenuhi kewajiban dokumentasi, audit, mutu layanan, serta keamanan sistem;</li>
+              <li>memenuhi kewajiban hukum, permintaan regulator, atau penanganan insiden keamanan dan keselamatan pasien.</li>
+            </ul>
+            <p>Dasar pemrosesan dapat meliputi satu atau lebih dari hal berikut:</p>
+            <ul>
+              <li>persetujuan yang sah dari subjek data atau pendamping yang berwenang;</li>
+              <li>pelaksanaan layanan kesehatan atau pengelolaan perawatan pasien;</li>
+              <li>pemenuhan kewajiban hukum dan regulasi yang berlaku;</li>
+              <li>kepentingan vital subjek data dalam konteks keselamatan atau kontinuitas layanan;</li>
+              <li>kepentingan yang sah dan proporsional untuk keamanan, audit, serta peningkatan keandalan layanan kesehatan digital.</li>
+            </ul>
+          </section>
+
+          <section id="penggunaan-kesehatan">
+            <h2>Kewajiban Khusus Aplikasi Kesehatan</h2>
+            <p>Untuk memenuhi kewajiban khusus aplikasi kesehatan/medis, STC menerapkan kebijakan tambahan berikut:</p>
+            <ul>
+              <li>data kesehatan hanya digunakan untuk fungsi layanan kesehatan, koordinasi perawatan, keselamatan pasien, dan operasional pendukung yang relevan;</li>
+              <li>data kesehatan tidak dijual kepada pihak ketiga;</li>
+              <li>data kesehatan tidak dipakai untuk periklanan yang dipersonalisasi atau profil komersial;</li>
+              <li>pengumpulan data dibatasi pada yang relevan dan diperlukan untuk fitur aplikasi;</li>
+              <li>akses oleh staf internal maupun mitra dibatasi berdasarkan kebutuhan minimum, otorisasi, dan tanggung jawab layanan;</li>
+              <li>pengguna dapat meminta penjelasan atas pemrosesan, koreksi, pembaruan, atau penghapusan sesuai batas hukum yang berlaku.</li>
+            </ul>
+            <div class="notice">
+              <strong>Batas penggunaan medis</strong>
+              STC adalah alat pendukung koordinasi layanan dan monitoring. Aplikasi ini tidak dimaksudkan sebagai pengganti penilaian profesional tenaga kesehatan,
+              dan tidak ditujukan untuk keadaan gawat darurat. Dalam kondisi darurat, pengguna harus segera menghubungi fasilitas kesehatan atau layanan darurat setempat.
+            </div>
+          </section>
+
+          <section id="berbagi">
+            <h2>Pembagian dan Akses Data</h2>
+            <p>Data dapat diakses atau dibagikan secara terbatas kepada:</p>
+            <ul>
+              <li>tenaga kesehatan dan petugas yang berwenang di RS, Puskesmas, kader, atau unit layanan yang terlibat dalam perawatan pasien;</li>
+              <li>penyedia infrastruktur atau pemroses data yang mendukung hosting, keamanan, logging, atau integrasi teknis, dengan kewajiban kerahasiaan yang sesuai;</li>
+              <li>otoritas pemerintah, regulator, aparat penegak hukum, atau lembaga yang berwenang bila diwajibkan oleh hukum atau proses yang sah;</li>
+              <li>pihak lain yang memperoleh persetujuan eksplisit dari subjek data atau dasar hukum lain yang sah.</li>
+            </ul>
+            <p>
+              Kami berupaya memastikan setiap penerima data terikat pada kewajiban pelindungan data, pembatasan tujuan, dan pengamanan yang memadai.
+            </p>
+          </section>
+
+          <section id="retensi">
+            <h2>Retensi Data</h2>
+            <p>
+              Data disimpan selama diperlukan untuk menyediakan layanan, mempertahankan rekam operasional dan klinis, memenuhi kewajiban hukum,
+              menyelesaikan sengketa, melaksanakan audit, atau menegakkan kebijakan keamanan. Setelah masa retensi berakhir, data akan dihapus,
+              dianonimkan, atau diarsipkan sesuai dasar hukum dan kebutuhan tata kelola yang sah.
+            </p>
+            <p>
+              Masa retensi spesifik dapat berbeda menurut jenis data, peran pengguna, kewajiban institusi kesehatan, serta kebijakan internal penyelenggara layanan.
+            </p>
+          </section>
+
+          <section id="keamanan">
+            <h2>Keamanan Data</h2>
+            <p>Kami menerapkan langkah-langkah perlindungan teknis dan organisatoris, termasuk namun tidak terbatas pada:</p>
+            <ul>
+              <li>kontrol akses berbasis peran;</li>
+              <li>manajemen sesi dan autentikasi;</li>
+              <li>pencatatan aktivitas dan audit log;</li>
+              <li>perlindungan transmisi data dan pengamanan lingkungan aplikasi;</li>
+              <li>pembatasan akses internal, prinsip need-to-know, dan pemantauan insiden.</li>
+            </ul>
+            <p>
+              Meskipun demikian, tidak ada sistem digital yang dapat menjamin keamanan absolut. Karena itu, pengguna juga diharapkan menjaga kerahasiaan kredensial,
+              menggunakan perangkat yang aman, dan segera melapor bila menduga terjadi penyalahgunaan akun atau kebocoran data.
+            </p>
+          </section>
+
+          <section id="hak">
+            <h2>Hak Subjek Data Berdasarkan UU PDP</h2>
+            <p>Sesuai hukum yang berlaku, subjek data dapat memiliki hak untuk:</p>
+            <ul>
+              <li>memperoleh informasi tentang identitas pengendali data, tujuan pemrosesan, dan dasar hukum pemrosesan;</li>
+              <li>mengakses dan memperoleh salinan data pribadi dalam batas yang diperbolehkan;</li>
+              <li>melengkapi, memperbarui, atau memperbaiki data pribadi yang tidak akurat;</li>
+              <li>menarik persetujuan, sejauh pemrosesan didasarkan pada persetujuan dan tidak bertentangan dengan kewajiban hukum atau layanan inti;</li>
+              <li>mengakhiri pemrosesan, menghapus, atau memusnahkan data pribadi sesuai syarat hukum yang berlaku;</li>
+              <li>mengajukan keberatan, pembatasan pemrosesan, atau pengaduan kepada pengendali data dan otoritas yang berwenang.</li>
+            </ul>
+            <p>
+              Permintaan dapat ditolak atau dibatasi jika data masih diperlukan untuk keselamatan pasien, kewajiban hukum, dokumentasi medis, audit, penegakan hak,
+              atau kepentingan publik yang sah di bidang kesehatan.
+            </p>
+          </section>
+
+          <section id="anak">
+            <h2>Data Anak dan Pendamping</h2>
+            <p>
+              Bila akun atau layanan digunakan oleh keluarga, wali, atau pendamping pasien, pemrosesan data dilakukan untuk mendukung kontinuitas perawatan pasien.
+              Untuk data anak atau pihak yang memerlukan perwakilan hukum, persetujuan dan tindakan pengelolaan data harus dilakukan oleh orang tua, wali,
+              atau pihak yang sah menurut hukum.
+            </p>
+          </section>
+
+          <section id="lintas-negara">
+            <h2>Transfer Lintas Negara</h2>
+            <p>
+              Apabila infrastruktur teknologi atau penyedia layanan menyebabkan data diproses di luar wilayah Indonesia, pengendali data akan berupaya memastikan
+              adanya tingkat pelindungan yang setara, pengaturan kontraktual yang memadai, atau dasar hukum lain yang sah sesuai ketentuan UU PDP dan regulasi terkait.
+            </p>
+          </section>
+
+          <section id="perubahan">
+            <h2>Perubahan Kebijakan</h2>
+            <p>
+              Kebijakan ini dapat diperbarui dari waktu ke waktu untuk mencerminkan perubahan fitur aplikasi, proses pemrosesan data, kewajiban hukum,
+              atau persyaratan platform distribusi aplikasi. Versi terbaru akan dipublikasikan pada halaman ini dengan tanggal berlaku terbaru.
+            </p>
+          </section>
+
+          <section id="kontak">
+            <h2>Kontak Privasi</h2>
+            <p>
+              Untuk pertanyaan, permintaan hak subjek data, laporan insiden, atau keluhan privasi terkait STC, silakan hubungi penyelenggara layanan kesehatan
+              atau pengendali data yang mengoperasikan deployment aplikasi ini melalui kanal resmi yang dicantumkan pada publikasi aplikasi, situs resmi institusi,
+              atau kontak layanan pasien yang berlaku.
+            </p>
+            <div class="contact-box">
+                <h2>Kontak Resmi</h2>
+                <p><strong>Instansi:</strong> MS for Health [Tim Pengembang STC]</p>
+                <p>
+                  <strong>Email:</strong>
+                  <a href="mailto:admin@stc-subang.tech">admin@stc-subang.tech</a><br />
+                  <a href="mailto:minanton@stc-subang.tech">minanton@stc-subang.tech</a>
+                </p>
+                <p><strong>Alamat:</strong> Belakang RSUD, Jl. Brigjen Katamso No.37, Dangdeur, Kec. Subang, Kabupaten Subang, Jawa Barat 41212</p>
+                <p><strong>Telepon:</strong> <a href="tel:+6285256365693">+62852-5636-5693</a></p>
+            </div>
+          </section>
+        </article>
+      </div>
+
+    </main>
+  </body>
+</html>

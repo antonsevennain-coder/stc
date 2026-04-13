@@ -1,0 +1,13 @@
+{
+  "appId": "id.subangtransisicare.stc",
+  "appName": "STC System",
+  "webDir": "dist",
+  "server": {
+    "cleartext": true
+  },
+  "plugins": {
+    "Keyboard": {
+      "resizeOnFullScreen": true
+    }
+  }
+}
