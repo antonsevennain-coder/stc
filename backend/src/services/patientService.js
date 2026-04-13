@@ -8,7 +8,7 @@ import { publishPatientLiveFeed } from './patientLiveFeedStreamService.js';
 import { publishWorkflowLiveFeed } from './workflowLiveFeedStreamService.js';
 import { getPatientNotificationState, updatePatientNotificationState } from './patientNotificationStateService.js';
 import { addSyncLog, getSyncLogs } from './syncLogService.js';
-import { hashPassword } from './authService.js';
+import { hashPassword } from '../utils/passwordHash.js';
 
 function parseStoredArray(value) {
   if (!value) {

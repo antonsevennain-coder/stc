@@ -1,5 +1,5 @@
 import { config } from '../config.js';
-import { hashPassword } from '../services/authService.js';
+import { hashPassword } from '../utils/passwordHash.js';
 import { getDb } from './client.js';
 
 const workflowStepsSeed = [

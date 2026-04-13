@@ -1,6 +1,6 @@
 import { getDb } from '../db/client.js';
 import { getCanonicalInstitutionName, getInstitutionOptionsByRole } from '../constants/institutions.js';
-import { hashPassword } from './authService.js';
+import { hashPassword } from '../utils/passwordHash.js';
 import { getViewerUnitName } from './accessScopeService.js';
 
 function parseProfileSettings(value) {
