@@ -3,10 +3,7 @@ import jwt from 'jsonwebtoken';
 import { config } from '../config.js';
 import { getCanonicalInstitutionName } from '../constants/institutions.js';
 import { getDb } from '../db/client.js';
-
-function buildPasswordHash(password, salt) {
-  return crypto.scryptSync(password, salt, 64).toString('hex');
-}
+import { hashPassword, verifyPassword } from '../utils/passwordHash.js';
 
 function hashOpaqueToken(token) {
   return crypto.createHash('sha256').update(token).digest('hex');
@@ -107,27 +104,6 @@ function mapUserClaims(user) {
     mustChangePassword: Boolean(user.must_change_password ?? user.mustChangePassword ?? false),
     profileSettings: user.profile_settings ? parseProfileSettings(user.profile_settings) : user.profileSettings ?? null,
   };
-}
-
-export function hashPassword(password) {
-  const salt = crypto.randomBytes(16).toString('hex');
-  return `${salt}:${buildPasswordHash(password, salt)}`;
-}
-
-export function verifyPassword(password, storedHash) {
-  const [salt, hash] = storedHash.split(':');
-  if (!salt || !hash) {
-    return false;
-  }
-
-  const inputBuffer = Buffer.from(buildPasswordHash(password, salt), 'hex');
-  const storedBuffer = Buffer.from(hash, 'hex');
-
-  if (inputBuffer.length !== storedBuffer.length) {
-    return false;
-  }
-
-  return crypto.timingSafeEqual(inputBuffer, storedBuffer);
 }
 
 export async function authenticateCredentials(username, password) {

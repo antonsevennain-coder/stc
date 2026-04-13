@@ -1,4 +1,4 @@
-import { hashPassword } from '../services/authService.js';
+import { hashPassword } from '../utils/passwordHash.js';
 
 const inputPassword = process.argv[2];
 
