@@ -2,9 +2,10 @@ module.exports = {
   apps: [
     {
       name: 'mstc-backend-staging',
-      cwd: '/var/www/mstc-staging/backend',
+      cwd: '/www/wwwroot/mstc-staging/backend',
       script: 'src/server.js',
       interpreter: 'node',
+      env_file: '/www/wwwroot/mstc-staging/backend/.env',
       instances: 1,
       exec_mode: 'fork',
       autorestart: true,
