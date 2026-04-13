@@ -6,6 +6,17 @@ import { seedDatabaseIfNeeded } from './db/seed.js';
 
 const port = config.PORT;
 const startupWarnings = getStartupConfigWarnings();
+const redactedDatabaseUrl = (() => {
+  try {
+    const parsed = new URL(config.DATABASE_URL);
+    if (parsed.password) {
+      parsed.password = '***';
+    }
+    return parsed.toString();
+  } catch {
+    return '[redacted-invalid-database-url]';
+  }
+})();
 
 if (startupWarnings.length > 0) {
   console.warn('Peringatan konfigurasi development lokal:');
@@ -25,7 +36,7 @@ try {
 
   const server = app.listen(port, () => {
     console.log(`STC backend running on http://localhost:${port}`);
-    console.log(`STC database connected to ${config.DATABASE_URL}`);
+    console.log(`STC database connected to ${redactedDatabaseUrl}`);
     console.log(`STC schema active: ${config.DB_SCHEMA}`);
   });
 
@@ -48,7 +59,7 @@ try {
   });
 } catch (error) {
   console.error('Gagal terhubung ke PostgreSQL atau menjalankan migrasi.');
-  console.error(`DATABASE_URL: ${config.DATABASE_URL}`);
+  console.error(`DATABASE_URL: ${redactedDatabaseUrl}`);
   console.error(`DB_SCHEMA: ${config.DB_SCHEMA}`);
   console.error('Jalankan `npm run db:up` dari folder backend atau siapkan PostgreSQL yang setara, lalu ulangi start backend.');
   console.error(error);
