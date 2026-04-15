@@ -2,10 +2,24 @@ apply plugin: 'com.android.application'
 
 def keystoreProperties = new Properties()
 def keystorePropertiesFile = rootProject.file('keystore.properties')
-def hasReleaseSigning = keystorePropertiesFile.exists()
+def readSigningValue = { key, envKey ->
+    if (keystoreProperties.containsKey(key)) {
+        return keystoreProperties[key]
+    }
 
-if (hasReleaseSigning) {
+    return System.getenv(envKey)
+}
+
+if (keystorePropertiesFile.exists()) {
     keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
+}
+
+def releaseStoreFile = readSigningValue('storeFile', 'MSTC_KEYSTORE_FILE')
+def releaseStorePassword = readSigningValue('storePassword', 'MSTC_KEYSTORE_PASSWORD')
+def releaseKeyAlias = readSigningValue('keyAlias', 'MSTC_KEY_ALIAS')
+def releaseKeyPassword = readSigningValue('keyPassword', 'MSTC_KEY_PASSWORD')
+def hasReleaseSigning = [releaseStoreFile, releaseStorePassword, releaseKeyAlias, releaseKeyPassword].every { value ->
+    value != null && String.valueOf(value).trim()
 }
 
 def appVersionCode = (project.findProperty('MSTC_VERSION_CODE') ?: '1').toInteger()
@@ -17,10 +31,10 @@ android {
     signingConfigs {
         release {
             if (hasReleaseSigning) {
-                storeFile file(keystoreProperties['storeFile'])
-                storePassword keystoreProperties['storePassword']
-                keyAlias keystoreProperties['keyAlias']
-                keyPassword keystoreProperties['keyPassword']
+                storeFile rootProject.file(releaseStoreFile)
+                storePassword releaseStorePassword
+                keyAlias releaseKeyAlias
+                keyPassword releaseKeyPassword
             }
         }
     }
@@ -62,7 +76,7 @@ android {
 }
 
 if (!hasReleaseSigning) {
-    logger.lifecycle('keystore.properties tidak ditemukan. Build release akan dibuat tanpa signing config lokal.')
+    logger.lifecycle('Release signing belum lengkap. Sediakan Frontend/android/keystore.properties atau env MSTC_KEYSTORE_FILE, MSTC_KEYSTORE_PASSWORD, MSTC_KEY_ALIAS, dan MSTC_KEY_PASSWORD.')
 }
 
 repositories {
