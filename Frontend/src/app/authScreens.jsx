@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Activity, ShieldAlert } from 'lucide-react';
+import { Activity, Eye, EyeOff, ShieldAlert } from 'lucide-react';
 
 const mobileScrollStyle = {
   WebkitOverflowScrolling: 'touch',
@@ -63,6 +63,45 @@ function scrollFieldIntoView(event) {
       target.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
     }, 180);
   });
+}
+
+function PasswordField({
+  label,
+  value,
+  onChange,
+  onFocus,
+  className,
+  inputClassName,
+  buttonClassName,
+  ...inputProps
+}) {
+  const [isVisible, setIsVisible] = useState(false);
+  const ToggleIcon = isVisible ? EyeOff : Eye;
+
+  return (
+    <div className={className}>
+      <label className="mb-1.5 block text-sm font-semibold text-slate-700">{label}</label>
+      <div className="relative">
+        <input
+          type={isVisible ? 'text' : 'password'}
+          value={value}
+          onChange={onChange}
+          onFocus={onFocus}
+          className={inputClassName}
+          {...inputProps}
+        />
+        <button
+          type="button"
+          onClick={() => setIsVisible((prev) => !prev)}
+          className={buttonClassName}
+          aria-label={isVisible ? `Sembunyikan ${label}` : `Lihat ${label}`}
+          aria-pressed={isVisible}
+        >
+          <ToggleIcon className="h-4 w-4" />
+        </button>
+      </div>
+    </div>
+  );
 }
 
 export function LoginScreen({ onLogin, isAuthenticating, errorMessage, audienceLabel = 'pengguna', appTitle = 'Subang Transisi Care' }) {
@@ -157,20 +196,18 @@ export function LoginScreen({ onLogin, isAuthenticating, errorMessage, audienceL
                   </datalist>
                 ) : null}
               </div>
-              <div>
-                <label className="block text-sm font-semibold text-slate-700 mb-1.5">Password</label>
-                <input
-                  type="password"
-                  name="password"
-                  value={credentials.password}
-                  onChange={(event) => setCredentials((prev) => ({ ...prev, password: event.target.value }))}
-                  onFocus={handleFieldFocus}
-                  autoComplete="current-password"
-                  className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-900 outline-none focus:border-teal-500 focus:bg-white"
-                  placeholder="Masukkan password"
-                  required
-                />
-              </div>
+              <PasswordField
+                label="Password"
+                name="password"
+                value={credentials.password}
+                onChange={(event) => setCredentials((prev) => ({ ...prev, password: event.target.value }))}
+                onFocus={handleFieldFocus}
+                autoComplete="current-password"
+                inputClassName="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 pr-12 text-slate-900 outline-none focus:border-teal-500 focus:bg-white"
+                buttonClassName="absolute inset-y-0 right-0 flex items-center px-4 text-slate-400 transition-colors hover:text-slate-600 focus:outline-none"
+                placeholder="Masukkan password"
+                required
+              />
             </div>
 
             <div className="pt-2 lg:mt-auto">
@@ -245,43 +282,37 @@ export function ForcePasswordChangeScreen({ user, onSubmit, isSubmitting, errorM
             </div>
           )}
 
-          <div>
-            <label className="block text-sm font-semibold text-slate-700 mb-1.5">Password Saat Ini</label>
-            <input
-              type="password"
-              value={form.currentPassword}
-              onChange={(event) => setForm((prev) => ({ ...prev, currentPassword: event.target.value }))}
-              onFocus={handleFieldFocus}
-              className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none focus:border-amber-500 focus:bg-white"
-              required
-            />
-          </div>
+          <PasswordField
+            label="Password Saat Ini"
+            value={form.currentPassword}
+            onChange={(event) => setForm((prev) => ({ ...prev, currentPassword: event.target.value }))}
+            onFocus={handleFieldFocus}
+            inputClassName="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 pr-12 outline-none focus:border-amber-500 focus:bg-white"
+            buttonClassName="absolute inset-y-0 right-0 flex items-center px-4 text-slate-400 transition-colors hover:text-slate-600 focus:outline-none"
+            required
+          />
 
-          <div>
-            <label className="block text-sm font-semibold text-slate-700 mb-1.5">Password Baru</label>
-            <input
-              type="password"
-              value={form.newPassword}
-              onChange={(event) => setForm((prev) => ({ ...prev, newPassword: event.target.value }))}
-              onFocus={handleFieldFocus}
-              className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none focus:border-amber-500 focus:bg-white"
-              minLength={8}
-              required
-            />
-          </div>
+          <PasswordField
+            label="Password Baru"
+            value={form.newPassword}
+            onChange={(event) => setForm((prev) => ({ ...prev, newPassword: event.target.value }))}
+            onFocus={handleFieldFocus}
+            inputClassName="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 pr-12 outline-none focus:border-amber-500 focus:bg-white"
+            buttonClassName="absolute inset-y-0 right-0 flex items-center px-4 text-slate-400 transition-colors hover:text-slate-600 focus:outline-none"
+            minLength={8}
+            required
+          />
 
-          <div>
-            <label className="block text-sm font-semibold text-slate-700 mb-1.5">Konfirmasi Password Baru</label>
-            <input
-              type="password"
-              value={form.confirmPassword}
-              onChange={(event) => setForm((prev) => ({ ...prev, confirmPassword: event.target.value }))}
-              onFocus={handleFieldFocus}
-              className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none focus:border-amber-500 focus:bg-white"
-              minLength={8}
-              required
-            />
-          </div>
+          <PasswordField
+            label="Konfirmasi Password Baru"
+            value={form.confirmPassword}
+            onChange={(event) => setForm((prev) => ({ ...prev, confirmPassword: event.target.value }))}
+            onFocus={handleFieldFocus}
+            inputClassName="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 pr-12 outline-none focus:border-amber-500 focus:bg-white"
+            buttonClassName="absolute inset-y-0 right-0 flex items-center px-4 text-slate-400 transition-colors hover:text-slate-600 focus:outline-none"
+            minLength={8}
+            required
+          />
 
           <div className="pt-2 lg:mt-auto">
             <button
