@@ -24,6 +24,7 @@ Frontend/android/capacitor-cordova-android-plugins/
 Frontend/android/keystore.properties
 Frontend/android/*.jks
 Frontend/android/*.keystore
+Frontend/android/app/src/main/assets/adi-registration.properties
 
 dist/
 Frontend/dist/
