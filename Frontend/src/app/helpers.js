@@ -177,7 +177,7 @@ export function buildAlertCardAction(alerts) {
   };
 }
 
-export function getOutreachDecisionSupport({ sys, dia, gds, gdp, symptoms = [] }) {
+export function getOutreachDecisionSupport({ sys, dia, gds, gdp, cholesterol, symptoms = [] }) {
   const normalizedSymptoms = Array.isArray(symptoms) ? symptoms : [];
 
   if (sys >= 180 || dia >= 120) {
@@ -213,6 +213,17 @@ export function getOutreachDecisionSupport({ sys, dia, gds, gdp, symptoms = [] }
     };
   }
 
+  if (cholesterol >= 240) {
+    return {
+      level: 'MERAH',
+      actionType: 'FOLLOW_UP',
+      title: 'Kolesterol sangat tinggi',
+      recommendedAction: 'Jadwalkan evaluasi klinis prioritas, review diet, aktivitas, dan terapi lipid pasien.',
+      escalationTarget: 'Monitoring Puskesmas/Poli',
+      recipients: ['Koordinator Puskesmas', 'Kader'],
+    };
+  }
+
   if (sys >= 160 || dia >= 100) {
     return {
       level: 'KUNING',
@@ -230,6 +241,17 @@ export function getOutreachDecisionSupport({ sys, dia, gds, gdp, symptoms = [] }
       actionType: 'CALL_PATIENT',
       title: 'Tindak lanjut gula darah tinggi',
       recommendedAction: 'Telepon pasien dan evaluasi kepatuhan obat, diet, dan kontrol.',
+      escalationTarget: 'Monitoring Puskesmas',
+      recipients: ['Kader'],
+    };
+  }
+
+  if (cholesterol >= 200) {
+    return {
+      level: 'KUNING',
+      actionType: 'FOLLOW_UP',
+      title: 'Kolesterol borderline',
+      recommendedAction: 'Perkuat edukasi diet, aktivitas fisik, dan rencanakan evaluasi ulang kolesterol.',
       escalationTarget: 'Monitoring Puskesmas',
       recipients: ['Kader'],
     };

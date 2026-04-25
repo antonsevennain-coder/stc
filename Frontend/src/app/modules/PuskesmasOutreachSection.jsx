@@ -91,11 +91,12 @@ export default function PuskesmasOutreachSection({
                     <div className="min-w-0">
                       <p className="font-black text-slate-900 break-words min-w-0 text-base">{selectedOutreachPatient.name}</p>
                       <p className="text-xs text-slate-500 mt-1 break-words">{selectedOutreachPatient.diagnosis}</p>
+                      <p className="text-xs text-slate-500 mt-1 break-words">{selectedOutreachPatient.gender || '-'} • {selectedOutreachPatient.age} tahun • NIK {selectedOutreachPatient.nik}</p>
                     </div>
                     <p className="text-xs text-slate-500">Kontrol {selectedOutreachPatient.appointmentDate || '-'} {selectedOutreachPatient.appointmentTime || ''}</p>
                   </div>
 
-                  <div className="grid grid-cols-3 gap-2">
+                  <div className="grid grid-cols-5 gap-2">
                     <div className="rounded-xl bg-white border border-slate-200 p-3">
                       <p className="text-[10px] uppercase tracking-wider font-bold text-slate-500">TD</p>
                       <p className="font-black text-slate-900 mt-1">{selectedOutreachPatient.sys}/{selectedOutreachPatient.dia}</p>
@@ -103,6 +104,14 @@ export default function PuskesmasOutreachSection({
                     <div className="rounded-xl bg-white border border-slate-200 p-3">
                       <p className="text-[10px] uppercase tracking-wider font-bold text-slate-500">GDS</p>
                       <p className="font-black text-slate-900 mt-1">{selectedOutreachPatient.gds}</p>
+                    </div>
+                    <div className="rounded-xl bg-white border border-slate-200 p-3">
+                      <p className="text-[10px] uppercase tracking-wider font-bold text-slate-500">GDP</p>
+                      <p className="font-black text-slate-900 mt-1">{selectedOutreachPatient.gdp ?? '-'}</p>
+                    </div>
+                    <div className="rounded-xl bg-white border border-slate-200 p-3">
+                      <p className="text-[10px] uppercase tracking-wider font-bold text-slate-500">Kolesterol</p>
+                      <p className="font-black text-slate-900 mt-1">{selectedOutreachPatient.cholesterol ?? '-'}</p>
                     </div>
                     <div className="rounded-xl bg-white border border-slate-200 p-3">
                       <p className="text-[10px] uppercase tracking-wider font-bold text-slate-500">Alert</p>
@@ -169,7 +178,7 @@ export default function PuskesmasOutreachSection({
               </div>
             )}
 
-            <div className="grid sm:grid-cols-3 gap-3">
+            <div className="grid sm:grid-cols-4 gap-3">
               <div>
                 <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Sistolik</label>
                 <input type="number" value={outreachForm.sys} onChange={(event) => setOutreachForm((prev) => ({ ...prev, sys: event.target.value }))} className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm outline-none focus:border-teal-500 focus:bg-white" required />
@@ -182,6 +191,20 @@ export default function PuskesmasOutreachSection({
                 <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">GDS</label>
                 <input type="number" value={outreachForm.gds} onChange={(event) => setOutreachForm((prev) => ({ ...prev, gds: event.target.value }))} className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm outline-none focus:border-teal-500 focus:bg-white" required />
               </div>
+              <div>
+                <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">GDP</label>
+                <input type="number" value={outreachForm.gdp} onChange={(event) => setOutreachForm((prev) => ({ ...prev, gdp: event.target.value }))} className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm outline-none focus:border-teal-500 focus:bg-white" />
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">HbA1c (%) - Opsional</label>
+              <input type="number" step="0.1" value={outreachForm.hba1c} onChange={(event) => setOutreachForm((prev) => ({ ...prev, hba1c: event.target.value }))} className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm outline-none focus:border-teal-500 focus:bg-white" />
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Kolesterol (mg/dL) - Opsional</label>
+              <input type="number" value={outreachForm.cholesterol} onChange={(event) => setOutreachForm((prev) => ({ ...prev, cholesterol: event.target.value }))} className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm outline-none focus:border-teal-500 focus:bg-white" />
             </div>
 
             <div className="grid sm:grid-cols-[0.8fr_1.2fr] gap-4">

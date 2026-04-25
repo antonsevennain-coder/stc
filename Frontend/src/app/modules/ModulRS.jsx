@@ -249,6 +249,7 @@ export default function ModulRS({ onDischarge, patients = [], syncLog = [], curr
   const createInitialFormData = () => ({
     nik: '',
     name: '',
+    gender: '',
     age: '',
     phone: '',
     addressLine: '',
@@ -273,7 +274,9 @@ export default function ModulRS({ onDischarge, patients = [], syncLog = [], curr
     sys: '',
     dia: '',
     gds: '',
+    gdp: '',
     hba1c: '',
+    cholesterol: '',
     allergies: '',
     functionalStatus: 'Mandiri',
     dischargeCondition: 'Stabil',
@@ -380,7 +383,9 @@ export default function ModulRS({ onDischarge, patients = [], syncLog = [], curr
   const clinicalFlags = [
     Number(formData.sys) >= 160 ? 'Tekanan darah sistolik masih tinggi saat pulang' : null,
     Number(formData.gds) >= 200 ? 'Gula darah masih tinggi, perlu pemantauan dini' : null,
+    formData.gdp && Number(formData.gdp) >= 126 ? 'GDP masih tinggi, evaluasi kontrol glikemik perlu dipercepat' : null,
     formData.hba1c && Number(formData.hba1c) >= 8 ? 'HbA1c tinggi, edukasi dan follow-up perlu diperketat' : null,
+    formData.cholesterol && Number(formData.cholesterol) >= 240 ? 'Kolesterol sangat tinggi, perlu follow-up klinis prioritas' : null,
     laceScore !== null && laceScore >= 10 ? 'Pasien berisiko tinggi readmisi' : null,
     !formData.caregiverName ? 'Pendamping belum diisi' : null,
     !formData.addressLine || !formData.addressDistrict ? 'Alamat domisili pasien belum lengkap untuk routing Puskesmas' : null,
@@ -990,6 +995,9 @@ export default function ModulRS({ onDischarge, patients = [], syncLog = [], curr
         sys: parseInt(formData.sys),
         dia: parseInt(formData.dia),
         gds: parseInt(formData.gds),
+        gdp: formData.gdp ? parseInt(formData.gdp) : undefined,
+        hba1c: formData.hba1c ? Number(formData.hba1c) : undefined,
+        cholesterol: formData.cholesterol ? Number(formData.cholesterol) : undefined,
       }],
     };
 
@@ -1203,8 +1211,9 @@ export default function ModulRS({ onDischarge, patients = [], syncLog = [], curr
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
               <div><label className="block text-sm font-semibold text-slate-700 mb-1">NIK</label><input required type="text" className="w-full rounded-lg border-slate-300 shadow-sm focus:ring-blue-500 focus:border-blue-500 p-2.5 border" placeholder="3213..." value={formData.nik} onChange={e => setFormData({...formData, nik: e.target.value})} /></div>
               <div><label className="block text-sm font-semibold text-slate-700 mb-1">Nama Lengkap</label><input required type="text" className="w-full rounded-lg border-slate-300 shadow-sm focus:ring-blue-500 p-2.5 border" value={formData.name} onChange={e => setFormData({...formData, name: e.target.value})} /></div>
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-3 gap-3">
                 <div><label className="block text-sm font-semibold text-slate-700 mb-1">Umur</label><input required type="number" className="w-full rounded-lg border-slate-300 shadow-sm focus:ring-blue-500 p-2.5 border" value={formData.age} onChange={e => setFormData({...formData, age: e.target.value})} /></div>
+                <div><label className="block text-sm font-semibold text-slate-700 mb-1">Jenis Kelamin</label><select className="w-full rounded-lg border-slate-300 shadow-sm focus:ring-blue-500 p-2.5 border bg-white" value={formData.gender} onChange={e => setFormData({...formData, gender: e.target.value})}><option value="">Pilih</option><option value="Laki-laki">Laki-laki</option><option value="Perempuan">Perempuan</option></select></div>
                 <div><label className="block text-sm font-semibold text-slate-700 mb-1">No. HP</label><input required type="text" className="w-full rounded-lg border-slate-300 shadow-sm focus:ring-blue-500 p-2.5 border" value={formData.phone} onChange={e => setFormData({...formData, phone: e.target.value})} /></div>
               </div>
             </div>

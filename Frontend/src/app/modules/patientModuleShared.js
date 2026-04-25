@@ -17,6 +17,8 @@ export const SELF_CHECK_DEFAULTS = {
   sys: '',
   dia: '',
   gds: '',
+  gdp: '',
+  cholesterol: '',
   adherence: 'Ya',
   notes: '',
 };
@@ -131,6 +133,7 @@ export function getLatestVitalSummary(patient) {
     items: [
       { id: 'bp', label: 'Tensi akhir', value: `${patient.sys || '-'} / ${patient.dia || '-'}`, tone: 'bg-rose-50 text-rose-700 border-rose-100' },
       { id: 'gds', label: 'GDS akhir', value: patient.gds || '-', tone: 'bg-blue-50 text-blue-700 border-blue-100' },
+      { id: 'cholesterol', label: 'Kolesterol', value: patient.cholesterol || '-', tone: 'bg-amber-50 text-amber-700 border-amber-100' },
       { id: 'risk', label: 'Risiko', value: patient.risk || 'RENDAH', tone: 'bg-indigo-50 text-indigo-700 border-indigo-100' },
     ],
   };
@@ -388,6 +391,9 @@ export function buildCheckInTimeline(selfCheckEntries = []) {
         sys: entry.sys,
         dia: entry.dia,
         gds: entry.gds,
+        gdp: entry.gdp,
+        hba1c: entry.hba1c,
+        cholesterol: entry.cholesterol,
         adherence: entry.adherence,
         notes: entry.notes,
         symptoms: entry.symptoms || [],

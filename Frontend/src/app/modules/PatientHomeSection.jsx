@@ -171,7 +171,7 @@ export default function PatientHomeSection({
             {latestVitalSummary?.sourceUnit || 'Sumber belum tercatat'}
           </span>
         </div>
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         {latestVitalSummary.items.map((item) => (
           <div key={item.id} className={`rounded-[1.5rem] border p-4 shadow-sm ${item.tone}`}>
             <div className="flex items-center gap-2">

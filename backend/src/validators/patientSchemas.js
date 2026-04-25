@@ -15,6 +15,9 @@ const vitalHistorySchema = z.object({
   sys: z.coerce.number(),
   dia: z.coerce.number(),
   gds: z.coerce.number(),
+  gdp: z.coerce.number().optional(),
+  hba1c: z.union([z.coerce.number(), z.string().length(0), z.null()]).optional(),
+  cholesterol: z.coerce.number().optional(),
   sourceUnit: z.string().max(120).optional(),
 });
 
@@ -32,6 +35,7 @@ export const dischargeSchema = z.object({
   body: z.object({
     nik: z.string().min(1, 'NIK wajib diisi'),
     name: z.string().min(1, 'Nama pasien wajib diisi'),
+    gender: z.string().optional().default(''),
     age: z.coerce.number().int().positive('Umur harus lebih dari 0'),
     phone: z.string().min(1, 'Nomor telepon wajib diisi'),
     addressLine: z.string().min(1, 'Alamat pasien wajib diisi'),
@@ -55,7 +59,9 @@ export const dischargeSchema = z.object({
     sys: z.coerce.number(),
     dia: z.coerce.number(),
     gds: z.coerce.number(),
+    gdp: z.coerce.number().optional(),
     hba1c: z.union([z.coerce.number(), z.string().length(0), z.null()]).optional(),
+    cholesterol: z.coerce.number().optional(),
     allergies: z.string().optional().default(''),
     functionalStatus: z.string().optional().default(''),
     dischargeCondition: z.string().optional().default(''),
@@ -107,6 +113,8 @@ export const evaluateSchema = z.object({
     dia: z.coerce.number(),
     gds: z.coerce.number(),
     gdp: z.coerce.number().optional(),
+    hba1c: z.union([z.coerce.number(), z.string().length(0), z.null()]).optional(),
+    cholesterol: z.coerce.number().optional(),
     pulse: z.coerce.number().optional(),
     weight: z.coerce.number().optional(),
     adherence: z.enum(['Ya', 'Tidak']).optional(),

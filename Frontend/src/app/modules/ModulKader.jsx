@@ -776,6 +776,8 @@ export default function ModulKader({ patients, alerts = [], syncLog = [], curren
         sys: parseInt(vitals.sys, 10),
         dia: parseInt(vitals.dia, 10),
         gds: vitals.gds ? parseInt(vitals.gds, 10) : patient.gds,
+        gdp: vitals.gdp ? parseInt(vitals.gdp, 10) : undefined,
+        cholesterol: vitals.cholesterol ? parseInt(vitals.cholesterol, 10) : undefined,
         pulse: vitals.pulse ? parseInt(vitals.pulse, 10) : undefined,
         weight: vitals.weight ? parseFloat(vitals.weight) : patient.weight,
         adherence: medicationSummary.overallAdherence,

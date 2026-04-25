@@ -34,12 +34,12 @@ export default function PatientHistorySection({
 
         <div className="mt-4 space-y-3">
           {recentVitals.length > 0 ? recentVitals.map((entry) => (
-            <div key={`${entry.date}-${entry.sys}-${entry.gds}`} className="rounded-[1.25rem] border border-slate-200 bg-slate-50 p-3.5">
+            <div key={`${entry.date}-${entry.sys}-${entry.gds}-${entry.gdp ?? 'na'}-${entry.cholesterol ?? 'na'}`} className="rounded-[1.25rem] border border-slate-200 bg-slate-50 p-3.5">
               <div className="flex items-center justify-between gap-3">
                 <p className="font-bold text-slate-800">{formatVisitDate(entry.date)}</p>
                 <span className="rounded-full border border-slate-200 bg-white px-2 py-1 text-[10px] font-bold text-slate-500">Riwayat</span>
               </div>
-              <div className="mt-3 grid grid-cols-3 gap-2 text-xs">
+              <div className="mt-3 grid grid-cols-5 gap-2 text-xs">
                 <div className="rounded-xl bg-white p-3 border border-slate-200">
                   <p className="text-slate-500">Sistolik</p>
                   <p className="mt-1 font-bold text-slate-800">{entry.sys}</p>
@@ -51,6 +51,14 @@ export default function PatientHistorySection({
                 <div className="rounded-xl bg-white p-3 border border-slate-200">
                   <p className="text-slate-500">GDS</p>
                   <p className="mt-1 font-bold text-slate-800">{entry.gds}</p>
+                </div>
+                <div className="rounded-xl bg-white p-3 border border-slate-200">
+                  <p className="text-slate-500">GDP</p>
+                  <p className="mt-1 font-bold text-slate-800">{entry.gdp ?? '-'}</p>
+                </div>
+                <div className="rounded-xl bg-white p-3 border border-slate-200">
+                  <p className="text-slate-500">Kolesterol</p>
+                  <p className="mt-1 font-bold text-slate-800">{entry.cholesterol ?? '-'}</p>
                 </div>
               </div>
             </div>
@@ -125,7 +133,7 @@ export default function PatientHistorySection({
                       </span>
                       <span className="text-slate-500">{item.timeLabel}</span>
                     </div>
-                    <div className="mt-2 grid grid-cols-3 gap-2 text-[11px]">
+                    <div className="mt-2 grid grid-cols-5 gap-2 text-[11px]">
                       <div className="rounded-lg bg-slate-50 px-2.5 py-2">
                         <p className="text-slate-500">Tensi</p>
                         <p className="mt-1 font-bold text-slate-800">{item.sys}/{item.dia}</p>
@@ -135,10 +143,19 @@ export default function PatientHistorySection({
                         <p className="mt-1 font-bold text-slate-800">{item.gds}</p>
                       </div>
                       <div className="rounded-lg bg-slate-50 px-2.5 py-2">
+                        <p className="text-slate-500">GDP</p>
+                        <p className="mt-1 font-bold text-slate-800">{item.gdp ?? '-'}</p>
+                      </div>
+                      <div className="rounded-lg bg-slate-50 px-2.5 py-2">
+                        <p className="text-slate-500">Kolesterol</p>
+                        <p className="mt-1 font-bold text-slate-800">{item.cholesterol ?? '-'}</p>
+                      </div>
+                      <div className="rounded-lg bg-slate-50 px-2.5 py-2">
                         <p className="text-slate-500">Obat</p>
                         <p className="mt-1 font-bold text-slate-800">{item.adherence}</p>
                       </div>
                     </div>
+                    {item.hba1c ? <p className="mt-2 text-[11px] text-slate-500">HbA1c {item.hba1c}%</p> : null}
                     {(item.symptoms || []).length > 0 && (
                       <div className="mt-2 flex flex-wrap gap-1.5">
                         {item.symptoms.map((symptom) => (

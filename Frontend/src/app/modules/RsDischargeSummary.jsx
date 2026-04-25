@@ -94,6 +94,7 @@ export default function RsDischargeSummary({ dischargedPatient, printHeader, onB
             <table className="w-full">
               <tbody>
                 <tr><td className="w-1/3 py-1 text-slate-500 font-medium">Nama Pasien</td><td className="font-bold">: {dischargedPatient.name} ({dischargedPatient.age} Th)</td></tr>
+                <tr><td className="py-1 text-slate-500 font-medium">Jenis Kelamin</td><td className="font-bold">: {dischargedPatient.gender || '-'}</td></tr>
                 <tr><td className="py-1 text-slate-500 font-medium">NIK</td><td className="font-bold">: {dischargedPatient.nik}</td></tr>
                 <tr><td className="py-1 text-slate-500 font-medium">No. HP</td><td className="font-bold">: {dischargedPatient.phone}</td></tr>
                 <tr><td className="py-1 text-slate-500 font-medium">Alamat</td><td className="font-bold">: {formatPatientAddress(dischargedPatient) || '-'}</td></tr>
@@ -130,9 +131,12 @@ export default function RsDischargeSummary({ dischargedPatient, printHeader, onB
 
           <div>
             <h3 className="font-bold text-slate-900 border-b border-slate-300 pb-1 mb-3 bg-slate-100 p-2 uppercase tracking-wider text-xs print:bg-slate-200 print:border-black">Status Klinis Terakhir</h3>
-            <div className="grid grid-cols-4 gap-4 px-2">
+            <div className="grid grid-cols-6 gap-4 px-2">
               <div><p className="text-slate-500 text-xs">Tekanan Darah (mmHg)</p><p className="font-bold">{dischargedPatient.sys} / {dischargedPatient.dia}</p></div>
-              <div><p className="text-slate-500 text-xs">Gula Darah (mg/dL)</p><p className="font-bold">{dischargedPatient.gds}</p></div>
+              <div><p className="text-slate-500 text-xs">GDS (mg/dL)</p><p className="font-bold">{dischargedPatient.gds}</p></div>
+              <div><p className="text-slate-500 text-xs">GDP (mg/dL)</p><p className="font-bold">{dischargedPatient.gdp ?? '-'}</p></div>
+              <div><p className="text-slate-500 text-xs">HbA1c (%)</p><p className="font-bold">{dischargedPatient.hba1c ?? '-'}</p></div>
+              <div><p className="text-slate-500 text-xs">Kolesterol (mg/dL)</p><p className="font-bold">{dischargedPatient.cholesterol ?? '-'}</p></div>
               <div><p className="text-slate-500 text-xs">Berat Badan & IMT</p><p className="font-bold">{dischargedPatient.weight} kg (IMT: {dischargedPatient.bmi})</p></div>
               <div><p className="text-slate-500 text-xs">Stratifikasi Risiko</p><p className="font-bold">Risiko {dischargedPatient.risk} (LACE: {dischargedPatient.laceScore})</p></div>
             </div>

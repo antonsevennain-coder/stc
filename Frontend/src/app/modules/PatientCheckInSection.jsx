@@ -54,7 +54,7 @@ export default function PatientCheckInSection({
   const fieldProgressItems = useMemo(() => {
     const hasSystolic = Number(selfCheck.sys) > 0;
     const hasDiastolic = Number(selfCheck.dia) > 0;
-    const hasGlucose = selfCheck.gds === '' || Number(selfCheck.gds) > 0;
+    const hasGlucose = (selfCheck.gds === '' || Number(selfCheck.gds) > 0) && (selfCheck.gdp === '' || Number(selfCheck.gdp) > 0);
     const hasAdherenceReview = ['Ya', 'Tidak'].includes(selfCheck.adherence);
     const hasContextNotes = symptoms.length > 0 || Boolean(selfCheck.notes?.trim());
 
@@ -63,10 +63,11 @@ export default function PatientCheckInSection({
       { label: 'Sistolik', done: hasSystolic, required: true },
       { label: 'Diastolik', done: hasDiastolic, required: true },
       { label: 'Review kepatuhan', done: hasAdherenceReview, required: true },
-      { label: 'Gula darah', done: hasGlucose, required: false },
+      { label: 'GDS/GDP', done: hasGlucose, required: false },
+      { label: 'Kolesterol', done: selfCheck.cholesterol === '' || Number(selfCheck.cholesterol) > 0, required: false },
       { label: 'Gejala/catatan', done: hasContextNotes, required: false },
     ];
-  }, [patient?.name, selfCheck.adherence, selfCheck.dia, selfCheck.gds, selfCheck.notes, selfCheck.sys, symptoms.length]);
+  }, [patient?.name, selfCheck.adherence, selfCheck.cholesterol, selfCheck.dia, selfCheck.gdp, selfCheck.gds, selfCheck.notes, selfCheck.sys, symptoms.length]);
   const requiredItems = fieldProgressItems.filter((item) => item.required);
   const completedRequiredCount = requiredItems.filter((item) => item.done).length;
   const completedFieldCount = fieldProgressItems.filter((item) => item.done).length;
@@ -138,6 +139,7 @@ export default function PatientCheckInSection({
             <p className="text-[10px] uppercase tracking-[0.24em] text-slate-300 font-semibold">Profil aktif</p>
             <h4 className="text-base font-bold mt-1">{patient.name}</h4>
             <p className="text-xs text-slate-300 mt-1">{patient.diagnosis || 'Monitoring mandiri pasien STC'}</p>
+            <p className="text-[11px] text-slate-400 mt-1">{patient.gender || '-'} • {patient.age} tahun • NIK {patient.nik}</p>
             <div className={`mt-4 inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-[11px] font-bold ${draftStatusMeta.tone}`}>
               <DraftIcon className="w-3.5 h-3.5" />
               <span>{draftStatusMeta.label}</span>
@@ -190,11 +192,25 @@ export default function PatientCheckInSection({
               <input type="number" value={selfCheck.dia} onChange={(event) => onSetSelfCheck({ ...selfCheck, dia: event.target.value })} placeholder={String(patient.dia || 80)} className="w-full bg-transparent border-b-2 border-slate-300 focus:border-indigo-500 outline-none font-bold text-lg text-slate-800" />
               {showDiaError ? <p className="mt-2 text-[11px] font-medium text-rose-700">Diastolik wajib diisi.</p> : null}
             </div>
-            <div className="col-span-2 rounded-2xl bg-slate-50 border border-slate-100 p-3">
-              <label className="block text-[10px] uppercase font-bold text-slate-500 mb-1">Gula darah</label>
+            <div className="rounded-2xl bg-slate-50 border border-slate-100 p-3">
+              <label className="block text-[10px] uppercase font-bold text-slate-500 mb-1">GDS</label>
               <div className="flex items-center gap-2">
                 <Thermometer className="w-4 h-4 text-blue-500" />
                 <input type="number" value={selfCheck.gds} onChange={(event) => onSetSelfCheck({ ...selfCheck, gds: event.target.value })} placeholder={String(patient.gds || 140)} className="w-full bg-transparent border-b-2 border-slate-300 focus:border-indigo-500 outline-none font-bold text-lg text-slate-800" />
+              </div>
+            </div>
+            <div className="rounded-2xl bg-slate-50 border border-slate-100 p-3">
+              <label className="block text-[10px] uppercase font-bold text-slate-500 mb-1">GDP</label>
+              <div className="flex items-center gap-2">
+                <Thermometer className="w-4 h-4 text-cyan-500" />
+                <input type="number" value={selfCheck.gdp} onChange={(event) => onSetSelfCheck({ ...selfCheck, gdp: event.target.value })} placeholder={String(patient.gdp || '')} className="w-full bg-transparent border-b-2 border-slate-300 focus:border-indigo-500 outline-none font-bold text-lg text-slate-800" />
+              </div>
+            </div>
+            <div className="col-span-2 rounded-2xl bg-slate-50 border border-slate-100 p-3">
+              <label className="block text-[10px] uppercase font-bold text-slate-500 mb-1">Kolesterol</label>
+              <div className="flex items-center gap-2">
+                <Thermometer className="w-4 h-4 text-amber-500" />
+                <input type="number" value={selfCheck.cholesterol} onChange={(event) => onSetSelfCheck({ ...selfCheck, cholesterol: event.target.value })} placeholder={String(patient.cholesterol || '')} className="w-full bg-transparent border-b-2 border-slate-300 focus:border-indigo-500 outline-none font-bold text-lg text-slate-800" />
               </div>
             </div>
           </div>

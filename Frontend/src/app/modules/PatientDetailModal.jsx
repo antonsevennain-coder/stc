@@ -14,6 +14,8 @@ export default function PatientDetailModal({ patient, alerts, syncLog = [], onUp
   const sysHistory = patient.vitalHistory?.map(v => v.sys) || [];
   const diaHistory = patient.vitalHistory?.map(v => v.dia) || [];
   const gdsHistory = patient.vitalHistory?.map(v => v.gds) || [];
+  const gdpHistory = patient.vitalHistory?.map(v => v.gdp).filter((value) => value !== null && value !== undefined) || [];
+  const cholesterolHistory = patient.vitalHistory?.map(v => v.cholesterol).filter((value) => value !== null && value !== undefined) || [];
   const recentVitalEntries = (patient.vitalHistory || []).slice(-5).reverse();
   const activePatientAlerts = patientAlerts.filter((alert) => alert.status === 'OPEN');
   const dischargeChecklistCount = patient.dischargeChecklist?.length || 0;
@@ -318,7 +320,7 @@ export default function PatientDetailModal({ patient, alerts, syncLog = [], onUp
             </div>
             <div>
               <h2 className="text-xl font-bold">{patient.name}</h2>
-              <p className="text-teal-100 text-sm">{patient.diagnosis} | {patient.age} Tahun | NIK: {patient.nik}</p>
+              <p className="text-teal-100 text-sm">{patient.diagnosis} | {patient.age} Tahun | {patient.gender || '-'} | NIK: {patient.nik}</p>
             </div>
           </div>
           <div className="flex gap-3 mt-4">
@@ -415,7 +417,7 @@ export default function PatientDetailModal({ patient, alerts, syncLog = [], onUp
                 </span>
               )}
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-4">
               <div className="bg-slate-50 rounded-xl p-4 border border-slate-100">
                 <div className="flex justify-between items-start mb-2">
                   <div>
@@ -449,6 +451,28 @@ export default function PatientDetailModal({ patient, alerts, syncLog = [], onUp
                 <Sparkline data={gdsHistory} color={patient.gds >= 200 ? '#dc2626' : '#2563eb'} threshold={200} />
                 <p className="text-[10px] text-slate-400 mt-1">Target: 70-200 mg/dL</p>
               </div>
+              <div className="bg-slate-50 rounded-xl p-4 border border-slate-100">
+                <div className="flex justify-between items-start mb-2">
+                  <div>
+                    <p className="text-[10px] uppercase font-bold text-slate-500">Gula Darah Puasa</p>
+                    <p className={`text-2xl font-bold mt-1 ${patient.gdp >= 126 ? 'text-amber-600' : 'text-slate-800'}`}>{patient.gdp ?? '-'} <span className="text-xs font-normal text-slate-400">mg/dL</span></p>
+                  </div>
+                  <Thermometer className={`w-5 h-5 ${patient.gdp >= 126 ? 'text-amber-400' : 'text-cyan-400'}`} />
+                </div>
+                <Sparkline data={gdpHistory} color={patient.gdp >= 126 ? '#d97706' : '#0891b2'} threshold={126} />
+                <p className="text-[10px] text-slate-400 mt-1">Target: &lt;126 mg/dL</p>
+              </div>
+              <div className="bg-slate-50 rounded-xl p-4 border border-slate-100">
+                <div className="flex justify-between items-start mb-2">
+                  <div>
+                    <p className="text-[10px] uppercase font-bold text-slate-500">Kolesterol Total</p>
+                    <p className={`text-2xl font-bold mt-1 ${patient.cholesterol >= 240 ? 'text-rose-600' : patient.cholesterol >= 200 ? 'text-amber-600' : 'text-slate-800'}`}>{patient.cholesterol ?? '-'} <span className="text-xs font-normal text-slate-400">mg/dL</span></p>
+                  </div>
+                  <Thermometer className={`w-5 h-5 ${patient.cholesterol >= 240 ? 'text-rose-400' : patient.cholesterol >= 200 ? 'text-amber-400' : 'text-amber-300'}`} />
+                </div>
+                <Sparkline data={cholesterolHistory} color={patient.cholesterol >= 240 ? '#e11d48' : patient.cholesterol >= 200 ? '#d97706' : '#ca8a04'} threshold={200} />
+                <p className="text-[10px] text-slate-400 mt-1">Target: &lt;200 mg/dL</p>
+              </div>
             </div>
             {latestVitalEntry && latestVitalEntrySource && (
               <p className="mt-3 text-xs text-slate-500">
@@ -465,6 +489,9 @@ export default function PatientDetailModal({ patient, alerts, syncLog = [], onUp
                         <span className="font-black text-slate-900">{formatVitalDate(entry.date)}</span>
                         <span className="ml-2 font-semibold">TD {entry.sys ?? '-'} / {entry.dia ?? '-'}</span>
                         <span className="ml-2 font-semibold">GDS {entry.gds ?? '-'}</span>
+                        <span className="ml-2 font-semibold">GDP {entry.gdp ?? '-'}</span>
+                        <span className="ml-2 font-semibold">Kolesterol {entry.cholesterol ?? '-'}</span>
+                        {entry.hba1c ? <span className="ml-2 font-semibold">HbA1c {entry.hba1c}%</span> : null}
                       </div>
                       <span className="inline-flex w-fit rounded-full border border-teal-200 bg-teal-50 px-2.5 py-1 text-[11px] font-bold text-teal-700">
                         Sumber: {getVitalEntrySource(entry)}
@@ -505,6 +532,8 @@ export default function PatientDetailModal({ patient, alerts, syncLog = [], onUp
                 <p><span className="font-semibold text-slate-500">Diagnosis detail:</span> {patient.diagnosisDetail || '-'}</p>
                 <p><span className="font-semibold text-slate-500">Diagnosis sekunder:</span> {patient.secondaryDiagnosis || '-'}</p>
                 <p><span className="font-semibold text-slate-500">DPJP / Unit:</span> {patient.doctorName || '-'} {patient.roomUnit ? `| ${patient.roomUnit}` : ''}</p>
+                <p><span className="font-semibold text-slate-500">HbA1c terakhir:</span> {patient.hba1c ?? '-'}</p>
+                <p><span className="font-semibold text-slate-500">Kolesterol terakhir:</span> {patient.cholesterol ?? '-'}</p>
                 <p><span className="font-semibold text-slate-500">Alergi:</span> {patient.allergies || 'Tidak tercatat'}</p>
                 <p><span className="font-semibold text-slate-500">Kondisi pulang:</span> {patient.dischargeCondition || '-'} | {patient.functionalStatus || '-'}</p>
               </div>

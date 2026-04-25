@@ -160,11 +160,13 @@ export default function RsClinicalSection({
 
       <div className="mt-5 bg-blue-50/50 border border-blue-100 p-5 rounded-xl">
         <label className="block text-sm font-bold text-blue-900 mb-3">Tanda Vital Terakhir (Saat Pulang)</label>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div className="grid grid-cols-2 md:grid-cols-6 gap-4">
           <div><label className="block text-xs text-slate-500">Sistolik (mmHg)</label><input required type="number" className="w-full rounded-lg p-2 border border-slate-200" value={formData.sys} onChange={e => setFormData({ ...formData, sys: e.target.value })} /></div>
           <div><label className="block text-xs text-slate-500">Diastolik (mmHg)</label><input required type="number" className="w-full rounded-lg p-2 border border-slate-200" value={formData.dia} onChange={e => setFormData({ ...formData, dia: e.target.value })} /></div>
-          <div><label className="block text-xs text-slate-500">GDS/GDP (mg/dL)</label><input required type="number" className="w-full rounded-lg p-2 border border-slate-200" value={formData.gds} onChange={e => setFormData({ ...formData, gds: e.target.value })} /></div>
+          <div><label className="block text-xs text-slate-500">GDS (mg/dL)</label><input required type="number" className="w-full rounded-lg p-2 border border-slate-200" value={formData.gds} onChange={e => setFormData({ ...formData, gds: e.target.value })} /></div>
+          <div><label className="block text-xs text-slate-500">GDP (mg/dL) - Opsional</label><input type="number" className="w-full rounded-lg p-2 border border-slate-200" value={formData.gdp} onChange={e => setFormData({ ...formData, gdp: e.target.value })} /></div>
           <div><label className="block text-xs text-slate-500">HbA1c (%) - Opsional</label><input type="number" step="0.1" className="w-full rounded-lg p-2 border border-slate-200" value={formData.hba1c} onChange={e => setFormData({ ...formData, hba1c: e.target.value })} /></div>
+          <div><label className="block text-xs text-slate-500">Kolesterol (mg/dL) - Opsional</label><input type="number" className="w-full rounded-lg p-2 border border-slate-200" value={formData.cholesterol} onChange={e => setFormData({ ...formData, cholesterol: e.target.value })} /></div>
         </div>
       </div>
 

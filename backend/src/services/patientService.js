@@ -219,6 +219,7 @@ function mapPatientRow(row) {
     id: row.id,
     nik: row.nik,
     name: row.name,
+    gender: row.gender || '',
     age: row.age,
     phone: row.phone,
     addressLine: row.address_line || '',
@@ -243,7 +244,9 @@ function mapPatientRow(row) {
     sys: row.sys,
     dia: row.dia,
     gds: row.gds,
+    gdp: row.gdp,
     hba1c: row.hba1c,
+    cholesterol: row.cholesterol,
     allergies: row.allergies || '',
     functionalStatus: row.functional_status || '',
     dischargeCondition: row.discharge_condition || '',
@@ -302,6 +305,9 @@ function mapSelfCheckEntry(row) {
     sys: row.sys,
     dia: row.dia,
     gds: row.gds,
+    gdp: row.gdp,
+    hba1c: row.hba1c,
+    cholesterol: row.cholesterol,
     adherence: row.adherence,
     notes: row.notes || '',
     educationNotes: row.education_notes || '',
@@ -337,6 +343,9 @@ function mapVitalHistoryEntry(row) {
     sys: row.sys,
     dia: row.dia,
     gds: row.gds,
+    gdp: row.gdp,
+    hba1c: row.hba1c,
+    cholesterol: row.cholesterol,
     sourceUnit: row.source_unit || '',
   };
 }
@@ -362,6 +371,8 @@ function deriveVitalSourceUnit(vitalRow, patient, selfCheckEntries) {
       && Number(entry.sys) === Number(vitalRow.sys)
       && Number(entry.dia) === Number(vitalRow.dia)
       && Number(entry.gds) === Number(vitalRow.gds)
+      && Number(entry.gdp ?? 0) === Number(vitalRow.gdp ?? 0)
+        && Number(entry.cholesterol ?? 0) === Number(vitalRow.cholesterol ?? 0)
       && String(entry.source || '').trim()
   ));
 
@@ -414,11 +425,11 @@ async function hydratePatient(db, row) {
   );
   const warningSigns = await db.all('SELECT sign FROM warning_signs WHERE patient_id = ? ORDER BY id ASC', [row.id]);
   const vitalHistory = await db.all(
-    'SELECT id, date, sys, dia, gds, source_unit FROM vital_history WHERE patient_id = ? ORDER BY id ASC',
+    'SELECT id, date, sys, dia, gds, gdp, hba1c, cholesterol, source_unit FROM vital_history WHERE patient_id = ? ORDER BY id ASC',
     [row.id],
   );
   const selfCheckEntries = await db.all(
-    'SELECT id, source, sys, dia, gds, created_at FROM self_check_entries WHERE patient_id = ? ORDER BY id DESC',
+    'SELECT id, source, sys, dia, gds, gdp, hba1c, cholesterol, created_at FROM self_check_entries WHERE patient_id = ? ORDER BY id DESC',
     [row.id],
   );
   const therapyChanges = await db.all(
@@ -771,11 +782,11 @@ export async function createDischarge(payload, actor = null) {
         nik, name, age, phone, address_line, address_village, address_district, address_city, address_postal_code,
         diagnosis, diagnosis_detail, secondary_diagnosis, lace_score, lace_components, risk,
         mrs_date, krs_date, los, room_unit, attending_physician, weight, height, bmi, sys, dia,
-        gds, hba1c, allergies, functional_status, discharge_condition, caregiver_name,
+        gds, gdp, hba1c, cholesterol, gender, allergies, functional_status, discharge_condition, caregiver_name,
         caregiver_phone, appointment_date, appointment_time, follow_up_facility, follow_up_override_reason, transport_plan,
         diet, activity_limit, care_plan, follow_up_notes, comorbidities, procedures,
         discharge_checklist, education_checklist, workflow_status, workflow_note, workflow_updated_at, source_hospital, last_update
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)` ,
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)` ,
       [
         payload.nik,
         payload.name,
@@ -803,7 +814,10 @@ export async function createDischarge(payload, actor = null) {
         normalizeNumber(payload.sys),
         normalizeNumber(payload.dia),
         normalizeNumber(payload.gds),
+        payload.gdp ? Number(payload.gdp) : null,
         payload.hba1c ? Number(payload.hba1c) : null,
+        payload.cholesterol ? Number(payload.cholesterol) : null,
+        String(payload.gender || '').trim(),
         payload.allergies || '',
         payload.functionalStatus || '',
         payload.dischargeCondition || '',
@@ -852,8 +866,18 @@ export async function createDischarge(payload, actor = null) {
     for (const vital of payload.vitalHistory || []) {
       const vitalSourceUnit = String(vital.sourceUnit || dischargeSourceLabel || sourceHospital || 'RS discharge').trim();
       await db.run(
-        'INSERT INTO vital_history (patient_id, date, sys, dia, gds, source_unit) VALUES (?, ?, ?, ?, ?, ?)',
-        [result.lastID, vital.date, normalizeNumber(vital.sys), normalizeNumber(vital.dia), normalizeNumber(vital.gds), vitalSourceUnit],
+        'INSERT INTO vital_history (patient_id, date, sys, dia, gds, gdp, hba1c, cholesterol, source_unit) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
+        [
+          result.lastID,
+          vital.date,
+          normalizeNumber(vital.sys),
+          normalizeNumber(vital.dia),
+          normalizeNumber(vital.gds),
+          vital.gdp ? normalizeNumber(vital.gdp) : null,
+          vital.hba1c ? Number(vital.hba1c) : null,
+          vital.cholesterol ? Number(vital.cholesterol) : null,
+          vitalSourceUnit,
+        ],
       );
     }
 
@@ -1833,18 +1857,27 @@ export async function evaluatePatientData(patientId, payload, viewer = null) {
     const sys = normalizeNumber(payload.sys, existingPatient.sys);
     const dia = normalizeNumber(payload.dia, existingPatient.dia);
     const gds = normalizeNumber(payload.gds, existingPatient.gds);
+    const gdp = payload.gdp !== undefined && payload.gdp !== null && String(payload.gdp).trim() !== ''
+      ? normalizeNumber(payload.gdp, existingPatient.gdp)
+      : existingPatient.gdp;
+    const hba1c = payload.hba1c !== undefined && payload.hba1c !== null && String(payload.hba1c).trim() !== ''
+      ? Number(payload.hba1c)
+      : existingPatient.hba1c;
+    const cholesterol = payload.cholesterol !== undefined && payload.cholesterol !== null && String(payload.cholesterol).trim() !== ''
+      ? Number(payload.cholesterol)
+      : existingPatient.cholesterol;
     const weight = payload.weight ? normalizeNumber(payload.weight, existingPatient.weight) : existingPatient.weight;
     const recordedAt = new Date().toISOString();
     const lastUpdate = new Date().toISOString().split('T')[0];
 
     await db.run(
-      'UPDATE patients SET sys = ?, dia = ?, gds = ?, weight = ?, last_update = ? WHERE id = ?',
-      [sys, dia, gds, weight, lastUpdate, Number(patientId)],
+      'UPDATE patients SET sys = ?, dia = ?, gds = ?, gdp = ?, hba1c = ?, cholesterol = ?, weight = ?, last_update = ? WHERE id = ?',
+      [sys, dia, gds, gdp, hba1c, cholesterol, weight, lastUpdate, Number(patientId)],
     );
 
     await db.run(
-      'INSERT INTO vital_history (patient_id, date, sys, dia, gds, source_unit) VALUES (?, ?, ?, ?, ?, ?)',
-      [Number(patientId), recordedAt, sys, dia, gds, sourceUnit],
+      'INSERT INTO vital_history (patient_id, date, sys, dia, gds, gdp, hba1c, cholesterol, source_unit) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
+      [Number(patientId), recordedAt, sys, dia, gds, gdp ?? null, hba1c ?? null, cholesterol ?? null, sourceUnit],
     );
 
     const generatedAlerts = evaluateHealthData(
@@ -1854,6 +1887,9 @@ export async function evaluatePatientData(patientId, payload, viewer = null) {
         sys,
         dia,
         gds,
+        gdp,
+        hba1c,
+        cholesterol,
         weight,
       },
       source,
@@ -1865,14 +1901,17 @@ export async function evaluatePatientData(patientId, payload, viewer = null) {
     const selfCheckEntryCreatedAt = new Date().toISOString();
     const selfCheckEntryResult = await db.run(
       `INSERT INTO self_check_entries (
-        patient_id, source, sys, dia, gds, adherence, notes, education_notes, symptoms, alert_count, created_at
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        patient_id, source, sys, dia, gds, gdp, hba1c, cholesterol, adherence, notes, education_notes, symptoms, alert_count, created_at
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       [
         Number(patientId),
         source,
         sys,
         dia,
         gds,
+        gdp ?? null,
+        hba1c ?? null,
+        cholesterol ?? null,
         payload.adherence || 'Ya',
         String(payload.notes || ''),
         String(payload.educationNotes || ''),

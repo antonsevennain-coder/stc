@@ -2,6 +2,8 @@ export const DEFAULT_VITALS = {
   sys: '',
   dia: '',
   gds: '',
+  gdp: '',
+  cholesterol: '',
   pulse: '',
   weight: '',
   adherence: 'Ya',
@@ -86,6 +88,8 @@ export function getLatestVitalSummary(patient) {
     sys: latestEntry?.sys ?? patient?.sys ?? '-',
     dia: latestEntry?.dia ?? patient?.dia ?? '-',
     gds: latestEntry?.gds ?? patient?.gds ?? '-',
+    gdp: latestEntry?.gdp ?? patient?.gdp ?? '-',
+    cholesterol: latestEntry?.cholesterol ?? patient?.cholesterol ?? '-',
     date: latestEntry?.date || patient?.appointmentDate || '-',
     sourceUnit: latestEntry?.sourceUnit || (patient?.sourceHospital ? `${patient.sourceHospital} (RS discharge)` : 'Sumber belum tercatat'),
   };

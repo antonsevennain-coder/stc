@@ -481,6 +481,8 @@ export default function ModulPasien({ patients, alerts = [], syncLog = [], selfC
         sys: Number.parseInt(selfCheck.sys, 10) || patient.sys,
         dia: Number.parseInt(selfCheck.dia, 10) || patient.dia,
         gds: Number.parseInt(selfCheck.gds, 10) || patient.gds,
+        gdp: selfCheck.gdp ? Number.parseInt(selfCheck.gdp, 10) : undefined,
+        cholesterol: selfCheck.cholesterol ? Number.parseInt(selfCheck.cholesterol, 10) : undefined,
         adherence: selfCheck.adherence,
         symptoms: selectedSymptoms,
         notes: selfCheck.notes,
@@ -948,7 +950,11 @@ export default function ModulPasien({ patients, alerts = [], syncLog = [], selfC
                   </div>
                   <div className="rounded-2xl border border-slate-200 bg-white px-3 py-3">
                     <p className="font-bold uppercase tracking-wider text-slate-500">Gula darah</p>
-                    <p className="mt-1 text-base font-black text-slate-900">{selfCheckConfirmationState.payload.gds ?? '-'} <span className="text-[10px] font-medium text-slate-400">mg/dL</span></p>
+                    <p className="mt-1 text-base font-black text-slate-900">GDS {selfCheckConfirmationState.payload.gds ?? '-'} / GDP {selfCheckConfirmationState.payload.gdp ?? '-'} <span className="text-[10px] font-medium text-slate-400">mg/dL</span></p>
+                  </div>
+                  <div className="rounded-2xl border border-slate-200 bg-white px-3 py-3">
+                    <p className="font-bold uppercase tracking-wider text-slate-500">Kolesterol</p>
+                    <p className="mt-1 text-base font-black text-slate-900">{selfCheckConfirmationState.payload.cholesterol ?? '-'} <span className="text-[10px] font-medium text-slate-400">mg/dL</span></p>
                   </div>
                   <div className="rounded-2xl border border-slate-200 bg-white px-3 py-3 col-span-2">
                     <p className="font-bold uppercase tracking-wider text-slate-500">Kepatuhan obat & keluhan</p>

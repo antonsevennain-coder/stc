@@ -191,6 +191,7 @@ export default function ModulPuskesmas({ patients, alerts, resolveAlert, syncLog
     dia: '',
     gds: '',
     gdp: '',
+    hba1c: '',
     pulse: '',
     weight: '',
     adherence: 'Ya',
@@ -837,6 +838,7 @@ export default function ModulPuskesmas({ patients, alerts, resolveAlert, syncLog
     dia: Number(outreachForm.dia) || selectedOutreachPatient?.dia || 0,
     gds: Number(outreachForm.gds) || selectedOutreachPatient?.gds || 0,
     gdp: Number(outreachForm.gdp) || 0,
+    cholesterol: Number(outreachForm.cholesterol) || selectedOutreachPatient?.cholesterol || 0,
     symptoms: outreachForm.symptoms,
   });
 
@@ -950,6 +952,7 @@ export default function ModulPuskesmas({ patients, alerts, resolveAlert, syncLog
       gdp: '',
       pulse: prev.pulse,
       weight: String(selectedOutreachPatient.weight ?? ''),
+      cholesterol: '',
       notes: prev.notes || `Tinjau kontrol pasien ${selectedOutreachPatient.name}.`,
       educationNotes: selectedOutreachPatient.followUpEducationNotes || '',
       additionalMedications: [],
@@ -1034,6 +1037,8 @@ export default function ModulPuskesmas({ patients, alerts, resolveAlert, syncLog
         dia: Number(outreachForm.dia) || selectedOutreachPatient.dia,
         gds: Number(outreachForm.gds) || selectedOutreachPatient.gds,
         gdp: outreachForm.gdp ? Number(outreachForm.gdp) : undefined,
+        hba1c: outreachForm.hba1c ? Number(outreachForm.hba1c) : undefined,
+        cholesterol: outreachForm.cholesterol ? Number(outreachForm.cholesterol) : undefined,
         pulse: outreachForm.pulse ? Number(outreachForm.pulse) : undefined,
         weight: outreachForm.weight ? Number(outreachForm.weight) : selectedOutreachPatient.weight,
         adherence: outreachForm.adherence,
@@ -1060,6 +1065,8 @@ export default function ModulPuskesmas({ patients, alerts, resolveAlert, syncLog
         ...prev,
         outreachType: profileSettings.defaultOutreachType || 'Telemonitoring',
         gdp: '',
+        hba1c: '',
+        cholesterol: '',
         pulse: '',
         symptoms: [],
         notes: '',
@@ -1694,9 +1701,9 @@ export default function ModulPuskesmas({ patients, alerts, resolveAlert, syncLog
                             <span className={`inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold ${workflowStatus.tone}`}>{workflowStatus.label}</span>
                           </div>
                           <p className="text-sm text-slate-600 mt-1 break-words">{p.diagnosis}</p>
-                          <p className="text-xs text-slate-500 mt-1">NIK {p.nik} • {p.phone}</p>
+                          <p className="text-xs text-slate-500 mt-1">NIK {p.nik} • {p.gender || '-'} • {p.phone}</p>
                         </div>
-                        <div className="grid grid-cols-3 gap-2 shrink-0">
+                        <div className="grid grid-cols-5 gap-2 shrink-0">
                           <div className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2">
                             <p className="text-[10px] uppercase tracking-wider font-bold text-slate-500">TD</p>
                             <p className={`text-sm font-black mt-1 ${p.sys >= 180 || p.dia >= 110 ? 'text-red-600' : p.sys >= 140 || p.dia >= 90 ? 'text-amber-600' : 'text-slate-900'}`}>{p.sys}/{p.dia}</p>
@@ -1704,6 +1711,14 @@ export default function ModulPuskesmas({ patients, alerts, resolveAlert, syncLog
                           <div className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2">
                             <p className="text-[10px] uppercase tracking-wider font-bold text-slate-500">GDS</p>
                             <p className={`text-sm font-black mt-1 ${p.gds >= 200 || p.gds < 70 ? 'text-red-600' : 'text-slate-900'}`}>{p.gds}</p>
+                          </div>
+                          <div className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2">
+                            <p className="text-[10px] uppercase tracking-wider font-bold text-slate-500">GDP</p>
+                            <p className={`text-sm font-black mt-1 ${p.gdp >= 126 ? 'text-amber-600' : 'text-slate-900'}`}>{p.gdp ?? '-'}</p>
+                          </div>
+                          <div className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2">
+                            <p className="text-[10px] uppercase tracking-wider font-bold text-slate-500">Kolesterol</p>
+                            <p className={`text-sm font-black mt-1 ${p.cholesterol >= 240 ? 'text-rose-600' : p.cholesterol >= 200 ? 'text-amber-600' : 'text-slate-900'}`}>{p.cholesterol ?? '-'}</p>
                           </div>
                           <div className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2">
                             <p className="text-[10px] uppercase tracking-wider font-bold text-slate-500">Alert</p>

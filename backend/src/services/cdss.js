@@ -30,6 +30,7 @@ function createAlert(patient, level, message, source, offset = 0, metadata = {})
 export function evaluateHealthData(patient, data, source) {
   const alerts = [];
   const fastingGlucose = Number(data.gdp ?? data.fastingGlucose ?? 0);
+  const cholesterol = Number(data.cholesterol ?? 0);
 
   const pushAlert = (level, message, offset, metadata) => {
     alerts.push(createAlert(patient, level, message, source, offset, metadata));
@@ -118,6 +119,32 @@ export function evaluateHealthData(patient, data, source) {
         recommendedAction: 'Instruksikan asupan manis segera dan siapkan rujukan bila gejala menetap.',
         escalationTarget: 'Kader/Keluarga',
         recipients: ['Kader', 'Keluarga'],
+      },
+    );
+  }
+
+  if (cholesterol >= 240) {
+    pushAlert(
+      'MERAH',
+      `WASPADA: Kolesterol Tinggi (Kolesterol ${cholesterol} mg/dL) - Perlu evaluasi klinis prioritas`,
+      6.5,
+      {
+        actionType: 'FOLLOW_UP',
+        recommendedAction: 'Jadwalkan evaluasi klinis prioritas, review diet dan terapi lipid, serta pertimbangkan pemeriksaan ulang.',
+        escalationTarget: 'Monitoring Puskesmas/Poli',
+        recipients: ['Koordinator Puskesmas', 'Kader'],
+      },
+    );
+  } else if (cholesterol >= 200) {
+    pushAlert(
+      'KUNING',
+      `WASPADA: Kolesterol Borderline (Kolesterol ${cholesterol} mg/dL) - Perkuat edukasi dan tindak lanjut`,
+      6.6,
+      {
+        actionType: 'FOLLOW_UP',
+        recommendedAction: 'Perkuat edukasi diet, aktivitas, dan rencanakan evaluasi ulang kolesterol pada kunjungan berikutnya.',
+        escalationTarget: 'Monitoring Puskesmas',
+        recipients: ['Kader'],
       },
     );
   }

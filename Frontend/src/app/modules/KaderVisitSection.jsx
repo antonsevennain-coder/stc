@@ -46,7 +46,7 @@ export default function KaderVisitSection({
     );
     const hasSystolic = Number(vitals.sys) > 0;
     const hasDiastolic = Number(vitals.dia) > 0;
-    const hasGlucose = vitals.gds === '' || Number(vitals.gds) > 0;
+    const hasGlucose = (vitals.gds === '' || Number(vitals.gds) > 0) && (vitals.gdp === '' || Number(vitals.gdp) > 0);
     const hasPulse = vitals.pulse === '' || Number(vitals.pulse) > 0;
     const hasWeight = vitals.weight === '' || Number(vitals.weight) > 0;
     const hasObservationContext = symptoms.length > 0 || Boolean(vitals.notes?.trim());
@@ -56,12 +56,13 @@ export default function KaderVisitSection({
       { label: 'Sistolik', done: hasSystolic, required: true },
       { label: 'Diastolik', done: hasDiastolic, required: true },
       { label: 'Review obat', done: medicationReviewed, required: true },
-      { label: 'Gula darah', done: hasGlucose, required: false },
+      { label: 'GDS/GDP', done: hasGlucose, required: false },
+      { label: 'Kolesterol', done: vitals.cholesterol === '' || Number(vitals.cholesterol) > 0, required: false },
       { label: 'Nadi', done: hasPulse, required: false },
       { label: 'Berat badan', done: hasWeight, required: false },
       { label: 'Observasi', done: hasObservationContext, required: false },
     ];
-  }, [selectedPatient?.id, selectedPatient?.medications?.length, selectedPatientId, symptoms.length, vitals.dia, vitals.gds, vitals.medicationAdherence, vitals.notes, vitals.pulse, vitals.sys, vitals.weight]);
+  }, [selectedPatient?.id, selectedPatient?.medications?.length, selectedPatientId, symptoms.length, vitals.cholesterol, vitals.dia, vitals.gdp, vitals.gds, vitals.medicationAdherence, vitals.notes, vitals.pulse, vitals.sys, vitals.weight]);
   const requiredItems = fieldProgressItems.filter((item) => item.required);
   const completedRequiredCount = requiredItems.filter((item) => item.done).length;
   const completedFieldCount = fieldProgressItems.filter((item) => item.done).length;
@@ -147,6 +148,7 @@ export default function KaderVisitSection({
                     <p className="text-[10px] uppercase tracking-[0.24em] text-slate-300 font-semibold">Profil singkat</p>
                     <h4 className="text-base font-bold mt-1">{selectedPatient.name}</h4>
                     <p className="text-xs text-slate-300 mt-1">{selectedPatient.primaryDiagnosis || selectedPatient.diagnosis || 'Pasien transisi pasca perawatan rumah sakit'}</p>
+                    <p className="text-[11px] text-slate-400 mt-1">{selectedPatient.gender || '-'} • {selectedPatient.age} tahun • NIK {selectedPatient.nik}</p>
                   </div>
                   <span className={`px-2.5 py-1 rounded-full border text-[10px] font-bold ${selectedPatientStatusMeta.tone}`}>{selectedPatientStatusMeta.label}</span>
                 </div>
@@ -253,9 +255,23 @@ export default function KaderVisitSection({
               {showDiaError ? <p className="mt-2 text-[11px] font-medium text-rose-700">Diastolik wajib diisi.</p> : null}
             </div>
             <div className="bg-slate-50 p-3 rounded-2xl border border-slate-100">
-              <label className="block text-[10px] uppercase font-bold text-slate-500 mb-1">Gula darah</label>
+              <label className="block text-[10px] uppercase font-bold text-slate-500 mb-1">GDS</label>
               <div className="flex items-end gap-1">
                 <input type="number" placeholder={selectedPatient?.gds ? String(selectedPatient.gds) : '-'} className="w-full p-1 bg-transparent border-b-2 border-slate-300 focus:border-emerald-500 outline-none font-bold text-lg text-slate-800" value={vitals.gds} onChange={(event) => onSetVitals({ ...vitals, gds: event.target.value })} />
+                <span className="text-[10px] text-slate-400 font-medium mb-1 shrink-0">mg/dL</span>
+              </div>
+            </div>
+            <div className="bg-slate-50 p-3 rounded-2xl border border-slate-100">
+              <label className="block text-[10px] uppercase font-bold text-slate-500 mb-1">GDP</label>
+              <div className="flex items-end gap-1">
+                <input type="number" placeholder={selectedPatient?.gdp ? String(selectedPatient.gdp) : '-'} className="w-full p-1 bg-transparent border-b-2 border-slate-300 focus:border-emerald-500 outline-none font-bold text-lg text-slate-800" value={vitals.gdp} onChange={(event) => onSetVitals({ ...vitals, gdp: event.target.value })} />
+                <span className="text-[10px] text-slate-400 font-medium mb-1 shrink-0">mg/dL</span>
+              </div>
+            </div>
+            <div className="bg-slate-50 p-3 rounded-2xl border border-slate-100">
+              <label className="block text-[10px] uppercase font-bold text-slate-500 mb-1">Kolesterol</label>
+              <div className="flex items-end gap-1">
+                <input type="number" placeholder={selectedPatient?.cholesterol ? String(selectedPatient.cholesterol) : '-'} className="w-full p-1 bg-transparent border-b-2 border-slate-300 focus:border-emerald-500 outline-none font-bold text-lg text-slate-800" value={vitals.cholesterol} onChange={(event) => onSetVitals({ ...vitals, cholesterol: event.target.value })} />
                 <span className="text-[10px] text-slate-400 font-medium mb-1 shrink-0">mg/dL</span>
               </div>
             </div>
