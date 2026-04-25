@@ -49,6 +49,67 @@ function buildNotificationHistory(previousHistory, signals) {
   });
 }
 
+  function normalizePatientGroupValue(value) {
+    return String(value || '').trim().toLowerCase();
+  }
+
+  function getPatientGroupKey(patient) {
+    const nik = String(patient?.nik || '').trim();
+    if (nik) {
+      return `nik:${nik}`;
+    }
+
+    return `fallback:${normalizePatientGroupValue(patient?.name)}|${normalizePatientGroupValue(patient?.phone)}`;
+  }
+
+  function getPatientRecordTimestamp(patient) {
+    const candidates = [patient?.krsDate, patient?.lastUpdate, patient?.workflowUpdatedAt, patient?.appointmentDate];
+
+    for (const candidate of candidates) {
+      const parsed = Date.parse(candidate);
+      if (!Number.isNaN(parsed)) {
+        return parsed;
+      }
+    }
+
+    return 0;
+  }
+
+  function comparePatientRecords(left, right) {
+    const timestampDiff = getPatientRecordTimestamp(right) - getPatientRecordTimestamp(left);
+    if (timestampDiff !== 0) {
+      return timestampDiff;
+    }
+
+    return Number(right?.id || 0) - Number(left?.id || 0);
+  }
+
+  function buildPatientGroups(patientRecords = []) {
+    const groupedRecords = new Map();
+
+    patientRecords.forEach((patient) => {
+      const key = getPatientGroupKey(patient);
+      const currentGroup = groupedRecords.get(key) || [];
+      currentGroup.push(patient);
+      groupedRecords.set(key, currentGroup);
+    });
+
+    return Array.from(groupedRecords.entries())
+      .map(([groupKey, records]) => {
+        const dischargeHistory = [...records].sort(comparePatientRecords);
+        const latestRecord = dischargeHistory[0];
+
+        return {
+          ...latestRecord,
+          groupedPatientKey: groupKey,
+          groupedPatientIds: dischargeHistory.map((record) => record.id),
+          dischargeCount: dischargeHistory.length,
+          dischargeHistory,
+        };
+      })
+      .sort(comparePatientRecords);
+  }
+
 function getWorkflowStatusFieldTone(status) {
   if (status === 'awaiting_puskesmas') {
     return 'border-rose-300 bg-rose-50 text-rose-900';
@@ -426,6 +487,71 @@ export default function ModulPuskesmas({ patients, alerts, resolveAlert, syncLog
     getAppointmentDelta,
     getPatientLaceComponent,
   });
+  const groupedPatients = useMemo(() => buildPatientGroups(patients), [patients]);
+  const groupedPatientsByAnyId = useMemo(() => {
+    const nextMap = new Map();
+
+    groupedPatients.forEach((patient) => {
+      patient.groupedPatientIds.forEach((patientId) => {
+        nextMap.set(String(patientId), patient);
+      });
+    });
+
+    return nextMap;
+  }, [groupedPatients]);
+  const filteredPatientIdSet = useMemo(() => new Set(filteredPatients.map((patient) => String(patient.id))), [filteredPatients]);
+  const groupedFilteredPatients = useMemo(
+    () => groupedPatients.filter((patient) => patient.groupedPatientIds.some((patientId) => filteredPatientIdSet.has(String(patientId)))),
+    [filteredPatientIdSet, groupedPatients],
+  );
+  const filteredCoordinationPatientIdSet = useMemo(
+    () => new Set(filteredCoordinationPatients.map((patient) => String(patient.id))),
+    [filteredCoordinationPatients],
+  );
+  const groupedFilteredCoordinationPatients = useMemo(
+    () => groupedPatients.filter((patient) => patient.groupedPatientIds.some((patientId) => filteredCoordinationPatientIdSet.has(String(patientId)))),
+    [filteredCoordinationPatientIdSet, groupedPatients],
+  );
+  const attentionPatientIdSet = useMemo(
+    () => new Set(patientsNeedingAttention.map((patient) => String(patient.id))),
+    [patientsNeedingAttention],
+  );
+  const groupedPatientsNeedingAttention = useMemo(
+    () => groupedPatients.filter((patient) => patient.groupedPatientIds.some((patientId) => attentionPatientIdSet.has(String(patientId)))).slice(0, 5),
+    [attentionPatientIdSet, groupedPatients],
+  );
+  const getDisplayPatientById = useCallback((patientId) => groupedPatientsByAnyId.get(String(patientId)) || null, [groupedPatientsByAnyId]);
+  const getDisplayPatientOpenAlerts = useCallback((patientId) => {
+    const displayPatient = getDisplayPatientById(patientId);
+    const patientIds = new Set((displayPatient?.groupedPatientIds || [patientId]).map((value) => String(value)));
+    return activeAlerts.filter((alert) => patientIds.has(String(alert.patientId)));
+  }, [activeAlerts, getDisplayPatientById]);
+  const getDisplayPatientFollowUpStatus = useCallback((patient) => {
+    const patientOpenAlerts = getDisplayPatientOpenAlerts(patient.id);
+    if (patientOpenAlerts.some((alert) => alert.level === 'MERAH')) {
+      return { label: 'Alert merah aktif', tone: 'bg-red-100 text-red-700' };
+    }
+
+    return getPatientFollowUpStatus(patient);
+  }, [getDisplayPatientOpenAlerts, getPatientFollowUpStatus]);
+  const getDisplayPostClosedActivityMeta = useCallback((patient) => {
+    const severityByValue = {
+      NONE: 0,
+      RECORDED_ONLY: 1,
+      MANUAL_REVIEW: 2,
+      REOPENED: 3,
+    };
+
+    return (patient.dischargeHistory || [patient]).reduce((bestMeta, historyPatient) => {
+      const currentMeta = getPostClosedActivityMeta(historyPatient);
+      return severityByValue[currentMeta.value] > severityByValue[bestMeta.value] ? currentMeta : bestMeta;
+    }, {
+      value: 'NONE',
+      label: '',
+      tone: '',
+      helper: '',
+    });
+  }, [getPostClosedActivityMeta]);
   const puskesmasNotificationSignals = useMemo(() => {
     const dischargeSignals = incomingDischargeEntries.map((entry) => ({
       id: `incoming-discharge-${entry.id}`,
@@ -583,6 +709,14 @@ export default function ModulPuskesmas({ patients, alerts, resolveAlert, syncLog
     referralActiveSearch: debouncedReferralActiveSearch,
     getAlertActionMeta,
   });
+  const getDisplayPatientLatestReferral = useCallback((patient) => {
+    const referrals = (patient.groupedPatientIds || [patient.id])
+      .map((patientId) => latestReferralByPatientId.get(String(patientId)))
+      .filter(Boolean)
+      .sort((left, right) => Number(right.id || 0) - Number(left.id || 0));
+
+    return referrals[0] || null;
+  }, [latestReferralByPatientId]);
   const {
     referralQueueState,
     getReferralDraft,
@@ -602,8 +736,9 @@ export default function ModulPuskesmas({ patients, alerts, resolveAlert, syncLog
     setWorkflowSaveState,
     setOutreachFeedback,
     focusOutreachForm: (patientId) => {
+      const displayPatient = getDisplayPatientById(patientId);
       setPuskesmasSubmenu('patients');
-      setSelectedOutreachPatientId(String(patientId));
+      setSelectedOutreachPatientId(String(displayPatient?.id || patientId));
       setOutreachFeedback('');
       setIsOutreachSpotlightVisible(true);
       setOutreachFocusNonce((current) => current + 1);
@@ -611,8 +746,8 @@ export default function ModulPuskesmas({ patients, alerts, resolveAlert, syncLog
     pushToast,
   });
   const postClosedActivityByPatientId = useMemo(
-    () => new Map(patients.map((patient) => [String(patient.id), getPostClosedActivityMeta(patient, syncLog)])),
-    [patients, syncLog],
+    () => new Map(groupedPatients.map((patient) => [String(patient.id), getDisplayPostClosedActivityMeta(patient)])),
+    [getDisplayPostClosedActivityMeta, groupedPatients],
   );
   const matchesPostClosedActivityFilter = useCallback((patient) => {
     if (postClosedActivityFilter === 'ALL') {
@@ -622,12 +757,12 @@ export default function ModulPuskesmas({ patients, alerts, resolveAlert, syncLog
     return (postClosedActivityByPatientId.get(String(patient.id))?.value || 'NONE') === postClosedActivityFilter;
   }, [postClosedActivityByPatientId, postClosedActivityFilter]);
   const filteredPatientsWithPostClosedActivity = useMemo(
-    () => filteredPatients.filter(matchesPostClosedActivityFilter),
-    [filteredPatients, matchesPostClosedActivityFilter],
+    () => groupedFilteredPatients.filter(matchesPostClosedActivityFilter),
+    [groupedFilteredPatients, matchesPostClosedActivityFilter],
   );
   const filteredCoordinationPatientsWithPostClosedActivity = useMemo(
-    () => filteredCoordinationPatients.filter(matchesPostClosedActivityFilter),
-    [filteredCoordinationPatients, matchesPostClosedActivityFilter],
+    () => groupedFilteredCoordinationPatients.filter(matchesPostClosedActivityFilter),
+    [groupedFilteredCoordinationPatients, matchesPostClosedActivityFilter],
   );
   const alertTotalPages = Math.max(1, Math.ceil(alertCards.length / alertPageSize));
   const patientTotalPages = Math.max(1, Math.ceil(filteredPatientsWithPostClosedActivity.length / patientPageSize));
@@ -643,13 +778,13 @@ export default function ModulPuskesmas({ patients, alerts, resolveAlert, syncLog
   ];
   const postClosedActivityFilterCounts = useMemo(() => postClosedActivityFilterOptions.reduce((accumulator, option) => {
     if (option.value === 'ALL') {
-      accumulator[option.value] = filteredCoordinationPatients.length;
+      accumulator[option.value] = groupedFilteredCoordinationPatients.length;
       return accumulator;
     }
 
-    accumulator[option.value] = filteredCoordinationPatients.filter((patient) => (postClosedActivityByPatientId.get(String(patient.id))?.value || 'NONE') === option.value).length;
+    accumulator[option.value] = groupedFilteredCoordinationPatients.filter((patient) => (postClosedActivityByPatientId.get(String(patient.id))?.value || 'NONE') === option.value).length;
     return accumulator;
-  }, {}), [filteredCoordinationPatients, postClosedActivityByPatientId]);
+  }, {}), [groupedFilteredCoordinationPatients, postClosedActivityByPatientId]);
 
   const getAlertCommunicationHistory = (alert) => syncLog
     .filter((entry) => entry.patient === alert.patientName && ['NOTIFICATION', 'REFERRAL'].includes(entry.type))
@@ -825,14 +960,17 @@ export default function ModulPuskesmas({ patients, alerts, resolveAlert, syncLog
   }, [currentUser]);
 
   const focusOutreachForm = (patientId) => {
+    const displayPatient = getDisplayPatientById(patientId);
     setPuskesmasSubmenu('patients');
-    setSelectedOutreachPatientId(String(patientId));
+    setSelectedOutreachPatientId(String(displayPatient?.id || patientId));
     setOutreachFeedback('');
     setIsOutreachSpotlightVisible(true);
     setOutreachFocusNonce((current) => current + 1);
   };
 
-  const selectedOutreachPatient = patients.find((patient) => String(patient.id) === selectedOutreachPatientId) || null;
+  const selectedOutreachPatient = groupedFilteredPatients.find((patient) => String(patient.id) === selectedOutreachPatientId)
+    || getDisplayPatientById(selectedOutreachPatientId)
+    || null;
   const outreachDecisionSupport = getOutreachDecisionSupport({
     sys: Number(outreachForm.sys) || selectedOutreachPatient?.sys || 0,
     dia: Number(outreachForm.dia) || selectedOutreachPatient?.dia || 0,
@@ -843,21 +981,29 @@ export default function ModulPuskesmas({ patients, alerts, resolveAlert, syncLog
   });
 
   useEffect(() => {
-    if (!selectedOutreachPatientId && patients[0]) {
-      setSelectedOutreachPatientId(String(patients[0].id));
+    if (!selectedOutreachPatientId && groupedFilteredPatients[0]) {
+      setSelectedOutreachPatientId(String(groupedFilteredPatients[0].id));
+      return;
     }
-  }, [patients, selectedOutreachPatientId]);
+
+    if (selectedOutreachPatientId && !selectedOutreachPatient) {
+      const fallbackPatient = groupedFilteredPatients[0] || groupedPatients[0] || null;
+      if (fallbackPatient) {
+        setSelectedOutreachPatientId(String(fallbackPatient.id));
+      }
+    }
+  }, [groupedFilteredPatients, groupedPatients, selectedOutreachPatient, selectedOutreachPatientId]);
 
   useEffect(() => {
     if (!selectedPatient) {
       return;
     }
 
-    const currentPatient = patients.find((patient) => String(patient.id) === String(selectedPatient.id));
+    const currentPatient = getDisplayPatientById(selectedPatient.id);
     if (currentPatient && currentPatient !== selectedPatient) {
       setSelectedPatient(currentPatient);
     }
-  }, [patients, selectedPatient]);
+  }, [getDisplayPatientById, selectedPatient]);
 
   useEffect(() => {
     setAlertPage((current) => Math.min(current, alertTotalPages));
@@ -1175,7 +1321,7 @@ export default function ModulPuskesmas({ patients, alerts, resolveAlert, syncLog
         { targetSubmenu: 'dashboard' },
       );
       if (selectedPatient && String(selectedPatient.id) === String(patientId)) {
-        setSelectedPatient(updatedPatient);
+        setSelectedPatient(getDisplayPatientById(patientId) || updatedPatient);
       }
       return updatedPatient;
     } catch (error) {
@@ -1286,7 +1432,7 @@ export default function ModulPuskesmas({ patients, alerts, resolveAlert, syncLog
           <div className="grid grid-cols-2 gap-3 text-sm">
             <div className="rounded-xl bg-white p-3 border border-slate-200">
               <p className="text-slate-500">Pasien terfilter</p>
-              <p className="text-2xl font-black text-slate-900 mt-1">{filteredPatients.length}</p>
+              <p className="text-2xl font-black text-slate-900 mt-1">{groupedFilteredPatients.length}</p>
             </div>
             <div className="rounded-xl bg-white p-3 border border-slate-200">
               <p className="text-slate-500">Pasien prioritas</p>
@@ -1627,12 +1773,12 @@ export default function ModulPuskesmas({ patients, alerts, resolveAlert, syncLog
             handleSubmitOutreach={handleSubmitOutreach}
             selectedOutreachPatientId={selectedOutreachPatientId}
             setSelectedOutreachPatientId={setSelectedOutreachPatientId}
-            filteredPatients={filteredPatients}
+            filteredPatients={groupedFilteredPatients}
             selectedOutreachPatient={selectedOutreachPatient}
             isOutreachSpotlightVisible={isOutreachSpotlightVisible}
-            getPatientOpenAlerts={getPatientOpenAlerts}
+            getPatientOpenAlerts={getDisplayPatientOpenAlerts}
             getPatientLaceComponent={getPatientLaceComponent}
-            getPatientFollowUpStatus={getPatientFollowUpStatus}
+            getPatientFollowUpStatus={getDisplayPatientFollowUpStatus}
             outreachForm={outreachForm}
             setOutreachForm={setOutreachForm}
             outreachDecisionSupport={outreachDecisionSupport}
@@ -1640,7 +1786,7 @@ export default function ModulPuskesmas({ patients, alerts, resolveAlert, syncLog
             outreachSymptomOptions={outreachSymptomOptions}
             toggleOutreachSymptom={toggleOutreachSymptom}
             isSubmittingOutreach={isSubmittingOutreach}
-            patientsNeedingAttention={patientsNeedingAttention}
+            patientsNeedingAttention={groupedPatientsNeedingAttention}
             canAddTherapyChange={Boolean(onAddTherapyChange)}
           />
 
@@ -1650,7 +1796,7 @@ export default function ModulPuskesmas({ patients, alerts, resolveAlert, syncLog
                   <h2 className="font-bold text-slate-800">Daftar Pasien dan Koordinasi</h2>
                   <p className="text-xs text-slate-500 mt-1 2xl:hidden">Mode kartu aktif di laptop kecil agar koordinasi tidak terlalu melebar.</p>
                 </div>
-              <span className="text-xs text-slate-500 font-medium">{filteredPatientsWithPostClosedActivity.length} dari {patients.length} pasien</span>
+              <span className="text-xs text-slate-500 font-medium">{filteredPatientsWithPostClosedActivity.length} dari {groupedPatients.length} pasien</span>
             </div>
 
             <div className="px-4 sm:px-6 py-3 border-b border-slate-200 bg-white flex flex-wrap gap-2">
@@ -1668,16 +1814,16 @@ export default function ModulPuskesmas({ patients, alerts, resolveAlert, syncLog
 
             <div className="2xl:hidden p-4 sm:p-6 space-y-4 bg-slate-50/30">
               {paginatedPatients.map((p) => {
-                const patientOpenAlerts = getPatientOpenAlerts(p.id);
+                const patientOpenAlerts = getDisplayPatientOpenAlerts(p.id);
                 const appointmentDelta = getAppointmentDelta(p);
-                const followUpStatus = getPatientFollowUpStatus(p);
+                const followUpStatus = getDisplayPatientFollowUpStatus(p);
                 const workflowStatus = getPuskesmasWorkflowStatus(p);
                 const expeditedControlSlaMeta = getExpeditedControlSlaMeta(p);
                 const puskesmasMedicationCount = getPuskesmasMedicationCount(p);
-                const latestReferral = latestReferralByPatientId.get(String(p.id)) || null;
+                const latestReferral = getDisplayPatientLatestReferral(p);
                 const referralBadgeMeta = latestReferral ? getReferralStatusMeta(latestReferral.status) : null;
                 const saveState = workflowSaveState[p.id] || { saving: false, message: '' };
-                const postClosedActivityMeta = postClosedActivityByPatientId.get(String(p.id)) || { value: 'NONE' };
+                const postClosedActivityMeta = getDisplayPostClosedActivityMeta(p);
                 const transitionIssues = [
                   !p.followUpFacility ? 'Fasilitas follow-up belum ada' : null,
                   !p.caregiverName ? 'Pendamping belum diisi' : null,
@@ -1901,16 +2047,16 @@ export default function ModulPuskesmas({ patients, alerts, resolveAlert, syncLog
                 </thead>
                 <tbody className="divide-y divide-slate-100">
                   {paginatedPatients.map(p => {
-                    const patientOpenAlerts = getPatientOpenAlerts(p.id);
+                    const patientOpenAlerts = getDisplayPatientOpenAlerts(p.id);
                     const appointmentDelta = getAppointmentDelta(p);
-                    const followUpStatus = getPatientFollowUpStatus(p);
+                    const followUpStatus = getDisplayPatientFollowUpStatus(p);
                     const workflowStatus = getPuskesmasWorkflowStatus(p);
                     const expeditedControlSlaMeta = getExpeditedControlSlaMeta(p);
                     const puskesmasMedicationCount = getPuskesmasMedicationCount(p);
-                    const latestReferral = latestReferralByPatientId.get(String(p.id)) || null;
+                    const latestReferral = getDisplayPatientLatestReferral(p);
                     const referralBadgeMeta = latestReferral ? getReferralStatusMeta(latestReferral.status) : null;
                     const saveState = workflowSaveState[p.id] || { saving: false, message: '' };
-                    const postClosedActivityMeta = postClosedActivityByPatientId.get(String(p.id)) || { value: 'NONE' };
+                    const postClosedActivityMeta = getDisplayPostClosedActivityMeta(p);
                     const workflowRowTone = postClosedActivityMeta.value === 'REOPENED'
                       ? 'bg-rose-100/70 hover:bg-rose-100'
                       : postClosedActivityMeta.value === 'MANUAL_REVIEW'
@@ -2060,7 +2206,7 @@ export default function ModulPuskesmas({ patients, alerts, resolveAlert, syncLog
                 </tbody>
               </table>
             </div>
-            {filteredPatients.length > 0 && (
+            {groupedFilteredPatients.length > 0 && (
               <div className="border-t border-slate-200 bg-slate-50 px-4 py-4 sm:px-6 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
                 <p className="text-sm text-slate-500">
                   Menampilkan {filteredPatientsWithPostClosedActivity.length === 0 ? 0 : ((patientPage - 1) * patientPageSize) + 1}-{Math.min(patientPage * patientPageSize, filteredPatientsWithPostClosedActivity.length)} dari {filteredPatientsWithPostClosedActivity.length} pasien.
@@ -2239,7 +2385,7 @@ export default function ModulPuskesmas({ patients, alerts, resolveAlert, syncLog
               {filteredCoordinationPatientsWithPostClosedActivity.map((patient) => {
                 const workflowStatus = getPuskesmasWorkflowStatus(patient);
                 const saveState = workflowSaveState[patient.id] || { saving: false, message: '' };
-                const postClosedActivityMeta = postClosedActivityByPatientId.get(String(patient.id)) || { value: 'NONE' };
+                const postClosedActivityMeta = getDisplayPostClosedActivityMeta(patient);
 
                 return (
                   <div key={`coordination-${patient.id}`} className="px-6 py-5 grid lg:grid-cols-[0.9fr_1.1fr] gap-5">
@@ -2253,7 +2399,7 @@ export default function ModulPuskesmas({ patients, alerts, resolveAlert, syncLog
                       <p className="text-sm text-slate-500 mt-2">{patient.diagnosis} • {patient.followUpFacility || 'Fasilitas follow-up belum diisi'}</p>
                       <div className="mt-3 flex flex-wrap gap-2 text-[10px]">
                         <span className="px-2 py-1 rounded-full bg-cyan-50 text-cyan-700 font-bold">{getPatientLaceSummary(patient)}</span>
-                        <span className="px-2 py-1 rounded-full bg-slate-100 text-slate-600 font-bold">Alert aktif {getPatientOpenAlerts(patient.id).length}</span>
+                        <span className="px-2 py-1 rounded-full bg-slate-100 text-slate-600 font-bold">Alert aktif {getDisplayPatientOpenAlerts(patient.id).length}</span>
                         <span className="px-2 py-1 rounded-full bg-slate-100 text-slate-600 font-bold">Kontrol {patient.appointmentDate || '-'}</span>
                       </div>
                       <p className="text-xs text-slate-400 mt-3">{postClosedActivityMeta.value !== 'NONE' ? postClosedActivityMeta.helper : workflowStatus.note}</p>
@@ -2312,7 +2458,7 @@ export default function ModulPuskesmas({ patients, alerts, resolveAlert, syncLog
               <p className="text-xs uppercase tracking-wider font-bold text-slate-500 mb-3">Ringkasan Koordinasi</p>
               <div className="space-y-3 text-sm">
                 {puskesmasWorkflowStatusOptions.map((option) => {
-                  const total = filteredCoordinationPatients.filter((patient) => (patient.workflowStatus || getPuskesmasWorkflowStatus(patient).value) === option.value).length;
+                  const total = groupedFilteredCoordinationPatients.filter((patient) => (patient.workflowStatus || getPuskesmasWorkflowStatus(patient).value) === option.value).length;
 
                   return (
                     <div key={option.value} className="rounded-xl bg-slate-50 border border-slate-200 p-4 flex items-center justify-between gap-3">

@@ -6,11 +6,16 @@ import Sparkline from './Sparkline';
 
 export default function PatientDetailModal({ patient, alerts, syncLog = [], onUpdatePuskesmasMedication, onStopPuskesmasMedication, onReactivatePuskesmasMedication, onClose }) {
   if (!patient) return null;
+  const dischargeHistory = Array.isArray(patient.dischargeHistory) && patient.dischargeHistory.length > 0
+    ? patient.dischargeHistory
+    : [patient];
+  const patientRecordIds = new Set((patient.groupedPatientIds || [patient.id]).map((value) => String(value)));
+  const patientNames = new Set(dischargeHistory.map((entry) => String(entry.name || '').trim()).filter(Boolean));
   const [editingMedicationId, setEditingMedicationId] = useState(null);
   const [medicationDraft, setMedicationDraft] = useState(() => createDefaultMedication());
   const [medicationActionState, setMedicationActionState] = useState({ saving: false, message: '' });
   const [stopMedicationDialog, setStopMedicationDialog] = useState({ open: false, medication: null, reason: '' });
-  const patientAlerts = alerts.filter(a => a.patientId === patient.id);
+  const patientAlerts = alerts.filter((alert) => patientRecordIds.has(String(alert.patientId)));
   const sysHistory = patient.vitalHistory?.map(v => v.sys) || [];
   const diaHistory = patient.vitalHistory?.map(v => v.dia) || [];
   const gdsHistory = patient.vitalHistory?.map(v => v.gds) || [];
@@ -27,7 +32,10 @@ export default function PatientDetailModal({ patient, alerts, syncLog = [], onUp
     activePatientAlerts.length ? `${activePatientAlerts.length} alert masih aktif` : null,
     patient.risk === 'TINGGI' ? 'Pasien risiko tinggi perlu outreach dini' : null,
   ].filter(Boolean);
-  const patientSyncHistory = syncLog.filter((entry) => entry.patient === patient.name).slice(0, 8);
+  const patientSyncHistory = syncLog
+    .filter((entry) => patientRecordIds.has(String(entry.patientId)) || patientNames.has(String(entry.patient || '').trim()))
+    .sort((left, right) => Number(right.id || 0) - Number(left.id || 0))
+    .slice(0, 8);
   const appointmentDate = patient.appointmentDate ? new Date(patient.appointmentDate) : null;
   const appointmentDelta = appointmentDate && !Number.isNaN(appointmentDate.getTime())
     ? Math.round((new Date(appointmentDate.getFullYear(), appointmentDate.getMonth(), appointmentDate.getDate()) - new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate())) / (1000 * 60 * 60 * 24))
@@ -553,6 +561,57 @@ export default function PatientDetailModal({ patient, alerts, syncLog = [], onUp
               </div>
             </div>
           </div>
+
+          {dischargeHistory.length > 1 && (
+            <div className="bg-white rounded-xl p-4 border border-slate-200">
+              <h4 className="font-bold text-slate-800 text-xs uppercase tracking-wider mb-3 flex items-center gap-1">
+                <ClipboardList className="w-3.5 h-3.5 text-sky-500" /> Riwayat Resume Discharge
+              </h4>
+              <div className="space-y-3">
+                {dischargeHistory.map((entry, index) => (
+                  <div key={entry.id || `${entry.name}-${entry.krsDate}-${index}`} className={`rounded-xl border p-4 ${index === 0 ? 'border-sky-200 bg-sky-50/70' : 'border-slate-200 bg-slate-50/70'}`}>
+                    <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
+                      <div>
+                        <div className="flex flex-wrap items-center gap-2">
+                          <p className="font-bold text-slate-900">{entry.diagnosis || 'Diagnosis belum tercatat'}</p>
+                          {index === 0 && <span className="rounded-full bg-sky-100 px-2 py-0.5 text-[10px] font-bold text-sky-700">Resume terbaru</span>}
+                        </div>
+                        <p className="mt-1 text-xs text-slate-500">KRS {entry.krsDate || '-'} • MRS {entry.mrsDate || '-'} • LOS {entry.los || '-'} hari</p>
+                      </div>
+                      <div className="text-xs text-slate-500 sm:text-right">
+                        <p>Follow-up: <span className="font-semibold text-slate-700">{entry.followUpFacility || '-'}</span></p>
+                        <p className="mt-1">Status: <span className="font-semibold text-slate-700">{entry.workflowStatus || '-'}</span></p>
+                      </div>
+                    </div>
+                    <div className="mt-3 grid gap-3 md:grid-cols-2 xl:grid-cols-4 text-xs text-slate-600">
+                      <div className="rounded-lg border border-white bg-white/80 p-3">
+                        <p className="font-bold text-slate-700">Vital terakhir</p>
+                        <p className="mt-1">TD {entry.sys ?? '-'} / {entry.dia ?? '-'}</p>
+                        <p>GDS {entry.gds ?? '-'}</p>
+                        <p>GDP {entry.gdp ?? '-'}</p>
+                      </div>
+                      <div className="rounded-lg border border-white bg-white/80 p-3">
+                        <p className="font-bold text-slate-700">Panel metabolik</p>
+                        <p className="mt-1">HbA1c {entry.hba1c ?? '-'}</p>
+                        <p>Kolesterol {entry.cholesterol ?? '-'}</p>
+                        <p>Risiko {entry.risk || '-'}</p>
+                      </div>
+                      <div className="rounded-lg border border-white bg-white/80 p-3">
+                        <p className="font-bold text-slate-700">Koordinasi</p>
+                        <p className="mt-1">Pendamping {entry.caregiverName || '-'}</p>
+                        <p>Kontrol {entry.appointmentDate || '-'} {entry.appointmentTime || ''}</p>
+                        <p>Checklist {entry.dischargeChecklist?.length || 0}/{entry.educationChecklist?.length || 0}</p>
+                      </div>
+                      <div className="rounded-lg border border-white bg-white/80 p-3">
+                        <p className="font-bold text-slate-700">Catatan ringkas</p>
+                        <p className="mt-1 line-clamp-3">{entry.carePlan || entry.followUpNotes || 'Belum ada catatan tambahan pada resume ini.'}</p>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
             <div className="bg-white rounded-xl p-4 border border-slate-200">
