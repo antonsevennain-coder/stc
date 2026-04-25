@@ -158,15 +158,59 @@ export default function RsClinicalSection({
         </div>
       </div>
 
-      <div className="mt-5 bg-blue-50/50 border border-blue-100 p-5 rounded-xl">
-        <label className="block text-sm font-bold text-blue-900 mb-3">Tanda Vital Terakhir (Saat Pulang)</label>
-        <div className="grid grid-cols-2 md:grid-cols-6 gap-4">
-          <div><label className="block text-xs text-slate-500">Sistolik (mmHg)</label><input required type="number" className="w-full rounded-lg p-2 border border-slate-200" value={formData.sys} onChange={e => setFormData({ ...formData, sys: e.target.value })} /></div>
-          <div><label className="block text-xs text-slate-500">Diastolik (mmHg)</label><input required type="number" className="w-full rounded-lg p-2 border border-slate-200" value={formData.dia} onChange={e => setFormData({ ...formData, dia: e.target.value })} /></div>
-          <div><label className="block text-xs text-slate-500">GDS (mg/dL)</label><input required type="number" className="w-full rounded-lg p-2 border border-slate-200" value={formData.gds} onChange={e => setFormData({ ...formData, gds: e.target.value })} /></div>
-          <div><label className="block text-xs text-slate-500">GDP (mg/dL) - Opsional</label><input type="number" className="w-full rounded-lg p-2 border border-slate-200" value={formData.gdp} onChange={e => setFormData({ ...formData, gdp: e.target.value })} /></div>
-          <div><label className="block text-xs text-slate-500">HbA1c (%) - Opsional</label><input type="number" step="0.1" className="w-full rounded-lg p-2 border border-slate-200" value={formData.hba1c} onChange={e => setFormData({ ...formData, hba1c: e.target.value })} /></div>
-          <div><label className="block text-xs text-slate-500">Kolesterol (mg/dL) - Opsional</label><input type="number" className="w-full rounded-lg p-2 border border-slate-200" value={formData.cholesterol} onChange={e => setFormData({ ...formData, cholesterol: e.target.value })} /></div>
+      <div className="mt-5 rounded-2xl border border-blue-100 bg-blue-50/70 p-5">
+        <div className="flex flex-col gap-1 md:flex-row md:items-end md:justify-between">
+          <div>
+            <label className="block text-sm font-bold text-blue-900">Tanda Vital Terakhir (Saat Pulang)</label>
+            <p className="mt-1 text-xs text-blue-700">Kelompokkan tekanan darah, glukosa, dan panel metabolik agar lebih cepat dibaca saat serah terima.</p>
+          </div>
+        </div>
+        <div className="mt-4 grid grid-cols-1 gap-4 xl:grid-cols-3">
+          <div className="rounded-2xl border border-blue-100 bg-white p-4 shadow-sm">
+            <p className="text-[11px] font-black uppercase tracking-[0.18em] text-slate-500">Tekanan Darah</p>
+            <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <div>
+                <label className="block text-xs text-slate-500">Sistolik (mmHg)</label>
+                <input required type="number" className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5" value={formData.sys} onChange={e => setFormData({ ...formData, sys: e.target.value })} />
+              </div>
+              <div>
+                <label className="block text-xs text-slate-500">Diastolik (mmHg)</label>
+                <input required type="number" className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5" value={formData.dia} onChange={e => setFormData({ ...formData, dia: e.target.value })} />
+              </div>
+            </div>
+          </div>
+          <div className="rounded-2xl border border-cyan-100 bg-white p-4 shadow-sm">
+            <div className="flex items-center justify-between gap-2">
+              <p className="text-[11px] font-black uppercase tracking-[0.18em] text-slate-500">Glukosa</p>
+              <span className="rounded-full bg-cyan-50 px-2.5 py-1 text-[10px] font-bold text-cyan-700">Wajib: GDS</span>
+            </div>
+            <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <div>
+                <label className="block text-xs text-slate-500">GDS (mg/dL)</label>
+                <input required type="number" className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5" value={formData.gds} onChange={e => setFormData({ ...formData, gds: e.target.value })} />
+              </div>
+              <div>
+                <label className="block text-xs text-slate-500">GDP (mg/dL)</label>
+                <input type="number" className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5" value={formData.gdp} onChange={e => setFormData({ ...formData, gdp: e.target.value })} />
+                <p className="mt-1 text-[11px] text-slate-400">Opsional</p>
+              </div>
+            </div>
+          </div>
+          <div className="rounded-2xl border border-amber-100 bg-white p-4 shadow-sm">
+            <p className="text-[11px] font-black uppercase tracking-[0.18em] text-slate-500">Panel Tambahan</p>
+            <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-1">
+              <div>
+                <label className="block text-xs text-slate-500">HbA1c (%)</label>
+                <input type="number" step="0.1" className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5" value={formData.hba1c} onChange={e => setFormData({ ...formData, hba1c: e.target.value })} />
+                <p className="mt-1 text-[11px] text-slate-400">Opsional</p>
+              </div>
+              <div>
+                <label className="block text-xs text-slate-500">Kolesterol (mg/dL)</label>
+                <input type="number" className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5" value={formData.cholesterol} onChange={e => setFormData({ ...formData, cholesterol: e.target.value })} />
+                <p className="mt-1 text-[11px] text-slate-400">Opsional</p>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 

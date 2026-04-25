@@ -1208,13 +1208,35 @@ export default function ModulRS({ onDischarge, patients = [], syncLog = [], curr
             <h3 className="text-lg font-bold text-slate-800 border-b pb-2 mb-4 flex items-center gap-2">
               <UserPlus className="w-5 h-5 text-blue-500" /> Identitas & Rawat Inap
             </h3>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-              <div><label className="block text-sm font-semibold text-slate-700 mb-1">NIK</label><input required type="text" className="w-full rounded-lg border-slate-300 shadow-sm focus:ring-blue-500 focus:border-blue-500 p-2.5 border" placeholder="3213..." value={formData.nik} onChange={e => setFormData({...formData, nik: e.target.value})} /></div>
-              <div><label className="block text-sm font-semibold text-slate-700 mb-1">Nama Lengkap</label><input required type="text" className="w-full rounded-lg border-slate-300 shadow-sm focus:ring-blue-500 p-2.5 border" value={formData.name} onChange={e => setFormData({...formData, name: e.target.value})} /></div>
-              <div className="grid grid-cols-3 gap-3">
-                <div><label className="block text-sm font-semibold text-slate-700 mb-1">Umur</label><input required type="number" className="w-full rounded-lg border-slate-300 shadow-sm focus:ring-blue-500 p-2.5 border" value={formData.age} onChange={e => setFormData({...formData, age: e.target.value})} /></div>
-                <div><label className="block text-sm font-semibold text-slate-700 mb-1">Jenis Kelamin</label><select className="w-full rounded-lg border-slate-300 shadow-sm focus:ring-blue-500 p-2.5 border bg-white" value={formData.gender} onChange={e => setFormData({...formData, gender: e.target.value})}><option value="">Pilih</option><option value="Laki-laki">Laki-laki</option><option value="Perempuan">Perempuan</option></select></div>
-                <div><label className="block text-sm font-semibold text-slate-700 mb-1">No. HP</label><input required type="text" className="w-full rounded-lg border-slate-300 shadow-sm focus:ring-blue-500 p-2.5 border" value={formData.phone} onChange={e => setFormData({...formData, phone: e.target.value})} /></div>
+            <div className="rounded-2xl border border-slate-200 bg-slate-50/80 p-4 md:p-5">
+              <div className="flex flex-col gap-1 md:flex-row md:items-end md:justify-between">
+                <div>
+                  <p className="text-xs font-black uppercase tracking-[0.18em] text-slate-500">Identitas Pasien</p>
+                  <p className="mt-1 text-sm text-slate-600">Susun identitas utama pasien dengan rapi agar mudah diverifikasi sebelum discharge.</p>
+                </div>
+              </div>
+
+              <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-6">
+                <div className="md:col-span-2">
+                  <label className="mb-1 block text-sm font-semibold text-slate-700">NIK</label>
+                  <input required type="text" className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-3 shadow-sm transition focus:border-blue-500 focus:ring-blue-500" placeholder="3213..." value={formData.nik} onChange={e => setFormData({...formData, nik: e.target.value})} />
+                </div>
+                <div className="md:col-span-2">
+                  <label className="mb-1 block text-sm font-semibold text-slate-700">Nama Lengkap</label>
+                  <input required type="text" className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-3 shadow-sm transition focus:border-blue-500 focus:ring-blue-500" value={formData.name} onChange={e => setFormData({...formData, name: e.target.value})} />
+                </div>
+                <div>
+                  <label className="mb-1 block text-sm font-semibold text-slate-700">Umur</label>
+                  <input required type="number" className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-3 shadow-sm transition focus:border-blue-500 focus:ring-blue-500" value={formData.age} onChange={e => setFormData({...formData, age: e.target.value})} />
+                </div>
+                <div>
+                  <label className="mb-1 block text-sm font-semibold text-slate-700">Jenis Kelamin</label>
+                  <select className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-3 shadow-sm transition focus:border-blue-500 focus:ring-blue-500" value={formData.gender} onChange={e => setFormData({...formData, gender: e.target.value})}><option value="">Pilih</option><option value="Laki-laki">Laki-laki</option><option value="Perempuan">Perempuan</option></select>
+                </div>
+                <div className="md:col-span-3">
+                  <label className="mb-1 block text-sm font-semibold text-slate-700">No. HP</label>
+                  <input required type="text" className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-3 shadow-sm transition focus:border-blue-500 focus:ring-blue-500" value={formData.phone} onChange={e => setFormData({...formData, phone: e.target.value})} />
+                </div>
               </div>
             </div>
 

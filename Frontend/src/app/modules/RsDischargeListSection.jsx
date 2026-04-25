@@ -47,14 +47,18 @@ export default function RsDischargeListSection({
             {rsFilteredPatients.map((patient) => (
               <tr key={patient.id} className="hover:bg-slate-50 transition-colors">
                 <td className="p-4 align-top">
-                  <p className="font-black text-slate-900">{patient.name}</p>
-                  <p className="text-xs text-slate-500 mt-1">NIK: {patient.nik}</p>
-                  <p className="text-xs text-slate-500 mt-1">Domisili: {patient.addressDistrict || '-'} • {patient.addressVillage || '-'}</p>
-                  <p className="text-xs text-slate-500 mt-1">No. HP: {patient.phone}</p>
+                  <div className="max-w-[16rem] space-y-1 break-words whitespace-normal">
+                    <p className="font-black leading-tight text-slate-900">{patient.name}</p>
+                    <p className="text-xs text-slate-500">NIK: {patient.nik}</p>
+                    <p className="text-xs leading-relaxed text-slate-500">Domisili: {patient.addressDistrict || '-'} • {patient.addressVillage || '-'}</p>
+                    <p className="text-xs text-slate-500">No. HP: {patient.phone}</p>
+                  </div>
                 </td>
                 <td className="p-4 align-top">
-                  <p className="font-medium text-slate-800">{patient.diagnosis}</p>
-                  <div className="flex flex-wrap gap-2 mt-2">
+                  <div className="max-w-[18rem] break-words whitespace-normal">
+                    <p className="font-medium leading-relaxed text-slate-800">{patient.diagnosis}</p>
+                  </div>
+                  <div className="mt-2 flex flex-wrap gap-2">
                     <span className={`px-2.5 py-1 rounded-full text-[10px] font-bold ${patient.risk === 'TINGGI' ? 'bg-red-100 text-red-700' : patient.risk === 'SEDANG' ? 'bg-yellow-100 text-yellow-700' : 'bg-green-100 text-green-700'}`}>Risiko {patient.risk}</span>
                     <span className="px-2.5 py-1 rounded-full bg-cyan-50 text-cyan-700 text-[10px] font-bold">{getPatientLaceSummary(patient)}</span>
                   </div>
@@ -65,9 +69,11 @@ export default function RsDischargeListSection({
                   <p className="mt-1">LOS: <span className="font-semibold text-slate-700">{patient.los} hari</span></p>
                 </td>
                 <td className="p-4 align-top text-xs text-slate-500">
-                  <p>{patient.followUpFacility || 'Belum diisi'}</p>
-                  <p className="mt-1">Kontrol: <span className="font-semibold text-slate-700">{patient.appointmentDate || '-'} {patient.appointmentTime || ''}</span></p>
-                  <p className="mt-1">Pendamping: <span className="font-semibold text-slate-700">{patient.caregiverName || '-'}</span></p>
+                  <div className="max-w-[18rem] break-words whitespace-normal leading-relaxed">
+                    <p>{patient.followUpFacility || 'Belum diisi'}</p>
+                    <p className="mt-1">Kontrol: <span className="font-semibold text-slate-700">{patient.appointmentDate || '-'} {patient.appointmentTime || ''}</span></p>
+                    <p className="mt-1">Pendamping: <span className="font-semibold text-slate-700">{patient.caregiverName || '-'}</span></p>
+                  </div>
                   {patient.followUpOverrideReason && <p className="mt-1 text-[10px] text-amber-700">Override: {patient.followUpOverrideReason}</p>}
                   <div className="mt-2 space-y-2">
                     <span className={`inline-flex px-2.5 py-1 rounded-full text-[10px] font-bold ${getRsWorkflowStatus(patient).tone}`}>{getRsWorkflowStatus(patient).label}</span>

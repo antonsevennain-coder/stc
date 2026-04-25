@@ -65,8 +65,10 @@ export default function RsReportsSection({
                       <p className="mt-1 text-[11px] text-slate-500">Pendamping: {patient.caregiverName || '-'} {patient.caregiverPhone ? `(${patient.caregiverPhone})` : ''}</p>
                     </td>
                     <td className="px-3 py-3">
-                      <p className="font-semibold text-slate-900">{patient.diagnosis}</p>
-                      <p className="mt-1 text-[11px] text-slate-500">{patient.diagnosisDetail || patient.secondaryDiagnosis || '-'}</p>
+                      <div className="max-w-[18rem] break-words whitespace-normal">
+                        <p className="font-semibold leading-relaxed text-slate-900">{patient.diagnosis}</p>
+                        <p className="mt-1 text-[11px] leading-relaxed text-slate-500">{patient.diagnosisDetail || patient.secondaryDiagnosis || '-'}</p>
+                      </div>
                     </td>
                     <td className="px-3 py-3">
                       <p className="font-bold text-slate-900">{patient.laceScore ?? '-'} • {patient.risk || '-'}</p>
@@ -74,8 +76,10 @@ export default function RsReportsSection({
                       <p className="mt-1 text-[11px] text-slate-500">MRS {patient.mrsDate || '-'} | KRS {patient.krsDate || '-'} | LOS {patient.los || '-'} hari</p>
                     </td>
                     <td className="px-3 py-3">
-                      <p className="font-semibold text-slate-900">{patient.followUpFacility || '-'}</p>
-                      <p className="mt-1 text-[11px] text-slate-500">Kontrol: {patient.appointmentDate || '-'} {patient.appointmentTime || ''}</p>
+                      <div className="max-w-[18rem] break-words whitespace-normal">
+                        <p className="font-semibold leading-relaxed text-slate-900">{patient.followUpFacility || '-'}</p>
+                        <p className="mt-1 text-[11px] leading-relaxed text-slate-500">Kontrol: {patient.appointmentDate || '-'} {patient.appointmentTime || ''}</p>
+                      </div>
                       {patient.followUpOverrideReason && <p className="mt-1 text-[11px] text-amber-700">Override: {patient.followUpOverrideReason}</p>}
                     </td>
                     <td className="px-3 py-3">
