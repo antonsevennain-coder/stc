@@ -347,6 +347,83 @@ export default function ModulRS({ onDischarge, patients = [], syncLog = [], curr
     .map((item) => item.trim())
     .filter(Boolean);
 
+  const toFormFieldValue = (value) => (value === null || value === undefined ? '' : String(value));
+
+  const openDischargeFormForPatient = (patient) => {
+    const baseFormData = createInitialFormData();
+
+    if (!patient) {
+      setFormData(baseFormData);
+      setWarningSigns([]);
+      setMeds([createDefaultMedication()]);
+      setDischargedPatient(null);
+      setRsSubmenu('form');
+      return;
+    }
+
+    const laceComponents = patient.laceComponents || {};
+    setFormData({
+      ...baseFormData,
+      nik: toFormFieldValue(patient.nik),
+      name: toFormFieldValue(patient.name),
+      gender: toFormFieldValue(patient.gender),
+      age: toFormFieldValue(patient.age),
+      phone: toFormFieldValue(patient.phone),
+      addressLine: toFormFieldValue(patient.addressLine),
+      addressVillage: toFormFieldValue(patient.addressVillage),
+      addressDistrict: toFormFieldValue(patient.addressDistrict),
+      addressCity: toFormFieldValue(patient.addressCity || baseFormData.addressCity),
+      addressPostalCode: toFormFieldValue(patient.addressPostalCode),
+      diagnosis: toFormFieldValue(patient.diagnosis || baseFormData.diagnosis),
+      diagnosisDetail: toFormFieldValue(patient.diagnosisDetail),
+      secondaryDiagnosis: toFormFieldValue(patient.secondaryDiagnosis),
+      laceAcuteAdmission: toFormFieldValue(laceComponents.acuteAdmission),
+      laceComorbidityScore: toFormFieldValue(laceComponents.comorbidity),
+      laceEmergencyVisits: toFormFieldValue(laceComponents.emergencyVisits),
+      mrsDate: toFormFieldValue(patient.mrsDate),
+      krsDate: toFormFieldValue(patient.krsDate),
+      los: toFormFieldValue(patient.los),
+      roomUnit: toFormFieldValue(patient.roomUnit),
+      doctorName: toFormFieldValue(patient.doctorName),
+      weight: toFormFieldValue(patient.weight),
+      height: toFormFieldValue(patient.height),
+      bmi: toFormFieldValue(patient.bmi),
+      sys: toFormFieldValue(patient.sys),
+      dia: toFormFieldValue(patient.dia),
+      gds: toFormFieldValue(patient.gds),
+      gdp: toFormFieldValue(patient.gdp),
+      hba1c: toFormFieldValue(patient.hba1c),
+      cholesterol: toFormFieldValue(patient.cholesterol),
+      allergies: toFormFieldValue(patient.allergies),
+      functionalStatus: toFormFieldValue(patient.functionalStatus || baseFormData.functionalStatus),
+      dischargeCondition: toFormFieldValue(patient.dischargeCondition || baseFormData.dischargeCondition),
+      caregiverName: toFormFieldValue(patient.caregiverName),
+      caregiverPhone: toFormFieldValue(patient.caregiverPhone),
+      accessAccountMode: toFormFieldValue(patient.accessAccount?.mode || baseFormData.accessAccountMode),
+      appointmentDate: toFormFieldValue(patient.appointmentDate),
+      appointmentTime: toFormFieldValue(patient.appointmentTime),
+      followUpFacility: toFormFieldValue(patient.followUpFacility || baseFormData.followUpFacility),
+      followUpOverrideReason: toFormFieldValue(patient.followUpOverrideReason),
+      transportPlan: toFormFieldValue(patient.transportPlan || baseFormData.transportPlan),
+      diet: toFormFieldValue(patient.diet),
+      activityLimit: toFormFieldValue(patient.activityLimit),
+      carePlan: toFormFieldValue(patient.carePlan),
+      followUpNotes: toFormFieldValue(patient.followUpNotes),
+      comorbiditiesText: Array.isArray(patient.comorbidities) ? patient.comorbidities.join(', ') : '',
+      proceduresText: Array.isArray(patient.procedures) ? patient.procedures.join(', ') : '',
+      dischargeChecklist: Array.isArray(patient.dischargeChecklist) ? [...patient.dischargeChecklist] : [],
+      educationChecklist: Array.isArray(patient.educationChecklist) ? [...patient.educationChecklist] : [],
+    });
+    setWarningSigns(Array.isArray(patient.warningSigns) ? [...patient.warningSigns] : []);
+    setMeds(
+      Array.isArray(patient.medications) && patient.medications.length > 0
+        ? patient.medications.map((medication) => createDefaultMedication(medication))
+        : [createDefaultMedication()]
+    );
+    setDischargedPatient(null);
+    setRsSubmenu('form');
+  };
+
   const laceLosScore = getLaceLosScore(formData.los);
   const laceAcuteAdmissionScore = formData.laceAcuteAdmission === '' ? null : Number(formData.laceAcuteAdmission);
   const laceComorbidityScore = formData.laceComorbidityScore === '' ? null : Number(formData.laceComorbidityScore);
@@ -1363,6 +1440,7 @@ export default function ModulRS({ onDischarge, patients = [], syncLog = [], curr
           workflowSaveState={workflowSaveState}
           setDischargedPatient={setDischargedPatient}
           setRsSubmenu={setRsSubmenu}
+          onCreateDischargeFromPatient={openDischargeFormForPatient}
         />
       )}
 

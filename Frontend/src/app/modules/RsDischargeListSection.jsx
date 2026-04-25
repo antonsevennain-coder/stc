@@ -14,6 +14,7 @@ export default function RsDischargeListSection({
   workflowSaveState,
   setDischargedPatient,
   setRsSubmenu,
+  onCreateDischargeFromPatient,
 }) {
   return (
     <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
@@ -104,7 +105,7 @@ export default function RsDischargeListSection({
                     <button type="button" onClick={() => setDischargedPatient(patient)} className="px-3 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-xs font-bold transition-colors">
                       Lihat Resume
                     </button>
-                    <button type="button" onClick={() => setRsSubmenu('form')} className="px-3 py-1.5 rounded-lg bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200 text-xs font-bold transition-colors">
+                    <button type="button" onClick={() => (onCreateDischargeFromPatient ? onCreateDischargeFromPatient(patient) : setRsSubmenu('form'))} className="px-3 py-1.5 rounded-lg bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200 text-xs font-bold transition-colors">
                       Buat Discharge Baru
                     </button>
                   </div>
