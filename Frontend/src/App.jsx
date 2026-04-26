@@ -1,10 +1,11 @@
 import React, { Suspense, lazy, useState, useEffect, useCallback, useRef } from 'react';
 import { App as CapacitorApp } from '@capacitor/app';
 import { Capacitor } from '@capacitor/core';
-import { 
-  Activity,
+import {
+  Activity, AlertTriangle, ArrowRight, ArrowRightLeft, BarChart3,
+  ClipboardList, FileText, PhoneOutgoing, Printer, User,
   Stethoscope, Home, Smartphone,
-  RefreshCw, LogOut, Users, Layers
+  RefreshCw, LogOut, Users, Layers,
 } from 'lucide-react';
 import {
   changePassword as changePasswordRequest,
@@ -114,6 +115,8 @@ function getRoleRestrictionMessage(expectedRole) {
 export default function App() {
   const [session, setSession] = useState(() => getSession());
   const [activeTab, setActiveTab] = useState('RS');
+  const [rsSubmenu, setRsSubmenu] = useState('dashboard');
+  const [puskesmasSubmenu, setPuskesmasSubmenu] = useState('dashboard');
   const [appBranding, setAppBranding] = useState(defaultAppBranding);
   const [viewportWidth, setViewportWidth] = useState(() => (
     typeof window === 'undefined' ? 1280 : window.innerWidth
@@ -1124,6 +1127,51 @@ export default function App() {
     ? [...new Set([...(roleTabAccess[session?.user?.role] || ['PASIEN']), 'ADMIN'])]
     : (roleTabAccess[session?.user?.role] || ['PASIEN']);
   const visibleTabs = tabConfig.filter((tab) => allowedTabs.includes(tab.id));
+
+  const role = session?.user?.role || '';
+  const rsSubmenuTabConfig = [
+    { id: 'RS_dashboard', subId: 'dashboard', parentTab: 'RS', icon: BarChart3, label: 'Dasbor', activeClasses: 'border-blue-500 text-blue-700 font-bold bg-blue-50/50', iconActive: 'text-blue-600' },
+    { id: 'RS_form', subId: 'form', parentTab: 'RS', icon: FileText, label: 'Form E-Discharge Planning', activeClasses: 'border-blue-500 text-blue-700 font-bold bg-blue-50/50', iconActive: 'text-blue-600' },
+    { id: 'RS_list', subId: 'list', parentTab: 'RS', icon: ClipboardList, label: 'Daftar Pasien/Discharge', activeClasses: 'border-blue-500 text-blue-700 font-bold bg-blue-50/50', iconActive: 'text-blue-600' },
+    { id: 'RS_referrals', subId: 'referrals', parentTab: 'RS', icon: ArrowRightLeft, label: 'Antrean Rujukan', activeClasses: 'border-blue-500 text-blue-700 font-bold bg-blue-50/50', iconActive: 'text-blue-600' },
+    { id: 'RS_reports', subId: 'reports', parentTab: 'RS', icon: Printer, label: 'Laporan', activeClasses: 'border-blue-500 text-blue-700 font-bold bg-blue-50/50', iconActive: 'text-blue-600' },
+    { id: 'RS_settings', subId: 'settings', parentTab: 'RS', icon: User, label: 'Pengaturan Profil', activeClasses: 'border-blue-500 text-blue-700 font-bold bg-blue-50/50', iconActive: 'text-blue-600' },
+  ];
+  const puskesmasSubmenuTabConfig = [
+    { id: 'PKM_dashboard', subId: 'dashboard', parentTab: 'PUSKESMAS', icon: Activity, label: 'Dasbor', activeClasses: 'border-teal-500 text-teal-700 font-bold bg-teal-50/50', iconActive: 'text-teal-600' },
+    { id: 'PKM_patients', subId: 'patients', parentTab: 'PUSKESMAS', icon: PhoneOutgoing, label: 'Pasien & Tindak Lanjut', activeClasses: 'border-teal-500 text-teal-700 font-bold bg-teal-50/50', iconActive: 'text-teal-600' },
+    { id: 'PKM_alerts', subId: 'alerts', parentTab: 'PUSKESMAS', icon: AlertTriangle, label: 'Alert & Rujukan', activeClasses: 'border-teal-500 text-teal-700 font-bold bg-teal-50/50', iconActive: 'text-teal-600' },
+    { id: 'PKM_referrals', subId: 'referrals', parentTab: 'PUSKESMAS', icon: ArrowRight, label: 'Rujukan RS', activeClasses: 'border-teal-500 text-teal-700 font-bold bg-teal-50/50', iconActive: 'text-teal-600' },
+    { id: 'PKM_reports', subId: 'reports', parentTab: 'PUSKESMAS', icon: FileText, label: 'Laporan', activeClasses: 'border-teal-500 text-teal-700 font-bold bg-teal-50/50', iconActive: 'text-teal-600' },
+    { id: 'PKM_settings', subId: 'settings', parentTab: 'PUSKESMAS', icon: User, label: 'Pengaturan Profil', activeClasses: 'border-teal-500 text-teal-700 font-bold bg-teal-50/50', iconActive: 'text-teal-600' },
+  ];
+  const adminTab = tabConfig.find((t) => t.id === 'ADMIN');
+  const effectiveVisibleTabs = (() => {
+    if (role === 'rs') {
+      return canAccessAdminPanel && adminTab ? [...rsSubmenuTabConfig, adminTab] : rsSubmenuTabConfig;
+    }
+    if (role === 'puskesmas') {
+      return canAccessAdminPanel && adminTab ? [...puskesmasSubmenuTabConfig, adminTab] : puskesmasSubmenuTabConfig;
+    }
+    return visibleTabs;
+  })();
+  const isTabActive = (tab) => {
+    if (tab.parentTab === 'RS') return activeTab === 'RS' && rsSubmenu === tab.subId;
+    if (tab.parentTab === 'PUSKESMAS') return activeTab === 'PUSKESMAS' && puskesmasSubmenu === tab.subId;
+    return activeTab === tab.id;
+  };
+  const handleTabClick = (tab) => {
+    if (tab.parentTab === 'RS') {
+      setActiveTab('RS');
+      setRsSubmenu(tab.subId);
+    } else if (tab.parentTab === 'PUSKESMAS') {
+      setActiveTab('PUSKESMAS');
+      setPuskesmasSubmenu(tab.subId);
+    } else {
+      setActiveTab(tab.id);
+    }
+  };
+  const isRsOrPuskesmasRole = role === 'rs' || role === 'puskesmas';
   const useMobileAppShell = ['kader', 'pasien'].includes(session?.user?.role || '') && viewportWidth < 1024;
 
   useEffect(() => {
@@ -1220,19 +1268,21 @@ export default function App() {
           </header>
 
           <nav className="bg-white shadow-sm border-b border-slate-200 sticky top-0 z-10">
-            <div className="max-w-7xl mx-auto flex overflow-x-auto scrollbar-hide">
-              {visibleTabs.map((tab) => (
+            <div className={isRsOrPuskesmasRole ? 'w-full flex overflow-x-auto scrollbar-hide' : 'max-w-7xl mx-auto flex overflow-x-auto scrollbar-hide'}>
+              {effectiveVisibleTabs.map((tab) => (
                 <button
                   key={tab.id}
-                  onClick={() => setActiveTab(tab.id)}
-                  className={`flex-1 py-4 px-4 flex items-center justify-center gap-2 border-b-4 transition-all min-w-[160px] ${
-                    activeTab === tab.id
+                  onClick={() => handleTabClick(tab)}
+                  className={`flex-1 flex items-center justify-center border-b-4 transition-all ${
+                    isRsOrPuskesmasRole ? 'py-3 px-3 gap-1.5 text-xs' : 'py-4 px-4 gap-2 min-w-[160px]'
+                  } ${
+                    isTabActive(tab)
                       ? tab.activeClasses
                       : 'border-transparent text-slate-500 hover:bg-slate-50 hover:text-slate-700'
                   }`}
                 >
-                  <span className="relative inline-flex">
-                    <tab.icon className={`w-5 h-5 ${activeTab === tab.id ? tab.iconActive : ''}`} />
+                  <span className="relative inline-flex shrink-0">
+                    <tab.icon className={`${isRsOrPuskesmasRole ? 'w-4 h-4' : 'w-5 h-5'} ${isTabActive(tab) ? tab.iconActive : ''}`} />
                     {tab.id === 'PASIEN' && patientUnreadBackendAlertCount > 0 && (
                       <span className="absolute -right-2 -top-2 min-w-5 rounded-full bg-rose-500 px-1.5 py-0.5 text-[10px] font-black leading-none text-white">
                         {patientUnreadBackendAlertCount > 9 ? '9+' : patientUnreadBackendAlertCount}
@@ -1247,7 +1297,7 @@ export default function App() {
         </>
       )}
 
-      <main className={useMobileAppShell ? 'flex-1 w-full' : 'flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto w-full'}>
+      <main className={useMobileAppShell ? 'flex-1 w-full' : isRsOrPuskesmasRole ? 'flex-1 p-4 sm:p-6 w-full' : 'flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto w-full'}>
         {errorMessage && (
           <div className="mb-6 bg-red-50 border border-red-200 text-red-700 rounded-2xl px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <div>
@@ -1277,8 +1327,8 @@ export default function App() {
             }
           >
             <>
-              {activeTab === 'RS' && <ModulRS onDischarge={handleDischarge} patients={patients} syncLog={syncLog} currentUser={session.user} onUpdateOwnProfile={handleUpdateOwnProfile} onUpdateWorkflowStatus={(patientId, payload) => reloadAfterMutation(() => updatePatientWorkflowStatusRequest(patientId, payload))} onUpdateSyncLogStatus={(logId, payload) => reloadAfterMutation(() => updateSyncLogStatusRequest(logId, payload))} />}
-              {activeTab === 'PUSKESMAS' && <ModulPuskesmas patients={patients} alerts={alerts} resolveAlert={handleResolveAlert} syncLog={syncLog} evaluateHealthData={handleEvaluatePatient} currentUser={session.user} assignableKaders={assignableKaders} onUpdateOwnProfile={handleUpdateOwnProfile} onUpdateWorkflowStatus={(patientId, payload) => reloadAfterMutation(() => updatePatientWorkflowStatusRequest(patientId, payload))} onUpdateKaderAssignment={(patientId, payload) => reloadAfterMutation(() => updatePatientKaderAssignmentRequest(patientId, payload))} onAddTherapyChange={handleAddPatientTherapyChange} onUpdatePuskesmasMedication={handleUpdatePatientMedicationCatalogEntry} onStopPuskesmasMedication={handleStopPatientMedicationCatalogEntry} onReactivatePuskesmasMedication={handleReactivatePatientMedicationCatalogEntry} onRespondExpeditedControl={handleRespondExpeditedControl} onUpdateSyncLogStatus={(logId, payload) => reloadAfterMutation(() => updateSyncLogStatusRequest(logId, payload))} />}
+              {activeTab === 'RS' && <ModulRS onDischarge={handleDischarge} patients={patients} syncLog={syncLog} currentUser={session.user} onUpdateOwnProfile={handleUpdateOwnProfile} externalSubmenu={role === 'rs' ? rsSubmenu : undefined} onExternalSubmenuChange={role === 'rs' ? setRsSubmenu : undefined} hideSubmenuGrid={role === 'rs'} onUpdateWorkflowStatus={(patientId, payload) => reloadAfterMutation(() => updatePatientWorkflowStatusRequest(patientId, payload))} onUpdateSyncLogStatus={(logId, payload) => reloadAfterMutation(() => updateSyncLogStatusRequest(logId, payload))} />}
+              {activeTab === 'PUSKESMAS' && <ModulPuskesmas patients={patients} alerts={alerts} resolveAlert={handleResolveAlert} syncLog={syncLog} evaluateHealthData={handleEvaluatePatient} currentUser={session.user} assignableKaders={assignableKaders} onUpdateOwnProfile={handleUpdateOwnProfile} externalSubmenu={role === 'puskesmas' ? puskesmasSubmenu : undefined} onExternalSubmenuChange={role === 'puskesmas' ? setPuskesmasSubmenu : undefined} hideSubmenuGrid={role === 'puskesmas'} onUpdateWorkflowStatus={(patientId, payload) => reloadAfterMutation(() => updatePatientWorkflowStatusRequest(patientId, payload))} onUpdateKaderAssignment={(patientId, payload) => reloadAfterMutation(() => updatePatientKaderAssignmentRequest(patientId, payload))} onAddTherapyChange={handleAddPatientTherapyChange} onUpdatePuskesmasMedication={handleUpdatePatientMedicationCatalogEntry} onStopPuskesmasMedication={handleStopPatientMedicationCatalogEntry} onReactivatePuskesmasMedication={handleReactivatePatientMedicationCatalogEntry} onRespondExpeditedControl={handleRespondExpeditedControl} onUpdateSyncLogStatus={(logId, payload) => reloadAfterMutation(() => updateSyncLogStatusRequest(logId, payload))} />}
               {activeTab === 'KADER' && <ModulKader patients={patients} alerts={alerts} syncLog={syncLog} currentUser={session.user} evaluateHealthData={handleEvaluatePatient} onUpdateVisitStatus={(patientId, payload) => reloadAfterMutation(() => updatePatientKaderVisitStatusRequest(patientId, payload))} onRequestExpeditedControl={handleRequestExpeditedControl} onLogout={handleLogout} />}
               {activeTab === 'PASIEN' && <ModulPasien patients={patients} alerts={alerts} syncLog={syncLog} selfCheckEntries={selfCheckEntries} patientNotificationState={patientNotificationState} currentUser={session.user} liveConnectionStatus={patientLiveConnectionStatus} liveConnectionUpdatedAtLabel={patientLiveLastEventAtLabel} evaluateHealthData={handleEvaluatePatient} onUpdateMedicationTracker={handleUpdateMedicationTracker} onUpdateSelfCheckDraft={handleUpdateSelfCheckDraft} onMarkBackendAlertsRead={handleMarkPatientBackendAlertsRead} onUnreadBackendAlertsChange={setPatientUnreadBackendAlertCount} onRequestExpeditedControl={handleRequestExpeditedControl} onLogout={handleLogout} />}
               {activeTab === 'WORKFLOW' && <ModulWorkflow syncLog={syncLog} alerts={alerts} patients={patients} workflowSteps={workflowSteps} workflowNotifications={workflowNotifications} workflowNotificationState={workflowNotificationState} liveConnectionStatus={workflowLiveConnectionStatus} liveConnectionUpdatedAtLabel={workflowLiveLastEventAtLabel} onViewportChange={setIsWorkflowPanelInViewport} onMarkWorkflowNotificationsRead={handleMarkWorkflowNotificationsRead} />}

@@ -170,7 +170,7 @@ function getReferralResponseSlaMeta(timestamp, status) {
   };
 }
 
-export default function ModulRS({ onDischarge, patients = [], syncLog = [], currentUser = null, onUpdateOwnProfile, onUpdateWorkflowStatus, onUpdateSyncLogStatus }) {
+export default function ModulRS({ onDischarge, patients = [], syncLog = [], currentUser = null, onUpdateOwnProfile, externalSubmenu, onExternalSubmenuChange, hideSubmenuGrid = false, onUpdateWorkflowStatus, onUpdateSyncLogStatus }) {
   const diagnosisProfiles = {
     'Diabetes Mellitus Tipe 2 (E11)': {
       diagnosisDetail: 'Kontrol glikemik perlu dipantau ketat pasca pulang.',
@@ -302,7 +302,12 @@ export default function ModulRS({ onDischarge, patients = [], syncLog = [], curr
   const [meds, setMeds] = useState([createDefaultMedication()]);
   const [warningSigns, setWarningSigns] = useState([]);
   const [dischargedPatient, setDischargedPatient] = useState(null);
-  const [rsSubmenu, setRsSubmenu] = useState('dashboard');
+  const [rsSubmenuInternal, setRsSubmenuInternal] = useState('dashboard');
+  const rsSubmenu = externalSubmenu !== undefined ? externalSubmenu : rsSubmenuInternal;
+  const setRsSubmenu = (value) => {
+    setRsSubmenuInternal(value);
+    if (onExternalSubmenuChange) onExternalSubmenuChange(value);
+  };
   const [rsListQuery, setRsListQuery] = useState('');
   const [rsListRiskFilter, setRsListRiskFilter] = useState('ALL');
   const [rsReportRiskFilter, setRsReportRiskFilter] = useState('ALL');
@@ -1199,6 +1204,7 @@ export default function ModulRS({ onDischarge, patients = [], syncLog = [], curr
           </div>
         </div>
 
+        {!hideSubmenuGrid && (
         <div className="px-4 py-4 border-t border-white/10 bg-slate-50">
           <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-3">
             {rsSubmenuItems.map((item) => (
@@ -1228,6 +1234,7 @@ export default function ModulRS({ onDischarge, patients = [], syncLog = [], curr
             ))}
           </div>
         </div>
+        )}
       </div>
 
       {rsSubmenu === 'dashboard' && (

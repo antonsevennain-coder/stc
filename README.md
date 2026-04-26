@@ -2,6 +2,33 @@
 
 Sistem STC dengan frontend React/Vite dan backend Express yang sekarang memakai PostgreSQL.
 
+## Dokumentasi Operasional
+
+Dokumen penggunaan dan operasional STC tersedia di:
+
+1. [docs/STC_BUKU_MANUAL.md](docs/STC_BUKU_MANUAL.md)
+2. [docs/STC_SOP_OPERASIONAL.md](docs/STC_SOP_OPERASIONAL.md)
+3. [docs/MANUAL_STC_RS.md](docs/MANUAL_STC_RS.md)
+4. [docs/MANUAL_STC_PUSKESMAS.md](docs/MANUAL_STC_PUSKESMAS.md)
+5. [docs/MANUAL_STC_KADER.md](docs/MANUAL_STC_KADER.md)
+6. [docs/MANUAL_STC_PASIEN.md](docs/MANUAL_STC_PASIEN.md)
+7. [docs/MANUAL_STC_ADMIN.md](docs/MANUAL_STC_ADMIN.md)
+8. [docs/MANUAL_STC_WORKFLOW.md](docs/MANUAL_STC_WORKFLOW.md)
+9. [docs/STC_SOP_OPERASIONAL_FORMAL.md](docs/STC_SOP_OPERASIONAL_FORMAL.md)
+10. [docs/STC_SOP_OPERASIONAL_FORMAL_PRINT.html](docs/STC_SOP_OPERASIONAL_FORMAL_PRINT.html)
+11. [docs/MANUAL_STC_RS_PRINT.html](docs/MANUAL_STC_RS_PRINT.html)
+12. [docs/MANUAL_STC_PUSKESMAS_PRINT.html](docs/MANUAL_STC_PUSKESMAS_PRINT.html)
+13. [docs/MANUAL_STC_KADER_PRINT.html](docs/MANUAL_STC_KADER_PRINT.html)
+14. [docs/MANUAL_STC_PASIEN_PRINT.html](docs/MANUAL_STC_PASIEN_PRINT.html)
+15. [docs/MANUAL_STC_ADMIN_PRINT.html](docs/MANUAL_STC_ADMIN_PRINT.html)
+16. [docs/MANUAL_STC_WORKFLOW_PRINT.html](docs/MANUAL_STC_WORKFLOW_PRINT.html)
+17. [docs/DOKUMEN_RESMI_STC.md](docs/DOKUMEN_RESMI_STC.md)
+18. [docs/DOKUMEN_RESMI_STC.html](docs/DOKUMEN_RESMI_STC.html)
+19. [docs/STC_MODEL_BLUEPRINT.md](docs/STC_MODEL_BLUEPRINT.md)
+20. [docs/STC_MODEL_BLUEPRINT_PRINT.html](docs/STC_MODEL_BLUEPRINT_PRINT.html)
+21. [docs/TEMPLATE_DOKUMEN_RESMI_STC.md](docs/TEMPLATE_DOKUMEN_RESMI_STC.md)
+22. [docs/stc-print.css](docs/stc-print.css)
+
 ## Menjalankan PostgreSQL lokal
 
 Dari folder `backend`, jalankan:

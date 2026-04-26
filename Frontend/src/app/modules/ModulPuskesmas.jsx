@@ -217,15 +217,21 @@ function playOverdueSlaAlertTone() {
   }
 }
 
-export default function ModulPuskesmas({ patients, alerts, resolveAlert, syncLog, evaluateHealthData, currentUser, assignableKaders = [], onUpdateOwnProfile, onUpdateWorkflowStatus, onUpdateKaderAssignment, onAddTherapyChange, onUpdatePuskesmasMedication, onStopPuskesmasMedication, onReactivatePuskesmasMedication, onRespondExpeditedControl, onUpdateSyncLogStatus }) {
+export default function ModulPuskesmas({ patients, alerts, resolveAlert, syncLog, evaluateHealthData, currentUser, assignableKaders = [], onUpdateOwnProfile, externalSubmenu, onExternalSubmenuChange, hideSubmenuGrid = false, onUpdateWorkflowStatus, onUpdateKaderAssignment, onAddTherapyChange, onUpdatePuskesmasMedication, onStopPuskesmasMedication, onReactivatePuskesmasMedication, onRespondExpeditedControl, onUpdateSyncLogStatus }) {
   const PAGE_SIZE_OPTIONS = [5, 10, 20];
   const coordinationFieldClassName = 'w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-xs text-slate-800 shadow-sm shadow-slate-200/70 outline-none transition focus:border-teal-500 focus:ring-2 focus:ring-teal-100 disabled:bg-slate-100 disabled:text-slate-400';
   const coordinationFieldClassNameMd = 'w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-800 shadow-sm shadow-slate-200/70 outline-none transition focus:border-teal-500 focus:ring-2 focus:ring-teal-100 disabled:bg-slate-100 disabled:text-slate-400';
   const coordinationTextareaClassName = 'w-full min-h-[88px] rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-xs text-slate-800 shadow-sm shadow-slate-200/70 outline-none transition placeholder:text-slate-400 focus:border-teal-500 focus:ring-2 focus:ring-teal-100';
   const coordinationTextareaClassNameMd = 'w-full min-h-[92px] rounded-2xl border border-slate-300 bg-white px-3.5 py-3 text-sm text-slate-800 shadow-sm shadow-slate-200/70 outline-none transition placeholder:text-slate-400 focus:border-teal-500 focus:ring-2 focus:ring-teal-100';
   const [selectedPatient, setSelectedPatient] = useState(null);
-  const [puskesmasSubmenu, setPuskesmasSubmenu] = useState('dashboard');
+  const [puskesmasSubmenuInternal, setPuskesmasSubmenuInternal] = useState('dashboard');
+  const puskesmasSubmenu = externalSubmenu !== undefined ? externalSubmenu : puskesmasSubmenuInternal;
+  const setPuskesmasSubmenu = (value) => {
+    setPuskesmasSubmenuInternal(value);
+    if (onExternalSubmenuChange) onExternalSubmenuChange(value);
+  };
   const [kaderPickerState, setKaderPickerState] = useState({ open: false, patient: null, query: '' });
+  const [isFilterPanelOpen, setIsFilterPanelOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
   const [riskFilter, setRiskFilter] = useState('ALL');
   const [focusFilter, setFocusFilter] = useState('ALL');
@@ -238,6 +244,7 @@ export default function ModulPuskesmas({ patients, alerts, resolveAlert, syncLog
   const [puskesmasReportFacilityFilter, setPuskesmasReportFacilityFilter] = useState('ALL');
   const [puskesmasReportTherapyFilter, setPuskesmasReportTherapyFilter] = useState('ALL');
   const [coordinationStatusFilter, setCoordinationStatusFilter] = useState('ALL');
+  const [patientPageTab, setPatientPageTab] = useState('followup');
   const [postClosedActivityFilter, setPostClosedActivityFilter] = useState('ALL');
   const [puskesmasReportStartDate, setPuskesmasReportStartDate] = useState('');
   const [puskesmasReportEndDate, setPuskesmasReportEndDate] = useState('');
@@ -962,6 +969,7 @@ export default function ModulPuskesmas({ patients, alerts, resolveAlert, syncLog
   const focusOutreachForm = (patientId) => {
     const displayPatient = getDisplayPatientById(patientId);
     setPuskesmasSubmenu('patients');
+    setPatientPageTab('followup');
     setSelectedOutreachPatientId(String(displayPatient?.id || patientId));
     setOutreachFeedback('');
     setIsOutreachSpotlightVisible(true);
@@ -1339,21 +1347,47 @@ export default function ModulPuskesmas({ patients, alerts, resolveAlert, syncLog
     setSortMode('priority');
   };
 
+  const activeFilterCount = [riskFilter !== 'ALL', focusFilter !== 'ALL', laceFilter !== 'ALL', alertFilter !== 'ALL', sortMode !== 'priority', searchTerm.trim() !== ''].filter(Boolean).length;
+
   const renderOperationalFilterPanel = () => (
     <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-      <div className="px-6 py-4 border-b border-slate-200 bg-slate-50 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
-        <div>
-          <p className="text-xs uppercase tracking-wider font-bold text-slate-500">Filter Pasien</p>
-          <h3 className="text-lg font-black text-slate-900 mt-1">Filter pasien dan prioritas tindak lanjut</h3>
+      <button
+        type="button"
+        onClick={() => setIsFilterPanelOpen((prev) => !prev)}
+        className="w-full px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 hover:bg-slate-50 transition-colors text-left"
+      >
+        <div className="flex items-center gap-3">
+          <ChevronDown className={`w-5 h-5 text-slate-500 transition-transform duration-200 ${isFilterPanelOpen ? '' : '-rotate-90'}`} />
+          <div>
+            <p className="text-xs uppercase tracking-wider font-bold text-slate-500">Filter Pasien</p>
+            <h3 className="text-base font-black text-slate-900 mt-0.5">Filter pasien dan prioritas tindak lanjut</h3>
+          </div>
+          {activeFilterCount > 0 && (
+            <span className="inline-flex items-center justify-center rounded-full bg-teal-600 text-white text-[10px] font-black min-w-5 h-5 px-1.5">{activeFilterCount}</span>
+          )}
         </div>
-        <div className="flex flex-wrap gap-2">
-          <button type="button" onClick={resetOperationalFilters} className="rounded-xl border border-slate-200 bg-white hover:bg-slate-50 px-4 py-2 text-sm font-bold text-slate-700 transition-colors">
-            Atur ulang filter
-          </button>
+        <div className="flex flex-wrap gap-2 sm:items-center">
+          {activeFilterCount > 0 && (
+            <button
+              type="button"
+              onClick={(e) => { e.stopPropagation(); resetOperationalFilters(); }}
+              className="rounded-xl border border-slate-200 bg-white hover:bg-slate-50 px-3 py-1.5 text-xs font-bold text-slate-700 transition-colors"
+            >
+              Atur ulang
+            </button>
+          )}
+          {!isFilterPanelOpen && (
+            <span className="text-xs text-teal-600 font-bold">
+              {groupedFilteredPatients.length} pasien
+            </span>
+          )}
         </div>
-      </div>
+      </button>
 
-      <div className="p-6 grid 2xl:grid-cols-[1.15fr_0.85fr] gap-6">
+      {isFilterPanelOpen && (
+        <>
+          <div className="border-t border-slate-200" />
+          <div className="p-6 grid 2xl:grid-cols-[1.15fr_0.85fr] gap-6">
         <div className="space-y-4">
           <div className="grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-12 gap-3">
             <div className="min-w-0 md:col-span-2 2xl:col-span-4">
@@ -1460,6 +1494,8 @@ export default function ModulPuskesmas({ patients, alerts, resolveAlert, syncLog
           </div>
         </div>
       </div>
+        </>
+      )}
     </div>
   );
 
@@ -1615,6 +1651,7 @@ export default function ModulPuskesmas({ patients, alerts, resolveAlert, syncLog
           </div>
         </div>
 
+        {!hideSubmenuGrid && (
         <div className="px-4 py-4 border-t border-white/10 bg-slate-50">
           <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-3">
             {puskesmasSubmenuItems.map((item) => (
@@ -1642,6 +1679,7 @@ export default function ModulPuskesmas({ patients, alerts, resolveAlert, syncLog
             ))}
           </div>
         </div>
+        )}
       </div>
 
       {puskesmasSubmenu === 'dashboard' && (
@@ -1766,6 +1804,24 @@ export default function ModulPuskesmas({ patients, alerts, resolveAlert, syncLog
       )}
 
       {puskesmasSubmenu === 'patients' && (
+        <>
+          <div className="flex bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <button
+              type="button"
+              onClick={() => setPatientPageTab('followup')}
+              className={`flex-1 flex items-center justify-center gap-2 px-5 py-3.5 text-sm font-bold transition-colors border-b-2 ${patientPageTab === 'followup' ? 'border-teal-500 text-teal-700 bg-teal-50' : 'border-transparent text-slate-500 hover:text-slate-700 hover:bg-slate-50'}`}
+            >
+              <PhoneOutgoing className="w-4 h-4" /> Tindak Lanjut Puskesmas
+            </button>
+            <button
+              type="button"
+              onClick={() => setPatientPageTab('coordination')}
+              className={`flex-1 flex items-center justify-center gap-2 px-5 py-3.5 text-sm font-bold transition-colors border-b-2 ${patientPageTab === 'coordination' ? 'border-teal-500 text-teal-700 bg-teal-50' : 'border-transparent text-slate-500 hover:text-slate-700 hover:bg-slate-50'}`}
+            >
+              <Layers className="w-4 h-4" /> Daftar Pasien & Koordinasi
+            </button>
+          </div>
+          {patientPageTab === 'followup' && (
         <div className="space-y-6">
           {renderOperationalFilterPanel()}
 
@@ -1789,7 +1845,9 @@ export default function ModulPuskesmas({ patients, alerts, resolveAlert, syncLog
             patientsNeedingAttention={groupedPatientsNeedingAttention}
             canAddTherapyChange={Boolean(onAddTherapyChange)}
           />
-
+        </div>
+          )}
+          {patientPageTab === 'coordination' && (
           <div id="puskesmas-patients" className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
              <div className="bg-slate-50/80 px-6 py-4 border-b border-slate-200 flex flex-col lg:flex-row lg:justify-between lg:items-center gap-3">
                 <div>
@@ -2261,7 +2319,8 @@ export default function ModulPuskesmas({ patients, alerts, resolveAlert, syncLog
               </div>
             )}
           </div>
-        </div>
+          )}
+        </>
       )}
 
       {puskesmasSubmenu === 'sync' && (
@@ -2338,7 +2397,7 @@ export default function ModulPuskesmas({ patients, alerts, resolveAlert, syncLog
         </div>
       )}
 
-      {puskesmasSubmenu === 'coordination' && (
+      {puskesmasSubmenu === 'patients' && patientPageTab === 'coordination' && (
         <div className="grid xl:grid-cols-[1.1fr_0.9fr] gap-6 items-start">
           <div className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
             <div className="bg-slate-50/80 px-6 py-4 border-b border-slate-200 flex justify-between items-center">
