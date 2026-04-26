@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>STC Model Blueprint Print</title>
+  <link rel="stylesheet" href="./stc-print.css" />
+</head>
+<body class="print-document">
+  <header class="page-header">
+    <div class="page-header__left"><div class="doc-code">STC-BLP-001</div><div class="doc-title">Model STC (Blueprint)</div></div>
+    <div class="page-header__right"><div>Revisi 00</div><div>25 April 2026</div></div>
+  </header>
+  <footer class="page-footer">
+    <div class="page-footer__left">Dokumen Konseptual Resmi - Model STC</div>
+    <div class="page-footer__center">Internal Terkendali</div>
+    <div class="page-footer__right">Halaman <span class="page-number"></span></div>
+  </footer>
+  <main class="document-body">
+    <section class="sheet cover-sheet">
+      <div class="cover-block">
+        <p class="cover-eyebrow">Pemerintah Kabupaten Subang</p>
+        <h1>Subang Transisi Care</h1>
+        <h2>Model STC (Blueprint)</h2>
+        <div class="cover-meta">
+          <p>Kode Dokumen: STC-BLP-001</p>
+          <p>Versi: 1.0</p>
+          <p>Revisi: 00</p>
+          <p>Status: Dokumen Konseptual Resmi</p>
+        </div>
+      </div>
+    </section>
+    <section class="sheet">
+      <h2>Abstrak</h2>
+      <p>Model STC merupakan kerangka konseptual transisi perawatan terintegrasi yang menghubungkan rumah sakit, Puskesmas, Posbindu, kader, pasien, dan keluarga dalam satu ekosistem digital untuk mencegah readmission dan memperkuat continuity of care.</p>
+      <h2>Pendahuluan Ilmiah</h2>
+      <p>Blueprint ini menempatkan transisi perawatan sebagai fase berisiko tinggi yang membutuhkan kesinambungan informasi klinis, koordinasi lintas fasilitas, dan pelibatan komunitas. STC dirancang untuk menghubungkan ketiga lapisan tersebut dalam satu kerangka operasional berbasis digital.</p>
+      <h2>Tujuan Blueprint</h2>
+      <ol>
+        <li>Menjadi acuan konseptual, ilmiah, dan manajerial pelaksanaan STC.</li>
+        <li>Menjelaskan integrasi aktor dan alur transisi perawatan.</li>
+        <li>Menjadi rujukan pengembangan modul digital dan evaluasi implementasi.</li>
+      </ol>
+    </section>
+    <section class="sheet">
+      <h2>Kerangka Pikir</h2>
+      <p>STC berangkat dari asumsi bahwa readmission dan kegagalan follow-up dipengaruhi oleh putusnya aliran data, lemahnya koordinasi tindak lanjut, dan minimnya monitoring di rumah. Karena itu, intervensi harus menghubungkan rumah sakit, Puskesmas, komunitas, pasien, dan keluarga dalam satu sirkuit umpan balik.</p>
+      <div class="figure-block">
+        <h3 class="figure-title">Bagan Integrasi Aktor STC</h3>
+        <div class="diagram-stack">
+          <div class="diagram-node diagram-node--primary">Rumah Sakit<br />E-Discharge &amp; Risk Stratification</div>
+          <div class="diagram-arrow">↓</div>
+          <div class="diagram-node diagram-node--primary">Puskesmas<br />Koordinator Tindak Lanjut</div>
+          <div class="diagram-grid diagram-grid--three">
+            <div class="diagram-node diagram-node--secondary">Posbindu<br />Promotif &amp; Monitoring</div>
+            <div class="diagram-node diagram-node--secondary">Kader<br />Kunjungan &amp; Eskalasi</div>
+            <div class="diagram-node diagram-node--support">Pasien &amp; Keluarga<br />Self-Check &amp; Observasi Rumah</div>
+          </div>
+          <div class="diagram-feedback">Umpan balik monitoring komunitas, self-check, dan eskalasi kembali ke Puskesmas dan bila perlu diteruskan ke Rumah Sakit.</div>
+        </div>
+      </div>
+      <h2>Ekosistem Aktor</h2>
+      <ol>
+        <li>Rumah sakit sebagai sumber discharge planning dan serah terima klinis.</li>
+        <li>Puskesmas sebagai pusat koordinasi tindak lanjut primer.</li>
+        <li>Posbindu sebagai simpul deteksi dan pembinaan komunitas.</li>
+        <li>Kader sebagai pelaksana pemantauan lapangan.</li>
+        <li>Pasien sebagai pelaku self-monitoring.</li>
+        <li>Keluarga sebagai penguat kepatuhan dan keselamatan pasien di rumah.</li>
+      </ol>
+      <h2>Paradigma Integrasi</h2>
+      <ol>
+        <li>Dari pelayanan episodik ke longitudinal.</li>
+        <li>Dari koordinasi manual ke orkestrasi digital lintas aktor.</li>
+        <li>Dari discharge administratif ke transisi klinis terstruktur.</li>
+      </ol>
+    </section>
+    <section class="sheet">
+      <h2>Penerjemahan ke Komponen Digital</h2>
+      <table>
+        <thead>
+          <tr><th>Modul</th><th>Fungsi Utama</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>e-Discharge</td><td>Standardisasi resume pulang, edukasi, risiko, obat, dan follow-up.</td></tr>
+          <tr><td>Dashboard Pemantauan</td><td>Pemantauan pasien aktif, alert, rujukan, dan prioritas tindak lanjut.</td></tr>
+          <tr><td>Aplikasi Kader</td><td>Assignment, kunjungan lapangan, observasi gejala, dan eskalasi.</td></tr>
+          <tr><td>Aplikasi Pasien</td><td>Self-check, tracker obat, pengingat kontrol, dan kontrol dipercepat.</td></tr>
+        </tbody>
+      </table>
+      <div class="figure-block">
+        <h3 class="figure-title">Peta Empat Modul Digital STC</h3>
+        <div class="diagram-grid diagram-grid--four">
+          <div class="diagram-node diagram-node--primary">Modul 1<br />E-Discharge</div>
+          <div class="diagram-node diagram-node--primary">Modul 2<br />Dashboard Pemantauan</div>
+          <div class="diagram-node diagram-node--accent">Modul 3<br />Aplikasi Kader</div>
+          <div class="diagram-node diagram-node--accent">Modul 4<br />Aplikasi Pasien</div>
+        </div>
+        <div class="diagram-flow-note">Data klinis dan risiko mengalir dari e-discharge ke dashboard, lalu diperkuat oleh data kunjungan kader dan self-check pasien sebagai dasar prioritas tindak lanjut.</div>
+      </div>
+      <h2>Proposisi Model</h2>
+      <ol>
+        <li>E-discharge yang lebih lengkap meningkatkan kesiapan tindak lanjut layanan primer.</li>
+        <li>Integrasi dashboard dengan data kader dan pasien mempercepat deteksi risiko.</li>
+        <li>Pelibatan pasien dan keluarga meningkatkan kepatuhan dan menurunkan kehilangan tindak lanjut.</li>
+        <li>Orkestrasi lintas modul memperkuat visibilitas manajerial dan pencegahan readmission.</li>
+      </ol>
+      <h2>Orientasi Outcome</h2>
+      <ol>
+        <li>Mencegah readmission.</li>
+        <li>Meningkatkan kepatuhan tindak lanjut.</li>
+        <li>Meningkatkan visibilitas pasien berisiko tinggi.</li>
+        <li>Menguatkan peran keluarga dan komunitas.</li>
+      </ol>
+      <h2>Daftar Pustaka Ringkas (APA)</h2>
+      <div class="citation-list">
+        <p>Coleman, E. A., Parry, C., Chalmers, S., &amp; Min, S. J. (2006). The care transitions intervention: Results of a randomized controlled trial. <em>Archives of Internal Medicine, 166</em>(17), 1822-1828.</p>
+        <p>Kodner, D. L., &amp; Spreeuwenberg, C. (2002). Integrated care: Meaning, logic, applications, and implications. <em>International Journal of Integrated Care, 2</em>, e12.</p>
+        <p>Naylor, M. D., Aiken, L. H., Kurtzman, E. T., Olds, D. M., &amp; Hirschman, K. B. (2011). The importance of transitional care in achieving health reform. <em>Health Affairs, 30</em>(4), 746-754.</p>
+        <p>World Health Organization. (2018). <em>Continuity and coordination of care: A practice brief to support implementation of the WHO Framework on integrated people-centred health services</em>.</p>
+      </div>
+      <p>Dokumen master: docs/STC_MODEL_BLUEPRINT.md</p>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOP Operasional STC - Subang Transisi Care</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        primary: {
+                            50: '#eff6ff', 100: '#dbeafe', 500: '#3b82f6',
+                            600: '#2563eb', 700: '#1d4ed8', 900: '#1e3a8a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @media print {
+            @page {
+                size: A5 portrait;
+                margin: 15mm 12mm 18mm 12mm;
+                @top-left {
+                    content: "Subang Transisi Care";
+                    font-family: 'Inter', sans-serif; font-size: 7pt; color: #64748b;
+                    border-bottom: 0.5pt solid #cbd5e1; padding-bottom: 2pt;
+                }
+                @top-right {
+                    content: "SOP Operasional STC — v1.0";
+                    font-family: 'Inter', sans-serif; font-size: 7pt; color: #64748b;
+                    border-bottom: 0.5pt solid #cbd5e1; padding-bottom: 2pt;
+                }
+                @bottom-left {
+                    content: "Dokumen Internal — Dilarang disebarkan tanpa izin";
+                    font-family: 'Inter', sans-serif; font-size: 6.5pt; color: #94a3b8;
+                    border-top: 0.5pt solid #e2e8f0; padding-top: 2pt;
+                }
+                @bottom-right {
+                    content: "Hal. " counter(page) " / " counter(pages);
+                    font-family: 'Inter', sans-serif; font-size: 6.5pt; color: #64748b;
+                    border-top: 0.5pt solid #e2e8f0; padding-top: 2pt;
+                }
+            }
+            @page :first {
+                margin: 12mm 12mm 16mm 12mm;
+                @top-left   { content: ""; border: none; }
+                @top-right  { content: ""; border: none; }
+                @bottom-left  { content: ""; border: none; }
+                @bottom-right { content: ""; border: none; }
+            }
+
+            *, *::before, *::after {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+                box-sizing: border-box !important;
+            }
+            body { background: white !important; font-size: 8pt !important; line-height: 1.35 !important; color: #1e293b !important; }
+            .no-print, aside { display: none !important; }
+            main { max-width: 100% !important; padding: 0 !important; margin: 0 !important; display: block !important; }
+            article { width: 100% !important; min-width: 0 !important; }
+            section { overflow: visible !important; }
+            .shadow-sm, .shadow-md, .shadow { box-shadow: none !important; }
+            .rounded-2xl, .rounded-xl, .rounded-lg, .rounded { border-radius: 3pt !important; }
+            .print-page-break { page-break-before: always; break-before: page; }
+
+            h1 { font-size: 15pt !important; line-height: 1.2 !important; margin-bottom: 4pt !important; }
+            h2 { font-size: 10pt !important; line-height: 1.25 !important; margin-bottom: 3pt !important; }
+            h3 { font-size: 8.5pt !important; line-height: 1.25 !important; margin-bottom: 2pt !important; }
+            p  { font-size: 8pt !important; margin-bottom: 2pt !important; line-height: 1.35 !important; }
+            li { font-size: 8pt !important; line-height: 1.35 !important; }
+            .text-xs, .text-sm { font-size: 7.5pt !important; }
+            .text-lg  { font-size: 9pt !important; }
+            .text-xl  { font-size: 10pt !important; }
+            .text-2xl { font-size: 11pt !important; }
+            .text-3xl { font-size: 13pt !important; }
+
+            [class*="p-"]  { padding: 3pt !important; }
+            .p-0 { padding: 0 !important; }
+            [class*="px-"] { padding-left: 4pt !important; padding-right: 4pt !important; }
+            [class*="py-"] { padding-top: 2pt !important; padding-bottom: 2pt !important; }
+            [class*="pl-"] { padding-left: 10pt !important; }
+
+            [class*="m-"]  { margin: 2pt !important; }
+            [class*="mb-"] { margin-bottom: 3pt !important; }
+            [class*="mt-"] { margin-top: 3pt !important; }
+            .mb-0 { margin-bottom: 0 !important; }
+
+            [class*="gap-"]     { gap: 3pt !important; }
+            [class*="space-y-"] > * + * { margin-top: 3pt !important; }
+
+            [class*="grid-cols-"],
+            [class*="lg:grid-cols-"],
+            [class*="md:grid-cols-"],
+            [class*="sm:grid-cols-"] { grid-template-columns: 1fr !important; }
+
+            section { margin-bottom: 4pt !important; break-inside: auto !important; page-break-inside: auto !important; }
+
+            .bg-slate-50  { background-color: #f8fafc !important; }
+            .bg-slate-100 { background-color: #f1f5f9 !important; }
+            .bg-slate-800 { background-color: #1e293b !important; color: white !important; }
+            .bg-white     { background-color: white !important; }
+            .bg-indigo-600 { background-color: #4f46e5 !important; color: white !important; }
+            .bg-teal-600   { background-color: #0d9488 !important; color: white !important; }
+            .bg-rose-50    { background-color: #fff1f2 !important; }
+            .bg-amber-50   { background-color: #fffbeb !important; }
+            .bg-emerald-50 { background-color: #ecfdf5 !important; }
+
+            section[class*="bg-white"],
+            div[class*="bg-white"],
+            div[class*="bg-slate-50"] { border: 0.4pt solid #cbd5e1 !important; }
+
+            .absolute { position: static !important; }
+            .overflow-hidden { overflow: visible !important; }
+            svg { width: 10pt !important; height: 10pt !important; }
+
+            #cover { padding: 18pt !important; text-align: center !important; }
+            #cover h1 { font-size: 18pt !important; }
+            #cover img { width: 52pt !important; height: 52pt !important; margin-bottom: 8pt !important; }
+        }
+        html { scroll-behavior: smooth; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased relative">
+
+    <!-- Top Navigation (No Print) -->
+    <nav class="no-print sticky top-0 z-50 bg-white border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-14">
+                <div class="flex items-center gap-3">
+                    <img src="/favicon_kader.png" alt="STC Logo" class="w-8 h-8 rounded-lg">
+                    <div>
+                        <span class="font-bold text-slate-900 text-sm">SOP Operasional STC</span>
+                        <span class="hidden sm:inline text-slate-400 text-xs ml-2">— Subang Transisi Care</span>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <a href="/" class="hidden sm:inline-flex items-center gap-1.5 text-xs text-slate-600 hover:text-slate-900 font-medium px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-100 transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                        Login
+                    </a>
+                    <a href="/manual-book.html" class="hidden sm:inline-flex items-center gap-1.5 text-xs text-slate-600 hover:text-teal-700 font-medium px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-teal-50 transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                        Buku Manual
+                    </a>
+                    <a href="/konseptual-stc.html" class="hidden md:inline-flex items-center gap-1.5 text-xs text-slate-600 hover:text-violet-700 font-medium px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-violet-50 transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+                        Konseptual
+                    </a>
+                    <button onclick="window.print()" class="flex items-center gap-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold px-3 py-1.5 rounded-lg shadow transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                        Cetak / Simpan PDF
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="flex max-w-7xl mx-auto">
+
+        <!-- Sidebar TOC (No Print) -->
+        <aside class="no-print hidden lg:block w-56 xl:w-64 shrink-0 sticky top-14 self-start max-h-[calc(100vh-3.5rem)] overflow-y-auto py-6 px-4 border-r border-slate-200 bg-white">
+            <p class="text-xs font-semibold uppercase text-slate-400 tracking-wider mb-3">Daftar Isi</p>
+            <nav class="space-y-0.5 text-xs">
+                <a href="#cover"  class="block py-1.5 px-2 rounded hover:bg-teal-50 text-slate-600 hover:text-teal-700 font-medium">Cover</a>
+                <a href="#sec-1"  class="block py-1.5 px-2 rounded hover:bg-teal-50 text-slate-600 hover:text-teal-700">1. Tujuan SOP</a>
+                <a href="#sec-2"  class="block py-1.5 px-2 rounded hover:bg-teal-50 text-slate-600 hover:text-teal-700">2. Ruang Lingkup</a>
+                <a href="#sec-3"  class="block py-1.5 px-2 rounded hover:bg-teal-50 text-slate-600 hover:text-teal-700">3. Tanggung Jawab Peran</a>
+                <a href="#sec-4"  class="block py-1.5 px-2 rounded hover:bg-teal-50 text-slate-600 hover:text-teal-700">4. Akses &amp; Keamanan</a>
+                <a href="#sec-5"  class="block py-1.5 px-2 rounded hover:bg-teal-50 text-slate-600 hover:text-teal-700">5. Discharge Planning RS</a>
+                <a href="#sec-6"  class="block py-1.5 px-2 rounded hover:bg-teal-50 text-slate-600 hover:text-teal-700">6. Tindak Lanjut Puskesmas</a>
+                <a href="#sec-7"  class="block py-1.5 px-2 rounded hover:bg-teal-50 text-slate-600 hover:text-teal-700">7. Alert Management</a>
+                <a href="#sec-8"  class="block py-1.5 px-2 rounded hover:bg-teal-50 text-slate-600 hover:text-teal-700">8. Kunjungan Kader</a>
+                <a href="#sec-9"  class="block py-1.5 px-2 rounded hover:bg-teal-50 text-slate-600 hover:text-teal-700">9. Self-Check Pasien</a>
+                <a href="#sec-10" class="block py-1.5 px-2 rounded hover:bg-teal-50 text-slate-600 hover:text-teal-700">10. Kontrol Dipercepat</a>
+                <a href="#sec-11" class="block py-1.5 px-2 rounded hover:bg-teal-50 text-slate-600 hover:text-teal-700">11. Rujukan RS</a>
+                <a href="#sec-12" class="block py-1.5 px-2 rounded hover:bg-teal-50 text-slate-600 hover:text-teal-700">12. Penutupan Kasus</a>
+                <a href="#sec-13" class="block py-1.5 px-2 rounded hover:bg-teal-50 text-slate-600 hover:text-teal-700">13. Audit &amp; Koreksi</a>
+                <a href="#sec-14" class="block py-1.5 px-2 rounded hover:bg-teal-50 text-slate-600 hover:text-teal-700">14. Monitoring Rutin</a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 min-w-0 py-6 px-4 sm:px-6">
+            <article class="max-w-3xl mx-auto space-y-6">
+
+                <!-- Cover -->
+                <section id="cover" class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div class="bg-indigo-600 p-10 text-center text-white">
+                        <div class="w-20 h-20 rounded-2xl mx-auto mb-5 shadow-lg bg-white flex items-center justify-center">
+                            <img src="/favicon_kader.png" alt="Logo STC" class="w-14 h-14 object-contain">
+                        </div>
+                        <h1 class="text-3xl font-bold mb-2">SOP Operasional STC</h1>
+                        <p class="text-indigo-200 text-lg">Subang Transisi Care</p>
+                    </div>
+                    <div class="p-6 flex flex-wrap justify-center gap-4 text-sm text-slate-600 border-t border-slate-100">
+                        <div class="text-center"><span class="block font-semibold text-slate-800">Versi</span>1.0</div>
+                        <div class="text-center"><span class="block font-semibold text-slate-800">Tanggal</span>April 2026</div>
+                        <div class="text-center"><span class="block font-semibold text-slate-800">Status</span>Official</div>
+                        <div class="text-center"><span class="block font-semibold text-slate-800">Penyusun</span>Tim STC Subang</div>
+                    </div>
+                </section>
+
+                <!-- Sec 1 & 2 side by side -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <section id="sec-1" class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                        <h2 class="text-xl font-bold text-slate-900 mb-3 pb-2 border-b border-slate-100 flex items-center gap-2">
+                            <svg class="text-indigo-500" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+                            1. Tujuan SOP
+                        </h2>
+                        <p class="text-sm text-slate-600 mb-3">SOP ini memastikan:</p>
+                        <ol class="list-decimal pl-5 space-y-1.5 text-sm text-slate-600">
+                            <li>Proses kerja lintas RS, Puskesmas, kader, pasien, dan admin berjalan seragam.</li>
+                            <li>Keselamatan pasien tetap menjadi prioritas.</li>
+                            <li>Data sistem konsisten dan dapat diaudit.</li>
+                            <li>Operasional server, deploy, dan pemulihan gangguan dapat dilakukan dengan cepat.</li>
+                        </ol>
+                    </section>
+                    <section id="sec-2" class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                        <h2 class="text-xl font-bold text-slate-900 mb-3 pb-2 border-b border-slate-100 flex items-center gap-2">
+                            <svg class="text-indigo-500" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                            2. Ruang Lingkup
+                        </h2>
+                        <p class="text-sm text-slate-600 mb-3">SOP ini mencakup:</p>
+                        <ol class="list-decimal pl-5 space-y-1 text-sm text-slate-600">
+                            <li>Akses pengguna</li>
+                            <li>Pembuatan dan pengelolaan akun</li>
+                            <li>Discharge planning RS</li>
+                            <li>Handoff ke Puskesmas</li>
+                            <li>Alert management</li>
+                            <li>Kunjungan kader</li>
+                            <li>Self-check pasien</li>
+                            <li>Kontrol dipercepat dan rujukan</li>
+                            <li>Audit, backup, deploy, dan incident response</li>
+                        </ol>
+                    </section>
+                </div>
+
+                <!-- Sec 3: Tanggung Jawab -->
+                <section id="sec-3" class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                    <h2 class="text-xl font-bold text-slate-900 mb-4 pb-2 border-b border-slate-100 flex items-center gap-2">
+                        <svg class="text-indigo-500" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        3. Tanggung Jawab Peran
+                    </h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <div class="flex items-start gap-3 p-3 bg-slate-50 rounded-lg border border-slate-100">
+                            <span class="font-mono text-xs font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded shrink-0 mt-0.5">superadmin</span>
+                            <p class="text-sm text-slate-600">Otoritas konfigurasi dan pengawasan sistem menyeluruh.</p>
+                        </div>
+                        <div class="flex items-start gap-3 p-3 bg-slate-50 rounded-lg border border-slate-100">
+                            <span class="font-mono text-xs font-bold text-slate-700 bg-slate-200 px-2 py-0.5 rounded shrink-0 mt-0.5">admin</span>
+                            <p class="text-sm text-slate-600">Monitoring workflow, audit, dan administrasi sistem sesuai akses.</p>
+                        </div>
+                        <div class="flex items-start gap-3 p-3 bg-slate-50 rounded-lg border border-slate-100">
+                            <span class="font-mono text-xs font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded shrink-0 mt-0.5">RS</span>
+                            <p class="text-sm text-slate-600">Membuat discharge, melengkapi serah terima, dan menindak antrean rujukan.</p>
+                        </div>
+                        <div class="flex items-start gap-3 p-3 bg-slate-50 rounded-lg border border-slate-100">
+                            <span class="font-mono text-xs font-bold text-teal-700 bg-teal-50 px-2 py-0.5 rounded shrink-0 mt-0.5">Puskesmas</span>
+                            <p class="text-sm text-slate-600">Asesmen lanjutan, alert management, assignment kader, terapi lanjutan, dan penutupan kasus.</p>
+                        </div>
+                        <div class="flex items-start gap-3 p-3 bg-slate-50 rounded-lg border border-slate-100">
+                            <span class="font-mono text-xs font-bold text-orange-700 bg-orange-50 px-2 py-0.5 rounded shrink-0 mt-0.5">Kader</span>
+                            <p class="text-sm text-slate-600">Kunjungan lapangan, edukasi dasar, pelaporan kondisi, dan eskalasi ke Puskesmas.</p>
+                        </div>
+                        <div class="flex items-start gap-3 p-3 bg-slate-50 rounded-lg border border-slate-100">
+                            <span class="font-mono text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded shrink-0 mt-0.5">Pasien</span>
+                            <p class="text-sm text-slate-600">Self-check, kepatuhan obat, dan pelaporan kebutuhan kontrol dipercepat.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Sec 4: Akses & Keamanan -->
+                <section id="sec-4" class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                    <div class="bg-indigo-600 -mx-6 -mt-6 p-5 rounded-t-xl mb-5 text-white">
+                        <h2 class="text-xl font-bold flex items-center gap-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                            4. SOP Akses dan Keamanan Akun
+                        </h2>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div>
+                            <h3 class="font-bold text-slate-800 mb-2 text-sm border-b border-slate-100 pb-1">4.1 Pembuatan Akun</h3>
+                            <ol class="list-decimal pl-4 text-sm text-slate-600 space-y-1">
+                                <li>Akun hanya dibuat oleh pihak yang berwenang.</li>
+                                <li>Role harus sesuai fungsi kerja nyata.</li>
+                                <li>Unit institusi wajib sesuai data master.</li>
+                                <li>Akun baru wajib di-set <em>must change password</em>.</li>
+                                <li>Password awal tidak dibagikan di grup publik.</li>
+                            </ol>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-slate-800 mb-2 text-sm border-b border-slate-100 pb-1">4.2 Reset Password</h3>
+                            <ol class="list-decimal pl-4 text-sm text-slate-600 space-y-1">
+                                <li>Reset hanya setelah verifikasi identitas.</li>
+                                <li>Password sementara via kanal internal yang aman.</li>
+                                <li>Pengguna wajib ganti password saat login berikutnya.</li>
+                                <li>Catat tindakan reset dalam log administrasi internal.</li>
+                            </ol>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-slate-800 mb-2 text-sm border-b border-slate-100 pb-1">4.3 Penonaktifan Akun</h3>
+                            <ol class="list-decimal pl-4 text-sm text-slate-600 space-y-1">
+                                <li>Akun petugas yang pindah atau tidak berwenang harus dinonaktifkan.</li>
+                                <li>Jangan hapus akun bila histori audit masih diperlukan.</li>
+                                <li>Nonaktifkan pasien hanya bila ada alasan administrasi yang sah.</li>
+                            </ol>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Sec 5: Discharge Planning RS -->
+                <section id="sec-5" class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                    <div class="bg-blue-600 -mx-6 -mt-6 p-5 rounded-t-xl mb-5 text-white">
+                        <h2 class="text-xl font-bold flex items-center gap-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                            5. SOP Discharge Planning RS
+                        </h2>
+                        <p class="text-blue-200 text-sm mt-1">Menjamin pasien pulang membawa informasi klinis dan rencana tindak lanjut yang lengkap.</p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <h3 class="font-bold text-slate-800 mb-2 text-sm">5.2 Langkah Operasional</h3>
+                            <ol class="list-decimal pl-5 text-sm text-slate-600 space-y-1">
+                                <li>Buka <strong>Form E-Discharge Planning</strong>.</li>
+                                <li>Verifikasi identitas pasien terhadap sumber resmi.</li>
+                                <li>Isi diagnosis utama dan sekunder.</li>
+                                <li>Isi tanda vital dan parameter klinis terakhir.</li>
+                                <li>Isi komponen LACE dan risiko pasien.</li>
+                                <li>Isi caregiver atau pendamping.</li>
+                                <li>Isi jadwal kontrol dan fasilitas follow-up.</li>
+                                <li>Isi checklist discharge dan edukasi.</li>
+                                <li>Isi obat pulang dan warning signs.</li>
+                                <li>Simpan dan cetak resume bila diperlukan.</li>
+                            </ol>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="bg-amber-50 p-4 rounded-lg border border-amber-200">
+                                <h3 class="font-bold text-amber-800 mb-2 text-sm">5.3 Kriteria Wajib Lengkap</h3>
+                                <p class="text-xs text-amber-700 mb-2">Resume belum final bila salah satu berikut belum ada:</p>
+                                <ul class="list-disc pl-4 text-xs text-amber-700 space-y-1">
+                                    <li>Alamat domisili yang memadai</li>
+                                    <li>Fasilitas tindak lanjut</li>
+                                    <li>Kontak pasien atau pendamping</li>
+                                    <li>Jadwal kontrol</li>
+                                    <li>Ringkasan edukasi dan warning signs</li>
+                                </ul>
+                            </div>
+                            <div class="bg-slate-50 p-4 rounded-lg border border-slate-200">
+                                <h3 class="font-bold text-slate-800 mb-2 text-sm">5.4 Resume Lama</h3>
+                                <ul class="list-disc pl-4 text-sm text-slate-600 space-y-1">
+                                    <li>Gunakan arsip sebagai referensi awal.</li>
+                                    <li>Episode baru → buat discharge baru dari arsip.</li>
+                                    <li>Jangan ubah episode lama untuk kunjungan baru.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Sec 6: Tindak Lanjut Puskesmas -->
+                <section id="sec-6" class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                    <div class="bg-teal-600 -mx-6 -mt-6 p-5 rounded-t-xl mb-5 text-white">
+                        <h2 class="text-xl font-bold flex items-center gap-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                            6. SOP Penerimaan dan Tindak Lanjut Puskesmas
+                        </h2>
+                        <p class="text-teal-200 text-sm mt-1">Menjamin setiap pasien pasca-discharge ditindaklanjuti sesuai risiko dan kebutuhan klinis.</p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <h3 class="font-bold text-slate-800 mb-2 text-sm">6.2 Langkah Operasional</h3>
+                            <ol class="list-decimal pl-5 text-sm text-slate-600 space-y-1">
+                                <li>Buka <strong>Dasbor</strong> dan <strong>Pasien &amp; Tindak Lanjut</strong>.</li>
+                                <li>Identifikasi pasien baru, risiko tinggi, dan alert aktif.</li>
+                                <li>Buka detail pasien.</li>
+                                <li>Tinjau data discharge terbaru dan riwayat resume lama.</li>
+                                <li>Lakukan outreach, telemonitoring, atau penjadwalan follow-up.</li>
+                                <li>Tentukan status workflow.</li>
+                                <li>Assign kader jika butuh kunjungan lapangan.</li>
+                                <li>Tambahkan perubahan terapi bila diperlukan.</li>
+                            </ol>
+                        </div>
+                        <div class="bg-slate-50 p-4 rounded-lg border border-slate-200">
+                            <h3 class="font-bold text-slate-800 mb-3 text-sm">6.3 SLA Internal yang Disarankan</h3>
+                            <div class="space-y-2">
+                                <div class="flex items-start gap-2">
+                                    <span class="w-2 h-2 rounded-full bg-rose-500 mt-1.5 shrink-0"></span>
+                                    <p class="text-sm text-slate-600"><strong>Pasien baru risiko tinggi:</strong> ditinjau pada hari yang sama.</p>
+                                </div>
+                                <div class="flex items-start gap-2">
+                                    <span class="w-2 h-2 rounded-full bg-rose-500 mt-1.5 shrink-0"></span>
+                                    <p class="text-sm text-slate-600"><strong>Alert merah:</strong> respons segera.</p>
+                                </div>
+                                <div class="flex items-start gap-2">
+                                    <span class="w-2 h-2 rounded-full bg-amber-500 mt-1.5 shrink-0"></span>
+                                    <p class="text-sm text-slate-600"><strong>Alert kuning:</strong> ditinjau pada hari kerja yang sama.</p>
+                                </div>
+                                <div class="flex items-start gap-2">
+                                    <span class="w-2 h-2 rounded-full bg-blue-500 mt-1.5 shrink-0"></span>
+                                    <p class="text-sm text-slate-600"><strong>Kontrol dipercepat:</strong> idealnya kurang dari 1 hari kerja.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Sec 7: Alert Management -->
+                <section id="sec-7" class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                    <h2 class="text-xl font-bold text-slate-900 mb-4 pb-2 border-b border-slate-100 flex items-center gap-2">
+                        <svg class="text-rose-500" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                        7. SOP Alert Management
+                    </h2>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+                        <div class="bg-rose-50 p-4 rounded-lg border-l-4 border-rose-500">
+                            <span class="font-bold text-rose-700 text-xs block mb-1">MERAH</span>
+                            <p class="text-xs text-slate-700">Verifikasi segera, hubungi pasien/keluarga, koordinasikan evaluasi langsung, dan rujuk ke IGD/RS bila perlu.</p>
+                        </div>
+                        <div class="bg-amber-50 p-4 rounded-lg border-l-4 border-amber-500">
+                            <span class="font-bold text-amber-700 text-xs block mb-1">KUNING</span>
+                            <p class="text-xs text-slate-700">Lakukan telepon, telemonitoring, atau kunjungan cepat, lalu putuskan perlunya eskalasi.</p>
+                        </div>
+                        <div class="bg-slate-100 p-4 rounded-lg border-l-4 border-slate-400">
+                            <span class="font-bold text-slate-700 text-xs block mb-1">OPEN</span>
+                            <p class="text-xs text-slate-700">Pertahankan status sampai tindakan selesai dan terdokumentasi.</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-slate-50 p-4 rounded-lg border border-slate-200">
+                            <h3 class="font-bold text-slate-800 mb-2 text-sm">7.1 Prinsip Umum</h3>
+                            <ul class="list-disc pl-4 text-sm text-slate-600 space-y-1">
+                                <li>Alert adalah sinyal klinis, bukan notifikasi kosmetik.</li>
+                                <li>Alert hanya ditutup setelah ada tindak lanjut yang jelas.</li>
+                                <li>Tindakan harus proporsional terhadap tingkat risiko.</li>
+                            </ul>
+                        </div>
+                        <div class="bg-slate-50 p-4 rounded-lg border border-slate-200">
+                            <h3 class="font-bold text-slate-800 mb-2 text-sm">7.3 Kriteria Penutupan Alert</h3>
+                            <ul class="list-disc pl-4 text-sm text-slate-600 space-y-1">
+                                <li>Evaluasi sudah dilakukan.</li>
+                                <li>Rencana tindak lanjut sudah diputuskan.</li>
+                                <li>Keputusan klinis terdokumentasi.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Sec 8: Kunjungan Kader -->
+                <section id="sec-8" class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                    <h2 class="text-xl font-bold text-slate-900 mb-4 pb-2 border-b border-slate-100 flex items-center gap-2">
+                        <svg class="text-orange-500" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        8. SOP Assignment dan Kunjungan Kader
+                    </h2>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div>
+                            <h3 class="font-bold text-slate-800 mb-2 text-sm">8.1 Assignment</h3>
+                            <ol class="list-decimal pl-4 text-sm text-slate-600 space-y-1">
+                                <li>Puskesmas memilih pasien yang butuh follow-up lapangan.</li>
+                                <li>Kader dipilih berdasarkan unit/wilayah sesuai.</li>
+                                <li>Assignment disimpan di sistem.</li>
+                                <li>Perubahan assignment diinformasikan bila berdampak pada hari itu.</li>
+                            </ol>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-slate-800 mb-2 text-sm">8.2 Kunjungan Lapangan</h3>
+                            <ol class="list-decimal pl-4 text-sm text-slate-600 space-y-1">
+                                <li>Kader membuka daftar kunjungan.</li>
+                                <li>Verifikasi identitas pasien.</li>
+                                <li>Catat vital sign, gejala, dan kepatuhan obat.</li>
+                                <li>Tentukan status kunjungan.</li>
+                                <li>Gunakan status <em>perlu eskalasi</em> jika ada gejala bahaya.</li>
+                                <li>Catatan dikirim pada hari yang sama.</li>
+                            </ol>
+                        </div>
+                        <div class="bg-rose-50 p-4 rounded-lg border border-rose-200">
+                            <h3 class="font-bold text-rose-800 mb-2 text-sm">8.3 Larangan</h3>
+                            <ul class="list-disc pl-4 text-sm text-rose-700 space-y-1">
+                                <li>Kader tidak boleh mengubah terapi medis tanpa instruksi tenaga kesehatan.</li>
+                                <li>Kader tidak boleh menutup kasus klinis sendiri.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Sec 9 & 10 -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <section id="sec-9" class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                        <h2 class="text-xl font-bold text-slate-900 mb-3 pb-2 border-b border-slate-100 flex items-center gap-2">
+                            <svg class="text-emerald-500" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                            9. SOP Self-Check Pasien
+                        </h2>
+                        <ol class="list-decimal pl-5 text-sm text-slate-600 space-y-1.5">
+                            <li>Pasien mengisi self-check pada menu <strong>Periksa</strong>.</li>
+                            <li>Draft boleh tersimpan sebelum submit final.</li>
+                            <li>Bila ada gejala bahaya, arahkan ke fasilitas atau gunakan permintaan kontrol dipercepat.</li>
+                            <li>Self-check pasca-closed tetap harus dimonitor — dapat memicu review manual atau reopen otomatis.</li>
+                        </ol>
+                    </section>
+                    <section id="sec-10" class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                        <h2 class="text-xl font-bold text-slate-900 mb-3 pb-2 border-b border-slate-100 flex items-center gap-2">
+                            <svg class="text-blue-500" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                            10. SOP Kontrol Dipercepat
+                        </h2>
+                        <p class="text-xs text-slate-500 mb-2">Sumber: pasien atau kader.</p>
+                        <h3 class="font-bold text-slate-800 text-sm mb-1">Langkah Respons Puskesmas:</h3>
+                        <ol class="list-decimal pl-5 text-sm text-slate-600 space-y-1 mb-3">
+                            <li>Tinjau alasan permintaan.</li>
+                            <li>Periksa riwayat klinis terbaru dan alert aktif.</li>
+                            <li>Tentukan keputusan: <strong>ACCEPTED</strong>, <strong>RESCHEDULED</strong>, atau <strong>REFERRED</strong>.</li>
+                            <li>Simpan keputusan dan instruksi tindak lanjut.</li>
+                        </ol>
+                        <div class="bg-rose-50 p-3 rounded-lg border border-rose-200">
+                            <p class="text-xs font-semibold text-rose-700 mb-1">Rujuk ke RS bila:</p>
+                            <ul class="list-disc pl-4 text-xs text-rose-700 space-y-0.5">
+                                <li>Kondisi akut atau memburuk cepat.</li>
+                                <li>Dugaan kegawatan tidak bisa ditangani di Puskesmas.</li>
+                                <li>Indikasi pemeriksaan lanjutan di RS.</li>
+                            </ul>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- Sec 11 & 12 -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <section id="sec-11" class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                        <h2 class="text-xl font-bold text-slate-900 mb-3 pb-2 border-b border-slate-100 flex items-center gap-2">
+                            <svg class="text-blue-500" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                            11. SOP Rujukan RS
+                        </h2>
+                        <ol class="list-decimal pl-5 text-sm text-slate-600 space-y-1.5">
+                            <li>Pastikan alasan rujukan jelas.</li>
+                            <li>Pastikan data identitas dan klinis penting lengkap.</li>
+                            <li>Pantau status rujukan sampai ada respons.</li>
+                            <li>RS tujuan harus memantau <strong>Antrean Rujukan</strong> dan merespons sesuai SLA internal.</li>
+                            <li>Semua perubahan status harus tercermin di sistem.</li>
+                        </ol>
+                    </section>
+                    <section id="sec-12" class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                        <h2 class="text-xl font-bold text-slate-900 mb-3 pb-2 border-b border-slate-100 flex items-center gap-2">
+                            <svg class="text-emerald-500" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                            12. SOP Penutupan Kasus
+                        </h2>
+                        <div class="space-y-3">
+                            <div>
+                                <h3 class="font-bold text-slate-800 text-sm mb-1">12.1 Kriteria Closed</h3>
+                                <ul class="list-disc pl-4 text-sm text-slate-600 space-y-0.5">
+                                    <li>Follow-up klinis utama selesai.</li>
+                                    <li>Pasien stabil dan tidak ada alert aktif.</li>
+                                    <li>Rencana monitoring lanjutan sudah jelas.</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-slate-800 text-sm mb-1">12.2 Reopen</h3>
+                                <ul class="list-disc pl-4 text-sm text-slate-600 space-y-0.5">
+                                    <li>Self-check baru menunjukkan masalah klinis.</li>
+                                    <li>Ada alert baru yang relevan.</li>
+                                    <li>Puskesmas memerlukan review manual lanjutan.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- Sec 13: Audit -->
+                <section id="sec-13" class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                    <h2 class="text-xl font-bold text-slate-900 mb-3 pb-2 border-b border-slate-100 flex items-center gap-2">
+                        <svg class="text-slate-500" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                        13. SOP Audit dan Koreksi Data
+                    </h2>
+                    <ol class="list-decimal pl-5 text-sm text-slate-600 space-y-1.5 columns-1 md:columns-2">
+                        <li>Semua koreksi data harus berdasarkan sumber yang dapat diverifikasi.</li>
+                        <li>Untuk kesalahan input minor, lakukan koreksi secepatnya oleh pihak berwenang.</li>
+                        <li>Untuk data yang berdampak pada keputusan klinis, koreksi harus disertai verifikasi ulang.</li>
+                        <li>Gunakan audit log untuk menelusuri aktivitas penting.</li>
+                        <li>Jangan menghapus histori hanya untuk menyamarkan kesalahan operasional.</li>
+                    </ol>
+                </section>
+
+                <!-- Sec 14: Monitoring -->
+                <section id="sec-14" class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                    <h2 class="text-xl font-bold text-slate-900 mb-4 pb-2 border-b border-slate-100 flex items-center gap-2">
+                        <svg class="text-indigo-500" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                        14. SOP Monitoring Harian dan Mingguan
+                    </h2>
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                        <div class="bg-blue-50 p-4 rounded-lg border border-blue-100">
+                            <h3 class="font-bold text-blue-800 text-sm mb-2">Harian — RS</h3>
+                            <ul class="list-disc pl-4 text-xs text-blue-700 space-y-1">
+                                <li>Cek discharge hari ini.</li>
+                                <li>Cek pasien risiko tinggi.</li>
+                                <li>Cek antrean rujukan.</li>
+                            </ul>
+                        </div>
+                        <div class="bg-teal-50 p-4 rounded-lg border border-teal-100">
+                            <h3 class="font-bold text-teal-800 text-sm mb-2">Harian — Puskesmas</h3>
+                            <ul class="list-disc pl-4 text-xs text-teal-700 space-y-1">
+                                <li>Cek alert merah dan kuning.</li>
+                                <li>Cek pasien baru dari RS.</li>
+                                <li>Cek kontrol dipercepat.</li>
+                                <li>Cek sync gagal.</li>
+                            </ul>
+                        </div>
+                        <div class="bg-slate-100 p-4 rounded-lg border border-slate-200">
+                            <h3 class="font-bold text-slate-800 text-sm mb-2">Harian — Admin</h3>
+                            <ul class="list-disc pl-4 text-xs text-slate-700 space-y-1">
+                                <li>Cek workflow live.</li>
+                                <li>Cek rujukan pending.</li>
+                                <li>Cek audit aktivitas penting.</li>
+                            </ul>
+                        </div>
+                        <div class="bg-indigo-50 p-4 rounded-lg border border-indigo-100">
+                            <h3 class="font-bold text-indigo-800 text-sm mb-2">Review Mingguan</h3>
+                            <ul class="list-disc pl-4 text-xs text-indigo-700 space-y-1">
+                                <li>Jumlah discharge.</li>
+                                <li>Jumlah alert merah.</li>
+                                <li>Pasien follow-up aktif.</li>
+                                <li>Rujukan pending/terlambat.</li>
+                                <li>Sync gagal.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Footer -->
+                <footer class="no-print py-6 text-center text-xs text-slate-400">
+                    <p>SOP Operasional STC v1.0 — April 2026 — Dokumen Internal</p>
+                    <p class="mt-1">
+                        <a href="/manual-book.html" class="text-teal-600 hover:underline">Buku Manual STC</a>
+                        &nbsp;·&nbsp;
+                        <a href="/privacy-policy.html" class="text-slate-400 hover:underline">Kebijakan Privasi</a>
+                    </p>
+                </footer>
+
+            </article>
+        </main>
+    </div>
+
+</body>
+</html>

@@ -225,6 +225,20 @@ export function LoginScreen({ onLogin, isAuthenticating, errorMessage, audienceL
                 </a>
                 {' '}STC yang dapat diakses publik.
               </p>
+              <div className="mt-3 flex items-center justify-center flex-wrap gap-2">
+                <a href="/manual-book.html" target="_blank" rel="noreferrer" className="flex items-center gap-1.5 text-xs font-semibold text-teal-700 border border-teal-300 rounded-lg px-3 py-1.5 hover:bg-teal-50 transition-colors">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                  Manual Book
+                </a>
+                <a href="/sop-stc.html" target="_blank" rel="noreferrer" className="flex items-center gap-1.5 text-xs font-semibold text-indigo-700 border border-indigo-300 rounded-lg px-3 py-1.5 hover:bg-indigo-50 transition-colors">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                  SOP STC
+                </a>
+                <a href="/konseptual-stc.html" target="_blank" rel="noreferrer" className="flex items-center gap-1.5 text-xs font-semibold text-violet-700 border border-violet-300 rounded-lg px-3 py-1.5 hover:bg-violet-50 transition-colors">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+                  Konseptual STC
+                </a>
+              </div>
             </div>
           </form>
         </div>

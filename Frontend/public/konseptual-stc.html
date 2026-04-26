@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kerangka Konseptual STC - Subang Transisi Care</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        primary: {
+                            50: '#eff6ff', 100: '#dbeafe', 500: '#3b82f6',
+                            600: '#2563eb', 700: '#1d4ed8', 900: '#1e3a8a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @media print {
+            @page {
+                size: A5 portrait;
+                margin: 15mm 12mm 18mm 12mm;
+                @top-left {
+                    content: "Subang Transisi Care";
+                    font-family: 'Inter', sans-serif; font-size: 7pt; color: #64748b;
+                    border-bottom: 0.5pt solid #cbd5e1; padding-bottom: 2pt;
+                }
+                @top-right {
+                    content: "Kerangka Konseptual STC — v1.0";
+                    font-family: 'Inter', sans-serif; font-size: 7pt; color: #64748b;
+                    border-bottom: 0.5pt solid #cbd5e1; padding-bottom: 2pt;
+                }
+                @bottom-left {
+                    content: "Dokumen Internal — Dilarang disebarkan tanpa izin";
+                    font-family: 'Inter', sans-serif; font-size: 6.5pt; color: #94a3b8;
+                    border-top: 0.5pt solid #e2e8f0; padding-top: 2pt;
+                }
+                @bottom-right {
+                    content: "Hal. " counter(page) " / " counter(pages);
+                    font-family: 'Inter', sans-serif; font-size: 6.5pt; color: #64748b;
+                    border-top: 0.5pt solid #e2e8f0; padding-top: 2pt;
+                }
+            }
+            @page :first {
+                margin: 12mm 12mm 16mm 12mm;
+                @top-left   { content: ""; border: none; }
+                @top-right  { content: ""; border: none; }
+                @bottom-left  { content: ""; border: none; }
+                @bottom-right { content: ""; border: none; }
+            }
+            *, *::before, *::after {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+                box-sizing: border-box !important;
+            }
+            body { background: white !important; font-size: 8pt !important; line-height: 1.35 !important; color: #1e293b !important; }
+            .no-print, aside { display: none !important; }
+            main { max-width: 100% !important; padding: 0 !important; margin: 0 !important; display: block !important; }
+            article { width: 100% !important; min-width: 0 !important; }
+            section { overflow: visible !important; margin-bottom: 4pt !important; break-inside: auto !important; page-break-inside: auto !important; }
+            .shadow-sm, .shadow-md, .shadow { box-shadow: none !important; }
+            .rounded-2xl, .rounded-xl, .rounded-lg, .rounded { border-radius: 3pt !important; }
+            h1 { font-size: 15pt !important; line-height: 1.2 !important; margin-bottom: 4pt !important; }
+            h2 { font-size: 10pt !important; line-height: 1.25 !important; margin-bottom: 3pt !important; }
+            h3 { font-size: 8.5pt !important; line-height: 1.25 !important; margin-bottom: 2pt !important; }
+            p  { font-size: 8pt !important; margin-bottom: 2pt !important; line-height: 1.35 !important; }
+            li { font-size: 8pt !important; line-height: 1.35 !important; }
+            .text-xs, .text-sm { font-size: 7.5pt !important; }
+            .text-lg  { font-size: 9pt !important; }
+            .text-xl  { font-size: 10pt !important; }
+            .text-2xl { font-size: 11pt !important; }
+            .text-3xl { font-size: 13pt !important; }
+            [class*="p-"]  { padding: 3pt !important; }
+            .p-0 { padding: 0 !important; }
+            [class*="px-"] { padding-left: 4pt !important; padding-right: 4pt !important; }
+            [class*="py-"] { padding-top: 2pt !important; padding-bottom: 2pt !important; }
+            [class*="pl-"] { padding-left: 10pt !important; }
+            [class*="m-"]  { margin: 2pt !important; }
+            [class*="mb-"] { margin-bottom: 3pt !important; }
+            [class*="mt-"] { margin-top: 3pt !important; }
+            .mb-0 { margin-bottom: 0 !important; }
+            [class*="gap-"]     { gap: 3pt !important; }
+            [class*="space-y-"] > * + * { margin-top: 3pt !important; }
+            [class*="grid-cols-"],
+            [class*="lg:grid-cols-"],
+            [class*="md:grid-cols-"],
+            [class*="sm:grid-cols-"] { grid-template-columns: 1fr !important; }
+            .bg-slate-50  { background-color: #f8fafc !important; }
+            .bg-slate-100 { background-color: #f1f5f9 !important; }
+            .bg-slate-800 { background-color: #1e293b !important; color: white !important; }
+            .bg-white     { background-color: white !important; }
+            .bg-violet-600 { background-color: #7c3aed !important; color: white !important; }
+            .bg-violet-50  { background-color: #f5f3ff !important; }
+            .bg-amber-50   { background-color: #fffbeb !important; }
+            .bg-emerald-50 { background-color: #ecfdf5 !important; }
+            .bg-rose-50    { background-color: #fff1f2 !important; }
+            section[class*="bg-white"],
+            div[class*="bg-white"],
+            div[class*="bg-slate-50"],
+            div[class*="bg-violet-50"] { border: 0.4pt solid #cbd5e1 !important; }
+            .absolute { position: static !important; }
+            .overflow-hidden { overflow: visible !important; }
+            svg { width: 10pt !important; height: 10pt !important; }
+            .mermaid { max-width: 100% !important; font-size: 7pt !important; }
+            #cover { padding: 18pt !important; text-align: center !important; }
+            #cover h1 { font-size: 18pt !important; }
+            #cover img { width: 52pt !important; height: 52pt !important; margin-bottom: 8pt !important; }
+        }
+        html { scroll-behavior: smooth; }
+        .mermaid { background: #f8fafc; border-radius: 8px; padding: 16px; margin: 12px 0; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased relative">
+
+    <!-- Top Navigation (No Print) -->
+    <nav class="no-print sticky top-0 z-50 bg-white border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-14">
+                <div class="flex items-center gap-3">
+                    <img src="/favicon_kader.png" alt="STC Logo" class="w-8 h-8 rounded-lg">
+                    <div>
+                        <span class="font-bold text-slate-900 text-sm">Kerangka Konseptual STC</span>
+                        <span class="hidden sm:inline text-slate-400 text-xs ml-2">— Subang Transisi Care</span>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <a href="/" class="hidden sm:inline-flex items-center gap-1.5 text-xs text-slate-600 hover:text-slate-900 font-medium px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-100 transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                        Login
+                    </a>
+                    <a href="/manual-book.html" class="hidden md:inline-flex items-center gap-1.5 text-xs text-slate-600 hover:text-teal-700 font-medium px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-teal-50 transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                        Manual Book
+                    </a>
+                    <a href="/sop-stc.html" class="hidden md:inline-flex items-center gap-1.5 text-xs text-slate-600 hover:text-indigo-700 font-medium px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-indigo-50 transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                        SOP STC
+                    </a>
+                    <button onclick="window.print()" class="flex items-center gap-1.5 bg-violet-600 hover:bg-violet-700 text-white text-xs font-semibold px-3 py-1.5 rounded-lg shadow transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                        Cetak / Simpan PDF
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="flex max-w-7xl mx-auto">
+
+        <!-- Sidebar TOC (No Print) -->
+        <aside class="no-print hidden lg:block w-56 xl:w-64 shrink-0 sticky top-14 self-start max-h-[calc(100vh-3.5rem)] overflow-y-auto py-6 px-4 border-r border-slate-200 bg-white">
+            <p class="text-xs font-semibold uppercase text-slate-400 tracking-wider mb-3">Daftar Isi</p>
+            <nav class="space-y-0.5 text-xs">
+                <a href="#cover"   class="block py-1.5 px-2 rounded hover:bg-violet-50 text-slate-600 hover:text-violet-700 font-medium">Cover</a>
+                <a href="#sec-1"   class="block py-1.5 px-2 rounded hover:bg-violet-50 text-slate-600 hover:text-violet-700">1. Abstrak</a>
+                <a href="#sec-2"   class="block py-1.5 px-2 rounded hover:bg-violet-50 text-slate-600 hover:text-violet-700">2. Pendahuluan Ilmiah</a>
+                <a href="#sec-3"   class="block py-1.5 px-2 rounded hover:bg-violet-50 text-slate-600 hover:text-violet-700">3. Latar Belakang</a>
+                <a href="#sec-4"   class="block py-1.5 px-2 rounded hover:bg-violet-50 text-slate-600 hover:text-violet-700">4. Tujuan Blueprint</a>
+                <a href="#sec-5"   class="block py-1.5 px-2 rounded hover:bg-violet-50 text-slate-600 hover:text-violet-700">5. Kerangka Pikir</a>
+                <a href="#sec-6"   class="block py-1.5 px-2 rounded hover:bg-violet-50 text-slate-600 hover:text-violet-700">6. Paradigma &amp; Landasan</a>
+                <a href="#sec-7"   class="block py-1.5 px-2 rounded hover:bg-violet-50 text-slate-600 hover:text-violet-700">7. Ekosistem Aktor</a>
+                <a href="#sec-8"   class="block py-1.5 px-2 rounded hover:bg-violet-50 text-slate-600 hover:text-violet-700">8. Arsitektur Proses</a>
+                <a href="#sec-9"   class="block py-1.5 px-2 rounded hover:bg-violet-50 text-slate-600 hover:text-violet-700">9. Empat Modul Digital</a>
+                <a href="#sec-10"  class="block py-1.5 px-2 rounded hover:bg-violet-50 text-slate-600 hover:text-violet-700">10. Proposisi Model</a>
+                <a href="#sec-11"  class="block py-1.5 px-2 rounded hover:bg-violet-50 text-slate-600 hover:text-violet-700">11. Tata Kelola</a>
+                <a href="#sec-12"  class="block py-1.5 px-2 rounded hover:bg-violet-50 text-slate-600 hover:text-violet-700">12. Indikator Keberhasilan</a>
+                <a href="#sec-13"  class="block py-1.5 px-2 rounded hover:bg-violet-50 text-slate-600 hover:text-violet-700">13. Implikasi</a>
+                <a href="#sec-14"  class="block py-1.5 px-2 rounded hover:bg-violet-50 text-slate-600 hover:text-violet-700">14. Strategi Implementasi</a>
+                <a href="#sec-15"  class="block py-1.5 px-2 rounded hover:bg-violet-50 text-slate-600 hover:text-violet-700">15. Penutup</a>
+                <a href="#sec-16"  class="block py-1.5 px-2 rounded hover:bg-violet-50 text-slate-600 hover:text-violet-700">16. Daftar Pustaka</a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 min-w-0 py-6 px-4 sm:px-6">
+            <article class="max-w-3xl mx-auto space-y-6">
+
+                <!-- Cover -->
+                <section id="cover" class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div class="bg-violet-600 p-10 text-center text-white">
+                        <div class="w-20 h-20 rounded-2xl mx-auto mb-5 shadow-lg bg-white flex items-center justify-center">
+                            <img src="/favicon_kader.png" alt="Logo STC" class="w-14 h-14 object-contain">
+                        </div>
+                        <p class="text-violet-300 text-sm font-medium uppercase tracking-widest mb-2">Subang Transisi Care</p>
+                        <h1 class="text-2xl font-bold mb-2 leading-tight">Kerangka Konseptual Transisi Perawatan Terintegrasi</h1>
+                        <p class="text-violet-200 text-base">Berbasis Ekosistem Digital</p>
+                    </div>
+                    <div class="p-6 flex flex-wrap justify-center gap-4 text-sm text-slate-600 border-t border-slate-100">
+                        <div class="text-center"><span class="block font-semibold text-slate-800">Versi</span>1.0</div>
+                        <div class="text-center"><span class="block font-semibold text-slate-800">Tanggal</span>April 2026</div>
+                        <div class="text-center"><span class="block font-semibold text-slate-800">Status</span>Official</div>
+                        <div class="text-center"><span class="block font-semibold text-slate-800">Jenis</span>Blueprint Konseptual</div>
+                    </div>
+                </section>
+
+                <!-- Sec 1: Abstrak -->
+                <section id="sec-1" class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                    <h2 class="text-xl font-bold text-slate-900 mb-3 pb-2 border-b border-slate-100 flex items-center gap-2">
+                        <svg class="text-violet-500" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+                        1. Abstrak
+                    </h2>
+                    <p class="text-sm text-slate-700 leading-relaxed">
+                        Model STC merupakan kerangka konseptual transisi perawatan terintegrasi yang dirancang untuk mengubah paradigma pelayanan kesehatan dari pola yang terfragmentasi menjadi pola yang terkoordinasi, berlapis, dan berkesinambungan dalam satu ekosistem digital. Model ini menempatkan rumah sakit, Puskesmas, Posbindu, kader, pasien, dan keluarga pasien dalam satu rantai layanan yang saling terhubung melalui mekanisme serah terima klinis, pemantauan risiko, respons komunitas, dan monitoring mandiri pasien.
+                    </p>
+                    <p class="text-sm text-slate-700 leading-relaxed mt-3">
+                        Secara manajerial, model ini berfungsi sebagai instrumen pengarah bagi pelaksanaan transisi perawatan yang terstruktur. Secara ilmiah, model ini memfasilitasi <em>continuity of care</em> untuk menurunkan risiko readmission rumah sakit, memperbaiki kepatuhan tindak lanjut, dan meningkatkan respons dini terhadap perburukan kondisi pasien. Dalam implementasi digital, blueprint ini diterjemahkan ke dalam empat modul utama: e-discharge, dashboard pemantauan, aplikasi kader, dan aplikasi pasien.
+                    </p>
+                </section>
+
+                <!-- Sec 2: Pendahuluan -->
+                <section id="sec-2" class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                    <h2 class="text-xl font-bold text-slate-900 mb-3 pb-2 border-b border-slate-100 flex items-center gap-2">
+                        <svg class="text-violet-500" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                        2. Pendahuluan Ilmiah
+                    </h2>
+                    <p class="text-sm text-slate-700 leading-relaxed">
+                        Transisi perawatan merupakan titik rawan dalam kesinambungan pelayanan kesehatan karena memindahkan pasien dari lingkungan rumah sakit yang sangat terstruktur ke konteks layanan primer, komunitas, dan rumah tangga yang jauh lebih heterogen. Literatur internasional menunjukkan bahwa kegagalan pada fase ini berkaitan dengan meningkatnya readmission, rendahnya kepatuhan pengobatan, keterlambatan kontrol, dan lemahnya deteksi dini terhadap perburukan klinis.
+                    </p>
+                    <p class="text-sm text-slate-700 leading-relaxed mt-3">
+                        STC dikembangkan sebagai respons terhadap kebutuhan tersebut dengan memposisikan teknologi digital sebagai instrumen orkestrasi, bukan tujuan akhir. Dengan kerangka itu, STC dipahami sebagai model layanan terintegrasi yang menerjemahkan discharge planning, pemantauan risiko, respons komunitas, dan pelibatan pasien ke dalam satu ekosistem kerja yang operasional dan terukur.
+                    </p>
+                </section>
+
+                <!-- Sec 3: Latar Belakang -->
+                <section id="sec-3" class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                    <h2 class="text-xl font-bold text-slate-900 mb-3 pb-2 border-b border-slate-100 flex items-center gap-2">
+                        <svg class="text-violet-500" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                        3. Latar Belakang dan Rumusan Masalah
+                    </h2>
+                    <p class="text-sm text-slate-600 mb-3">Permasalahan mendasar yang hendak dijawab Model STC:</p>
+                    <ol class="list-decimal pl-5 text-sm text-slate-700 space-y-1.5">
+                        <li>Fragmentasi informasi antara rumah sakit dan layanan primer.</li>
+                        <li>Belum adanya mekanisme handoff pasca-discharge yang seragam dan terdokumentasi.</li>
+                        <li>Keterbatasan pemantauan pasien di komunitas dan rumah.</li>
+                        <li>Belum optimalnya pelibatan keluarga sebagai unit pendukung perawatan.</li>
+                        <li>Rendahnya visibilitas manajerial terhadap perjalanan pasien pasca-pulang.</li>
+                        <li>Keterlambatan identifikasi risiko yang berujung pada readmission atau perburukan klinis.</li>
+                    </ol>
+                    <div class="mt-4 bg-violet-50 p-4 rounded-lg border border-violet-200">
+                        <p class="text-sm text-violet-800 font-medium">Rumusan Masalah Blueprint:</p>
+                        <p class="text-sm text-violet-700 mt-1 italic">"Bagaimana merancang model transisi perawatan yang mampu menyatukan aktor layanan, alur keputusan, dan dukungan digital ke dalam satu sistem yang konsisten, dapat dioperasionalkan, dan relevan bagi tata kelola layanan kesehatan daerah?"</p>
+                    </div>
+                </section>
+
+                <!-- Sec 4 & 5 side by side -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <section id="sec-4" class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                        <h2 class="text-xl font-bold text-slate-900 mb-3 pb-2 border-b border-slate-100">4. Tujuan Blueprint</h2>
+                        <p class="text-sm text-slate-600 mb-2">Blueprint ini disusun untuk:</p>
+                        <ol class="list-decimal pl-5 text-sm text-slate-700 space-y-1.5">
+                            <li>Menjadi acuan konseptual pelaksanaan STC.</li>
+                            <li>Memberikan dasar ilmiah bagi model transisi perawatan terintegrasi.</li>
+                            <li>Menjadi pedoman manajerial lintas fasilitas dan komunitas.</li>
+                            <li>Menjelaskan hubungan antara aktor, proses layanan, dan komponen digital STC.</li>
+                            <li>Menjadi rujukan pengembangan, evaluasi, dan replikasi model.</li>
+                        </ol>
+                    </section>
+                    <section class="bg-violet-50 p-6 rounded-xl border border-violet-200">
+                        <h3 class="font-bold text-violet-900 mb-3 text-sm uppercase tracking-wider">Perubahan Paradigma Utama</h3>
+                        <ul class="space-y-2 text-sm text-violet-800">
+                            <li class="flex items-start gap-2"><span class="mt-1 w-1.5 h-1.5 rounded-full bg-violet-500 shrink-0"></span>Episodik → Longitudinal</li>
+                            <li class="flex items-start gap-2"><span class="mt-1 w-1.5 h-1.5 rounded-full bg-violet-500 shrink-0"></span>Koordinasi manual → Orkestrasi digital</li>
+                            <li class="flex items-start gap-2"><span class="mt-1 w-1.5 h-1.5 rounded-full bg-violet-500 shrink-0"></span>Discharge administratif → Transisi klinis</li>
+                            <li class="flex items-start gap-2"><span class="mt-1 w-1.5 h-1.5 rounded-full bg-violet-500 shrink-0"></span>Pemantauan pasif → Deteksi berbasis risiko</li>
+                            <li class="flex items-start gap-2"><span class="mt-1 w-1.5 h-1.5 rounded-full bg-violet-500 shrink-0"></span>Pasien minimal → Pasien &amp; keluarga aktif</li>
+                        </ul>
+                    </section>
+                </div>
+
+                <!-- Sec 5: Kerangka Pikir -->
+                <section id="sec-5" class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                    <h2 class="text-xl font-bold text-slate-900 mb-3 pb-2 border-b border-slate-100 flex items-center gap-2">
+                        <svg class="text-violet-500" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>
+                        5. Kerangka Pikir Model STC
+                    </h2>
+                    <p class="text-sm text-slate-700 leading-relaxed mb-3">
+                        Kerangka pikir Model STC bertolak dari asumsi bahwa readmission dan kegagalan tindak lanjut bukan hanya akibat kondisi klinis pasien, tetapi juga akibat terputusnya aliran informasi, lemahnya koordinasi tindak lanjut, dan minimnya pemantauan berbasis risiko. Intervensi yang efektif harus menghubungkan tiga lapisan secara bersamaan:
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-5">
+                        <div class="bg-blue-50 p-4 rounded-lg border border-blue-100 text-center">
+                            <div class="text-2xl mb-1">🏥</div>
+                            <h3 class="font-bold text-blue-800 text-sm">Lapisan Klinis</h3>
+                            <p class="text-xs text-blue-700 mt-1">RS menghasilkan discharge planning yang bermakna dan dapat ditindaklanjuti.</p>
+                        </div>
+                        <div class="bg-teal-50 p-4 rounded-lg border border-teal-100 text-center">
+                            <div class="text-2xl mb-1">🏢</div>
+                            <h3 class="font-bold text-teal-800 text-sm">Lapisan Koordinasi</h3>
+                            <p class="text-xs text-teal-700 mt-1">Puskesmas sebagai simpul utama: menerima handoff, triage, tindak lanjut, dan respons alert.</p>
+                        </div>
+                        <div class="bg-emerald-50 p-4 rounded-lg border border-emerald-100 text-center">
+                            <div class="text-2xl mb-1">🏘️</div>
+                            <h3 class="font-bold text-emerald-800 text-sm">Lapisan Komunitas</h3>
+                            <p class="text-xs text-emerald-700 mt-1">Posbindu, kader, pasien, dan keluarga memastikan observasi dan eskalasi di luar fasilitas formal.</p>
+                        </div>
+                    </div>
+                    <h3 class="font-bold text-slate-800 text-sm mb-2">5.1 Diagram Integrasi Aktor STC</h3>
+                    <div class="mermaid">
+flowchart TB
+    RS["🏥 Rumah Sakit\nE-Discharge & Risk Stratification"] --> PKM["🏢 Puskesmas\nKoordinator Tindak Lanjut"]
+    PKM --> POS["🏘️ Posbindu\nPromotif & Monitoring Komunitas"]
+    PKM --> KDR["👤 Kader\nKunjungan Lapangan & Eskalasi"]
+    PKM --> PSN["🙋 Pasien\nSelf-Check & Kepatuhan Obat"]
+    PSN <--> KLG["👨‍👩‍👧 Keluarga\nPendampingan & Observasi Rumah"]
+    KDR --> KLG
+    POS --> KLG
+    KDR --> PKM
+    POS --> PKM
+    PSN --> PKM
+    PKM --> RS
+                    </div>
+                    <p class="text-xs text-slate-500 mt-2 italic text-center">Puskesmas sebagai pusat koordinasi dalam sirkuit umpan balik berkelanjutan.</p>
+                </section>
+
+                <!-- Sec 6: Paradigma -->
+                <section id="sec-6" class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                    <h2 class="text-xl font-bold text-slate-900 mb-4 pb-2 border-b border-slate-100 flex items-center gap-2">
+                        <svg class="text-violet-500" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v11m0 0h10m-10 0l3.5-7 3 5 1.5-3 2 5"/></svg>
+                        6. Paradigma dan Landasan Konseptual
+                    </h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-slate-50 p-4 rounded-lg border border-slate-200">
+                            <h3 class="font-bold text-slate-800 mb-2 text-sm flex items-center gap-1.5">
+                                <span class="w-5 h-5 rounded-full bg-violet-100 text-violet-700 text-xs flex items-center justify-center font-bold">1</span>
+                                Continuity of Care
+                            </h3>
+                            <p class="text-sm text-slate-600">Kesinambungan informasi, relasi, dan tindakan klinis antar fase layanan. Diwujudkan melalui resume discharge yang dapat ditindaklanjuti, pemantauan pasca-pulang, dan respons komunitas yang terhubung ke layanan primer.</p>
+                        </div>
+                        <div class="bg-slate-50 p-4 rounded-lg border border-slate-200">
+                            <h3 class="font-bold text-slate-800 mb-2 text-sm flex items-center gap-1.5">
+                                <span class="w-5 h-5 rounded-full bg-violet-100 text-violet-700 text-xs flex items-center justify-center font-bold">2</span>
+                                Integrated Care
+                            </h3>
+                            <p class="text-sm text-slate-600">Keterhubungan antar level pelayanan mulai dari RS, layanan primer, hingga dukungan komunitas. STC memfasilitasi integrasi vertikal dan horizontal melalui satu ekosistem data dan workflow.</p>
+                        </div>
+                        <div class="bg-slate-50 p-4 rounded-lg border border-slate-200">
+                            <h3 class="font-bold text-slate-800 mb-2 text-sm flex items-center gap-1.5">
+                                <span class="w-5 h-5 rounded-full bg-violet-100 text-violet-700 text-xs flex items-center justify-center font-bold">3</span>
+                                Community-Based Follow-up
+                            </h3>
+                            <p class="text-sm text-slate-600">Perawatan pasca-pulang tidak cukup mengandalkan kunjungan fasilitas formal. Posbindu, kader, dan keluarga ditempatkan sebagai bagian dari sistem follow-up yang terstruktur.</p>
+                        </div>
+                        <div class="bg-slate-50 p-4 rounded-lg border border-slate-200">
+                            <h3 class="font-bold text-slate-800 mb-2 text-sm flex items-center gap-1.5">
+                                <span class="w-5 h-5 rounded-full bg-violet-100 text-violet-700 text-xs flex items-center justify-center font-bold">4</span>
+                                Risk-Stratified Monitoring
+                            </h3>
+                            <p class="text-sm text-slate-600">Pasien tidak diperlakukan secara seragam. STC mendorong pemantauan berbasis risiko melalui indikator klinis, warning signs, alert, skor LACE, dan hasil self-check pasien.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Sec 7: Ekosistem Aktor -->
+                <section id="sec-7" class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                    <div class="bg-violet-600 -mx-6 -mt-6 p-5 rounded-t-xl mb-5 text-white">
+                        <h2 class="text-xl font-bold flex items-center gap-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                            7. Ekosistem Aktor dan Integrasi Layanan
+                        </h2>
+                        <p class="text-violet-200 text-sm mt-1">Enam komponen aktor utama dalam Model STC</p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="border border-blue-100 rounded-lg p-4">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="text-xl">🏥</span>
+                                <h3 class="font-bold text-blue-800 text-sm">7.1 Rumah Sakit</h3>
+                            </div>
+                            <p class="text-xs text-slate-500 mb-1">Titik awal discharge planning dan sumber informasi klinis komprehensif.</p>
+                            <ul class="list-disc pl-4 text-sm text-slate-600 space-y-0.5">
+                                <li>Menyusun e-discharge</li>
+                                <li>Mengidentifikasi risiko readmission</li>
+                                <li>Menyiapkan rencana tindak lanjut dan edukasi pulang</li>
+                                <li>Mengirim serah terima klinis ke layanan lanjutan</li>
+                            </ul>
+                        </div>
+                        <div class="border border-teal-100 rounded-lg p-4">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="text-xl">🏢</span>
+                                <h3 class="font-bold text-teal-800 text-sm">7.2 Puskesmas</h3>
+                            </div>
+                            <p class="text-xs text-slate-500 mb-1">Pusat koordinasi tindak lanjut primer.</p>
+                            <ul class="list-disc pl-4 text-sm text-slate-600 space-y-0.5">
+                                <li>Menerima handoff dari RS</li>
+                                <li>Melakukan triage risiko lanjutan</li>
+                                <li>Memantau alert dan kebutuhan intervensi</li>
+                                <li>Mengatur kader dan respons komunitas</li>
+                                <li>Memutuskan tindak lanjut atau rujukan lanjut</li>
+                            </ul>
+                        </div>
+                        <div class="border border-emerald-100 rounded-lg p-4">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="text-xl">🏘️</span>
+                                <h3 class="font-bold text-emerald-800 text-sm">7.3 Posbindu</h3>
+                            </div>
+                            <p class="text-xs text-slate-500 mb-1">Simpul komunitas preventif dan promotif.</p>
+                            <ul class="list-disc pl-4 text-sm text-slate-600 space-y-0.5">
+                                <li>Deteksi faktor risiko di komunitas</li>
+                                <li>Follow-up populasi kronis secara berulang</li>
+                                <li>Penguatan edukasi dan pembinaan kesehatan</li>
+                            </ul>
+                        </div>
+                        <div class="border border-orange-100 rounded-lg p-4">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="text-xl">👤</span>
+                                <h3 class="font-bold text-orange-800 text-sm">7.4 Kader</h3>
+                            </div>
+                            <p class="text-xs text-slate-500 mb-1">Perpanjangan tangan layanan primer di komunitas.</p>
+                            <ul class="list-disc pl-4 text-sm text-slate-600 space-y-0.5">
+                                <li>Kunjungan lapangan</li>
+                                <li>Pemantauan gejala dan vital sederhana</li>
+                                <li>Edukasi dasar dan penguatan kepatuhan</li>
+                                <li>Eskalasi cepat bila ditemukan tanda bahaya</li>
+                            </ul>
+                        </div>
+                        <div class="border border-violet-100 rounded-lg p-4">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="text-xl">🙋</span>
+                                <h3 class="font-bold text-violet-800 text-sm">7.5 Pasien</h3>
+                            </div>
+                            <p class="text-xs text-slate-500 mb-1">Subjek aktif, bukan objek pasif.</p>
+                            <ul class="list-disc pl-4 text-sm text-slate-600 space-y-0.5">
+                                <li>Self-check berkala</li>
+                                <li>Pemantauan konsumsi obat</li>
+                                <li>Pelaporan gejala</li>
+                                <li>Pengajuan kontrol dipercepat</li>
+                            </ul>
+                        </div>
+                        <div class="border border-slate-200 rounded-lg p-4">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="text-xl">👨‍👩‍👧</span>
+                                <h3 class="font-bold text-slate-800 text-sm">7.6 Keluarga Pasien</h3>
+                            </div>
+                            <p class="text-xs text-slate-500 mb-1">Aktor inti dalam perawatan rumah.</p>
+                            <ul class="list-disc pl-4 text-sm text-slate-600 space-y-0.5">
+                                <li>Pendamping pengobatan dan kontrol</li>
+                                <li>Pengamat perubahan kondisi pasien</li>
+                                <li>Penerima instruksi discharge dan rujukan</li>
+                                <li>Penguat kepatuhan dan keselamatan pasien</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Sec 8: Arsitektur Proses -->
+                <section id="sec-8" class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                    <h2 class="text-xl font-bold text-slate-900 mb-4 pb-2 border-b border-slate-100 flex items-center gap-2">
+                        <svg class="text-violet-500" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                        8. Arsitektur Proses Transisi Perawatan
+                    </h2>
+                    <p class="text-sm text-slate-600 mb-4">Secara operasional, alur STC berjalan sebagai rantai proses berikut:</p>
+                    <div class="space-y-2">
+                        <div class="flex items-start gap-3 p-3 bg-slate-50 rounded-lg">
+                            <span class="w-6 h-6 rounded-full bg-violet-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+                            <p class="text-sm text-slate-700">RS menyusun discharge planning dan resume pulang.</p>
+                        </div>
+                        <div class="flex items-start gap-3 p-3 bg-slate-50 rounded-lg">
+                            <span class="w-6 h-6 rounded-full bg-violet-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+                            <p class="text-sm text-slate-700">Data risiko, edukasi, obat, dan tindak lanjut diserahkan melalui e-discharge.</p>
+                        </div>
+                        <div class="flex items-start gap-3 p-3 bg-slate-50 rounded-lg">
+                            <span class="w-6 h-6 rounded-full bg-violet-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+                            <p class="text-sm text-slate-700">Puskesmas menerima pasien ke dalam sistem pemantauan.</p>
+                        </div>
+                        <div class="flex items-start gap-3 p-3 bg-slate-50 rounded-lg">
+                            <span class="w-6 h-6 rounded-full bg-violet-500 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">4</span>
+                            <p class="text-sm text-slate-700">Pasien dipilah berdasarkan risiko dan alert.</p>
+                        </div>
+                        <div class="flex items-start gap-3 p-3 bg-slate-50 rounded-lg">
+                            <span class="w-6 h-6 rounded-full bg-violet-500 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">5</span>
+                            <p class="text-sm text-slate-700">Tindak lanjut dilakukan melalui telemonitoring, kunjungan, Posbindu, kader, atau kontrol langsung.</p>
+                        </div>
+                        <div class="flex items-start gap-3 p-3 bg-slate-50 rounded-lg">
+                            <span class="w-6 h-6 rounded-full bg-violet-400 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">6</span>
+                            <p class="text-sm text-slate-700">Pasien dan keluarga ikut memantau kondisi melalui aplikasi pasien.</p>
+                        </div>
+                        <div class="flex items-start gap-3 p-3 bg-rose-50 rounded-lg border border-rose-100">
+                            <span class="w-6 h-6 rounded-full bg-rose-500 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">7</span>
+                            <p class="text-sm text-slate-700">Bila terjadi perburukan, sistem memicu alert, eskalasi, atau rujukan.</p>
+                        </div>
+                        <div class="flex items-start gap-3 p-3 bg-emerald-50 rounded-lg border border-emerald-100">
+                            <span class="w-6 h-6 rounded-full bg-emerald-500 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">8</span>
+                            <p class="text-sm text-slate-700">Bila kondisi stabil dan tindak lanjut selesai, kasus ditutup dengan tetap menyimpan histori longitudinal.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Sec 9: Empat Modul Digital -->
+                <section id="sec-9" class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                    <div class="bg-slate-800 -mx-6 -mt-6 p-5 rounded-t-xl mb-5 text-white">
+                        <h2 class="text-xl font-bold flex items-center gap-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                            9. Peta Empat Modul Digital STC
+                        </h2>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
+                        <div class="border border-blue-200 rounded-lg overflow-hidden">
+                            <div class="bg-blue-600 px-4 py-2 text-white text-sm font-bold">Modul 1: e-Discharge</div>
+                            <div class="p-4">
+                                <p class="text-xs text-slate-500 mb-2">Sisi Rumah Sakit</p>
+                                <ul class="list-disc pl-4 text-sm text-slate-600 space-y-1">
+                                    <li>Membakukan discharge planning</li>
+                                    <li>Menyiapkan resume klinis yang siap ditindaklanjuti</li>
+                                    <li>Memuat identitas, diagnosis, risiko, obat, edukasi, warning signs, dan rencana follow-up</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="border border-teal-200 rounded-lg overflow-hidden">
+                            <div class="bg-teal-600 px-4 py-2 text-white text-sm font-bold">Modul 2: Dashboard Pemantauan</div>
+                            <div class="p-4">
+                                <p class="text-xs text-slate-500 mb-2">Sisi Puskesmas &amp; Manajemen</p>
+                                <ul class="list-disc pl-4 text-sm text-slate-600 space-y-1">
+                                    <li>Menampilkan pasien aktif dan pasien berisiko</li>
+                                    <li>Memantau alert, follow-up, dan rujukan</li>
+                                    <li>Mendukung keputusan berbasis prioritas</li>
+                                    <li>Memberi visibilitas atas kesinambungan layanan</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="border border-orange-200 rounded-lg overflow-hidden">
+                            <div class="bg-orange-500 px-4 py-2 text-white text-sm font-bold">Modul 3: Aplikasi Kader</div>
+                            <div class="p-4">
+                                <p class="text-xs text-slate-500 mb-2">Alat kerja lapangan</p>
+                                <ul class="list-disc pl-4 text-sm text-slate-600 space-y-1">
+                                    <li>Menerima assignment pasien</li>
+                                    <li>Mencatat hasil kunjungan</li>
+                                    <li>Mendeteksi tanda bahaya dan kepatuhan obat</li>
+                                    <li>Mengirim eskalasi ke Puskesmas</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="border border-violet-200 rounded-lg overflow-hidden">
+                            <div class="bg-violet-600 px-4 py-2 text-white text-sm font-bold">Modul 4: Aplikasi Pasien</div>
+                            <div class="p-4">
+                                <p class="text-xs text-slate-500 mb-2">Patient Engagement</p>
+                                <ul class="list-disc pl-4 text-sm text-slate-600 space-y-1">
+                                    <li>Self-check</li>
+                                    <li>Pengingat dan tracker obat</li>
+                                    <li>Pengingat kontrol</li>
+                                    <li>Pengajuan kontrol dipercepat</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <h3 class="font-bold text-slate-800 text-sm mb-2">9.5 Diagram Empat Modul Digital STC</h3>
+                    <div class="mermaid">
+flowchart LR
+    M1["📋 Modul 1\nE-Discharge"] --> M2["📊 Modul 2\nDashboard Pemantauan"]
+    M2 --> M3["👤 Modul 3\nAplikasi Kader"]
+    M2 --> M4["🙋 Modul 4\nAplikasi Pasien"]
+    M1 -. data klinis, risiko, follow-up .-> M2
+    M3 -. kunjungan, eskalasi, kepatuhan .-> M2
+    M4 -. self-check, tracker obat, kontrol cepat .-> M2
+    M2 -. umpan balik tindak lanjut .-> M1
+                    </div>
+                    <p class="text-xs text-slate-500 mt-2 italic">Keempat modul membentuk rantai informasi yang saling menguatkan dalam satu ekosistem digital.</p>
+                </section>
+
+                <!-- Sec 10: Proposisi Model -->
+                <section id="sec-10" class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                    <h2 class="text-xl font-bold text-slate-900 mb-4 pb-2 border-b border-slate-100 flex items-center gap-2">
+                        <svg class="text-violet-500" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
+                        10. Proposisi Model
+                    </h2>
+                    <p class="text-sm text-slate-600 mb-4">Proposisi berikut diajukan untuk diuji atau dievaluasi dalam implementasi:</p>
+                    <div class="space-y-3">
+                        <div class="flex items-start gap-3 p-3 bg-violet-50 rounded-lg border border-violet-100">
+                            <span class="text-xs font-bold text-violet-600 bg-white border border-violet-200 rounded px-1.5 py-0.5 shrink-0">P1</span>
+                            <p class="text-sm text-slate-700">Semakin lengkap dan terstandar e-discharge, semakin tinggi kesiapan layanan primer untuk tindak lanjut yang tepat waktu.</p>
+                        </div>
+                        <div class="flex items-start gap-3 p-3 bg-violet-50 rounded-lg border border-violet-100">
+                            <span class="text-xs font-bold text-violet-600 bg-white border border-violet-200 rounded px-1.5 py-0.5 shrink-0">P2</span>
+                            <p class="text-sm text-slate-700">Semakin kuat integrasi dashboard dengan data kader dan pasien, semakin cepat deteksi risiko dan eskalasi kasus.</p>
+                        </div>
+                        <div class="flex items-start gap-3 p-3 bg-violet-50 rounded-lg border border-violet-100">
+                            <span class="text-xs font-bold text-violet-600 bg-white border border-violet-200 rounded px-1.5 py-0.5 shrink-0">P3</span>
+                            <p class="text-sm text-slate-700">Pelibatan pasien dan keluarga melalui self-check, pengingat obat, dan kontrol dipercepat meningkatkan kepatuhan serta menurunkan kehilangan tindak lanjut.</p>
+                        </div>
+                        <div class="flex items-start gap-3 p-3 bg-violet-50 rounded-lg border border-violet-100">
+                            <span class="text-xs font-bold text-violet-600 bg-white border border-violet-200 rounded px-1.5 py-0.5 shrink-0">P4</span>
+                            <p class="text-sm text-slate-700">Penguatan peran kader dan Posbindu memperbesar jangkauan monitoring komunitas pada pasien kronis dan risiko tinggi.</p>
+                        </div>
+                        <div class="flex items-start gap-3 p-3 bg-violet-50 rounded-lg border border-violet-100">
+                            <span class="text-xs font-bold text-violet-600 bg-white border border-violet-200 rounded px-1.5 py-0.5 shrink-0">P5</span>
+                            <p class="text-sm text-slate-700">Orkestrasi lintas modul digital memberikan visibilitas manajerial yang lebih baik dan berpotensi menurunkan readmission yang dapat dicegah.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Sec 11: Tata Kelola -->
+                <section id="sec-11" class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                    <h2 class="text-xl font-bold text-slate-900 mb-3 pb-2 border-b border-slate-100 flex items-center gap-2">
+                        <svg class="text-violet-500" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                        11. Tata Kelola dan Mekanisme Koordinasi
+                    </h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <h3 class="font-bold text-slate-800 mb-2 text-sm">Cara Kerja Lintas Modul</h3>
+                            <ul class="space-y-2 text-sm text-slate-600">
+                                <li class="flex items-start gap-2"><span class="text-blue-500 mt-0.5">▸</span><span><strong>e-discharge</strong> memastikan informasi awal tidak hilang saat pasien pulang.</span></li>
+                                <li class="flex items-start gap-2"><span class="text-teal-500 mt-0.5">▸</span><span><strong>Dashboard</strong> memastikan pasien risiko tinggi terlihat dan diprioritaskan.</span></li>
+                                <li class="flex items-start gap-2"><span class="text-orange-500 mt-0.5">▸</span><span><strong>Aplikasi kader</strong> memastikan respons komunitas dan observasi lapangan berjalan.</span></li>
+                                <li class="flex items-start gap-2"><span class="text-violet-500 mt-0.5">▸</span><span><strong>Aplikasi pasien</strong> memastikan monitoring mandiri dan pelaporan dini terjadi kontinu.</span></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-slate-800 mb-2 text-sm">Kebutuhan Tata Kelola Manajerial</h3>
+                            <ol class="list-decimal pl-4 text-sm text-slate-600 space-y-1">
+                                <li>Standar identifikasi pasien dan data klinis.</li>
+                                <li>Peran dan kewenangan tiap aktor.</li>
+                                <li>SLA untuk tindak lanjut risiko tinggi, alert, dan rujukan.</li>
+                                <li>Pengelolaan akun, audit, dan keamanan data.</li>
+                                <li>Mekanisme evaluasi implementasi dan revisi kebijakan.</li>
+                            </ol>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Sec 12: Indikator -->
+                <section id="sec-12" class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                    <h2 class="text-xl font-bold text-slate-900 mb-4 pb-2 border-b border-slate-100 flex items-center gap-2">
+                        <svg class="text-violet-500" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                        12. Indikator Keberhasilan dan Evaluasi Model
+                    </h2>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="bg-blue-50 p-4 rounded-lg border border-blue-100">
+                            <h3 class="font-bold text-blue-800 text-sm mb-2">Indikator Proses</h3>
+                            <ul class="list-disc pl-4 text-xs text-blue-700 space-y-1">
+                                <li>Kepatuhan input data discharge</li>
+                                <li>SLA tindak lanjut</li>
+                                <li>Penggunaan modul digital</li>
+                            </ul>
+                        </div>
+                        <div class="bg-violet-50 p-4 rounded-lg border border-violet-100">
+                            <h3 class="font-bold text-violet-800 text-sm mb-2">Indikator Outcome</h3>
+                            <ul class="list-disc pl-4 text-xs text-violet-700 space-y-1">
+                                <li>Penurunan angka readmission</li>
+                                <li>Penurunan keterlambatan kontrol</li>
+                                <li>Respons alert merah/kuning</li>
+                                <li>Kepatuhan self-check &amp; obat</li>
+                                <li>Cakupan monitoring kader</li>
+                            </ul>
+                        </div>
+                        <div class="bg-emerald-50 p-4 rounded-lg border border-emerald-100">
+                            <h3 class="font-bold text-emerald-800 text-sm mb-2">Indikator Tata Kelola</h3>
+                            <ul class="list-disc pl-4 text-xs text-emerald-700 space-y-1">
+                                <li>Kelengkapan audit trail</li>
+                                <li>Kepatuhan peran</li>
+                                <li>Konsistensi koordinasi antar unit</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Sec 13 & 14 side by side -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <section id="sec-13" class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                        <h2 class="text-xl font-bold text-slate-900 mb-3 pb-2 border-b border-slate-100">13. Implikasi</h2>
+                        <div class="space-y-3">
+                            <div>
+                                <h3 class="font-bold text-violet-700 text-sm mb-1">Akademik</h3>
+                                <ul class="list-disc pl-4 text-sm text-slate-600 space-y-1">
+                                    <li>Mengkaji efektivitas transisi perawatan terintegrasi.</li>
+                                    <li>Menganalisis pengaruh koordinasi digital terhadap readmission.</li>
+                                    <li>Mengukur patient engagement dan community follow-up.</li>
+                                    <li>Membuka ruang studi implementasi dan evaluasi mixed-methods.</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-violet-700 text-sm mb-1">Manajerial</h3>
+                                <ul class="list-disc pl-4 text-sm text-slate-600 space-y-1">
+                                    <li>Kejelasan alur kerja lintas unit.</li>
+                                    <li>Visibilitas pasien berisiko tinggi.</li>
+                                    <li>Dasar pengambilan keputusan berbasis data.</li>
+                                    <li>Penyelarasan desain layanan, struktur peran, dan arsitektur data.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </section>
+                    <section id="sec-14" class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                        <h2 class="text-xl font-bold text-slate-900 mb-3 pb-2 border-b border-slate-100">14. Strategi Implementasi</h2>
+                        <ol class="list-decimal pl-5 text-sm text-slate-600 space-y-1.5">
+                            <li>Standardisasi proses discharge planning.</li>
+                            <li>Penguatan kapasitas Puskesmas sebagai koordinator layanan pasca-discharge.</li>
+                            <li>Integrasi Posbindu sebagai simpul monitoring komunitas.</li>
+                            <li>Pembekalan kader sebagai aktor lapangan.</li>
+                            <li>Edukasi pasien dan keluarga untuk monitoring mandiri.</li>
+                            <li>Pemanfaatan dashboard untuk supervisi dan evaluasi rutin.</li>
+                            <li>Pengembangan bertahap modul digital sesuai kesiapan organisasi.</li>
+                        </ol>
+                    </section>
+                </div>
+
+                <!-- Sec 15: Penutup -->
+                <section id="sec-15" class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                    <h2 class="text-xl font-bold text-slate-900 mb-3 pb-2 border-b border-slate-100 flex items-center gap-2">
+                        <svg class="text-violet-500" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                        15. Penutup
+                    </h2>
+                    <p class="text-sm text-slate-700 leading-relaxed">
+                        Model STC merupakan cetak biru transformasi layanan kesehatan dari sistem yang semula terfragmentasi menjadi sistem yang terintegrasi, kolaboratif, dan terdigitalisasi. Dokumen ini menegaskan bahwa pencegahan readmission rumah sakit tidak dapat dicapai hanya melalui discharge yang baik, tetapi melalui kesinambungan perawatan yang dirancang secara sistemik dari rumah sakit hingga rumah pasien.
+                    </p>
+                    <p class="text-sm text-slate-700 leading-relaxed mt-3">
+                        Dengan demikian, STC harus dipahami sebagai model pelayanan terstruktur yang menyatukan rumah sakit, Puskesmas, Posbindu, kader, pasien, dan keluarga dalam satu ekosistem digital untuk menjaga kesinambungan, keselamatan, dan kualitas pelayanan.
+                    </p>
+                </section>
+
+                <!-- Sec 16: Daftar Pustaka -->
+                <section id="sec-16" class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                    <h2 class="text-xl font-bold text-slate-900 mb-4 pb-2 border-b border-slate-100">16. Daftar Pustaka</h2>
+                    <div class="space-y-2 text-sm text-slate-600">
+                        <p class="leading-relaxed">Coleman, E. A., Parry, C., Chalmers, S., &amp; Min, S. J. (2006). The care transitions intervention: Results of a randomized controlled trial. <em>Archives of Internal Medicine, 166</em>(17), 1822–1828.</p>
+                        <p class="leading-relaxed">Hirschman, K. B., Shaid, E., McCauley, K., Pauly, M. V., &amp; Naylor, M. D. (2015). Continuity of care: The transitional care model. <em>Online Journal of Issues in Nursing, 20</em>(3), 1.</p>
+                        <p class="leading-relaxed">Kementerian Kesehatan Republik Indonesia. (n.d.). <em>Pedoman integrasi pelayanan kesehatan primer</em>.</p>
+                        <p class="leading-relaxed">Kodner, D. L., &amp; Spreeuwenberg, C. (2002). Integrated care: Meaning, logic, applications, and implications. <em>International Journal of Integrated Care, 2</em>, e12.</p>
+                        <p class="leading-relaxed">Kripalani, S., Jackson, A. T., Schnipper, J. L., &amp; Coleman, E. A. (2007). Promoting effective transitions of care at hospital discharge. <em>Journal of Hospital Medicine, 2</em>(5), 314–323.</p>
+                        <p class="leading-relaxed">Naylor, M. D., Aiken, L. H., Kurtzman, E. T., Olds, D. M., &amp; Hirschman, K. B. (2011). The importance of transitional care in achieving health reform. <em>Health Affairs, 30</em>(4), 746–754.</p>
+                        <p class="leading-relaxed">World Health Organization. (2018). <em>Continuity and coordination of care: A practice brief to support implementation of the WHO Framework on integrated people-centred health services</em>.</p>
+                        <p class="leading-relaxed">Heo, M. et al. (2023). Effectiveness of transitional care program among high-risk discharged patients. <em>Int. J. Environ. Res. Public Health, 20</em>(23). https://doi.org/10.3390/ijerph20237136</p>
+                        <p class="leading-relaxed">Rammohan, R. et al. (2023). The path to sustainable healthcare: Implementing care transition teams. <em>Cureus, 15</em>(5). https://doi.org/10.7759/cureus.39022</p>
+                        <p class="leading-relaxed">Naylor, M. D. et al. (2017). Components of comprehensive and effective transitional care. <em>J. Am. Geriatr. Soc., 65</em>(6), 1119–1125. https://doi.org/10.1111/jgs.14782</p>
+                        <p class="leading-relaxed">Berthelsen, C., Møller, N., &amp; Bunkenborg, G. (2024). Transitional care model for older adults with multiple chronic conditions. <em>J. Clin. Nurs., 33</em>(2), 481–496. https://doi.org/10.1111/jocn.16913</p>
+                        <p class="leading-relaxed">Joo, J. Y., &amp; Liu, M. F. (2021). Effectiveness of transitional care interventions for chronic illnesses. <em>Appl. Nurs. Res., 61</em>, 151485. https://doi.org/10.1016/j.apnr.2021.151485</p>
+                    </div>
+                </section>
+
+                <!-- Footer -->
+                <footer class="no-print py-6 text-center text-xs text-slate-400">
+                    <p>Kerangka Konseptual STC v1.0 — April 2026 — Dokumen Internal</p>
+                    <p class="mt-1">
+                        <a href="/manual-book.html" class="text-teal-600 hover:underline">Buku Manual STC</a>
+                        &nbsp;·&nbsp;
+                        <a href="/sop-stc.html" class="text-indigo-600 hover:underline">SOP STC</a>
+                        &nbsp;·&nbsp;
+                        <a href="/privacy-policy.html" class="text-slate-400 hover:underline">Kebijakan Privasi</a>
+                    </p>
+                </footer>
+
+            </article>
+        </main>
+    </div>
+
+    <script>
+        mermaid.initialize({ startOnLoad: true, theme: 'default', securityLevel: 'loose' });
+    </script>
+</body>
+</html>

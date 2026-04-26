@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buku Manual STC - Subang Transisi Care</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            900: '#1e3a8a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @media print {
+            /* ── Ukuran halaman A5 ── */
+            @page {
+                size: A5 portrait;
+                margin: 15mm 12mm 18mm 12mm;
+                @top-left {
+                    content: "Subang Transisi Care";
+                    font-family: 'Inter', sans-serif;
+                    font-size: 7pt;
+                    color: #64748b;
+                    border-bottom: 0.5pt solid #cbd5e1;
+                    padding-bottom: 2pt;
+                }
+                @top-right {
+                    content: "Buku Manual STC — v1.0";
+                    font-family: 'Inter', sans-serif;
+                    font-size: 7pt;
+                    color: #64748b;
+                    border-bottom: 0.5pt solid #cbd5e1;
+                    padding-bottom: 2pt;
+                }
+                @bottom-left {
+                    content: "Dokumen Internal — Dilarang disebarkan tanpa izin";
+                    font-family: 'Inter', sans-serif;
+                    font-size: 6.5pt;
+                    color: #94a3b8;
+                    border-top: 0.5pt solid #e2e8f0;
+                    padding-top: 2pt;
+                }
+                @bottom-right {
+                    content: "Hal. " counter(page) " / " counter(pages);
+                    font-family: 'Inter', sans-serif;
+                    font-size: 6.5pt;
+                    color: #64748b;
+                    border-top: 0.5pt solid #e2e8f0;
+                    padding-top: 2pt;
+                }
+            }
+            @page :first {
+                margin: 12mm 12mm 16mm 12mm;
+                @top-left   { content: ""; border: none; }
+                @top-right  { content: ""; border: none; }
+                @bottom-left  { content: ""; border: none; }
+                @bottom-right { content: ""; border: none; }
+            }
+
+            /* ── Reset global ── */
+            *, *::before, *::after {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+                box-sizing: border-box !important;
+            }
+            body {
+                background: white !important;
+                font-size: 8pt !important;
+                line-height: 1.35 !important;
+                color: #1e293b !important;
+            }
+            .no-print, aside { display: none !important; }
+            main {
+                max-width: 100% !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                display: block !important;
+            }
+            article { width: 100% !important; min-width: 0 !important; }
+            section { overflow: visible !important; }
+            .shadow-sm, .shadow-md, .shadow-lg, .shadow { box-shadow: none !important; }
+            .rounded-2xl, .rounded-xl, .rounded-lg, .rounded { border-radius: 3pt !important; }
+            .print-break-inside-avoid { page-break-inside: avoid; break-inside: avoid; }
+            .print-page-break { page-break-before: always; break-before: page; }
+
+            /* ── Tipografi: ringkas, uniform ── */
+            h1 { font-size: 15pt !important; line-height: 1.2 !important; margin-bottom: 4pt !important; }
+            h2 { font-size: 10pt !important; line-height: 1.25 !important; margin-bottom: 3pt !important; }
+            h3 { font-size: 8.5pt !important; line-height: 1.25 !important; margin-bottom: 2pt !important; }
+            h4 { font-size: 8pt !important; margin-bottom: 2pt !important; }
+            p  { font-size: 8pt !important; margin-bottom: 2pt !important; line-height: 1.35 !important; }
+            li { font-size: 8pt !important; line-height: 1.35 !important; }
+            .text-xs, .text-sm, .text-[10px], .text-[7px] { font-size: 7.5pt !important; }
+            .text-lg  { font-size: 9pt !important; }
+            .text-xl  { font-size: 10pt !important; }
+            .text-2xl { font-size: 11pt !important; }
+            .text-3xl { font-size: 13pt !important; }
+            .text-4xl, .text-5xl { font-size: 15pt !important; }
+            .text-[15px] { font-size: 8pt !important; }
+
+            /* ── Semua padding dipangkas minimum ── */
+            [class*="p-"] { padding: 3pt !important; }
+            .p-0 { padding: 0 !important; }
+            [class*="px-"] { padding-left: 4pt !important; padding-right: 4pt !important; }
+            [class*="py-"] { padding-top: 2pt !important; padding-bottom: 2pt !important; }
+            [class*="pt-"] { padding-top: 2pt !important; }
+            [class*="pb-"] { padding-bottom: 2pt !important; }
+            [class*="pl-"] { padding-left: 10pt !important; }
+            [class*="pr-"] { padding-right: 4pt !important; }
+
+            /* ── Semua margin dipangkas ── */
+            [class*="m-"]  { margin: 2pt !important; }
+            [class*="mb-"] { margin-bottom: 3pt !important; }
+            [class*="mt-"] { margin-top: 3pt !important; }
+            [class*="ml-"] { margin-left: 2pt !important; }
+            [class*="mr-"] { margin-right: 2pt !important; }
+            .mb-0 { margin-bottom: 0 !important; }
+            .mt-0 { margin-top: 0 !important; }
+
+            /* ── Gap & space ── */
+            [class*="gap-"]     { gap: 3pt !important; }
+            [class*="space-y-"] > * + * { margin-top: 3pt !important; }
+            [class*="space-x-"] > * + * { margin-left: 3pt !important; }
+
+            /* ── Grid: 1 kolom kecuali override khusus ── */
+            [class*="grid-cols-"],
+            [class*="lg:grid-cols-"],
+            [class*="md:grid-cols-"],
+            [class*="sm:grid-cols-"] { grid-template-columns: 1fr !important; }
+            /* Checklist tetap 2 kolom — konten pendek */
+            #sec-15 [class*="grid-cols-"] { grid-template-columns: 1fr 1fr !important; }
+            /* Sec 9&10 bisa 2 kolom karena sama-sama singkat */
+            #sec-9, #sec-10 { grid-template-columns: 1fr !important; }
+
+            /* Flex: vertikal untuk semua card row */
+            .sm\:flex-row, [class*="flex-row"] { flex-direction: column !important; }
+
+            /* ── Section 7 & 8: boleh break bebas ── */
+            #sec-7, #sec-8 { break-inside: auto !important; page-break-inside: auto !important; }
+            /* Kotak triage 8.3 tetap baris agar tidak tinggi */
+            #sec-8 .bg-slate-50 > .flex { flex-direction: row !important; }
+
+            /* Header berwarna section 7 & 8 */
+            #sec-7 > div[class*="bg-indigo"],
+            #sec-8 > div[class*="bg-teal"] {
+                margin: 0 0 4pt 0 !important;
+                padding: 5pt !important;
+                border-radius: 3pt !important;
+            }
+
+            /* ── Warna latar tetap tampil ── */
+            .bg-primary-50  { background-color: #eff6ff !important; }
+            .bg-slate-50    { background-color: #f8fafc !important; }
+            .bg-indigo-600  { background-color: #4f46e5 !important; color: white !important; }
+            .bg-teal-600    { background-color: #0d9488 !important; color: white !important; }
+            .bg-rose-50     { background-color: #fff1f2 !important; }
+            .bg-amber-50    { background-color: #fffbeb !important; }
+            .bg-emerald-50  { background-color: #ecfdf5 !important; }
+            .bg-primary-100 { background-color: #dbeafe !important; }
+            .bg-slate-100   { background-color: #f1f5f9 !important; }
+            .bg-slate-800   { background-color: #1e293b !important; color: white !important; }
+            .bg-white       { background-color: white !important; }
+
+            /* ── Hapus dekorasi visual berat ── */
+            .absolute { position: static !important; }
+            [class*="inset-"] { inset: auto !important; }
+            .overflow-hidden { overflow: visible !important; }
+            /* garis accent cover */
+            #cover > div:first-child { display: none !important; }
+
+            /* ── Inline code ── */
+            code { font-size: 7.5pt !important; padding: 0 2pt !important; }
+
+            /* ── Ikon SVG: perkecil ── */
+            svg { width: 10pt !important; height: 10pt !important; }
+            /* kecuali logo cover & logo navbar */
+            #cover img, #cover svg.logo-cover { width: 50pt !important; height: 50pt !important; }
+
+            /* ── Border section: ganti shadow dengan border tipis ── */
+            section[class*="bg-white"],
+            div[class*="bg-white"],
+            div[class*="bg-slate-50"],
+            div[class*="bg-rose-50"],
+            div[class*="bg-amber-50"],
+            div[class*="bg-emerald-50"] {
+                border: 0.4pt solid #cbd5e1 !important;
+            }
+
+            /* ── Hapus mb-8/mb-10 antar section besar ── */
+            section { margin-bottom: 4pt !important; }
+
+            /* ── Cover: tetap normal, hanya perkecil sedikit ── */
+            #cover { padding: 18pt !important; text-align: center !important; }
+            #cover h1 { font-size: 18pt !important; }
+            #cover p.text-xl, #cover p.text-2xl { font-size: 11pt !important; }
+            #cover img { width: 52pt !important; height: 52pt !important; margin-bottom: 8pt !important; }
+            #cover .flex.flex-wrap { margin-bottom: 8pt !important; }
+        }
+        html { scroll-behavior: smooth; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased relative">
+
+    <!-- Top Navigation / Action Bar (No Print) -->
+    <div class="no-print sticky top-0 z-50 bg-white border-b border-slate-200 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 flex items-center justify-center">
+                    <img src="/favicon_kader.png" alt="Logo STC" class="w-9 h-9 object-contain">
+                </div>
+                <h1 class="font-semibold text-slate-900 hidden sm:block">Subang Transisi Care</h1>
+            </div>
+            <div class="flex items-center gap-2 flex-wrap justify-end">
+                <a href="/" class="hidden sm:inline-flex items-center gap-1.5 text-xs text-slate-600 hover:text-slate-900 font-medium px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-100 transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                    Login
+                </a>
+                <a href="/sop-stc.html" class="hidden sm:inline-flex items-center gap-1.5 text-xs text-indigo-600 hover:text-indigo-800 font-medium px-3 py-1.5 rounded-lg border border-indigo-200 hover:bg-indigo-50 transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                    SOP STC
+                </a>
+                <a href="/konseptual-stc.html" class="hidden sm:inline-flex items-center gap-1.5 text-xs text-violet-600 hover:text-violet-800 font-medium px-3 py-1.5 rounded-lg border border-violet-200 hover:bg-violet-50 transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+                    Konseptual STC
+                </a>
+                <button onclick="window.print()" class="flex items-center gap-2 bg-primary-600 hover:bg-primary-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+                    Cetak / Simpan PDF
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content Container -->
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12 flex flex-col md:flex-row gap-8">
+        
+        <!-- Sidebar Navigation (No Print) -->
+        <aside class="no-print w-full md:w-64 shrink-0">
+            <div class="sticky top-24 bg-white p-5 rounded-xl border border-slate-200 shadow-sm overflow-y-auto max-h-[calc(100vh-8rem)]">
+                <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-4">Daftar Isi</h3>
+                <nav class="space-y-1 text-sm text-slate-600">
+                    <a href="#cover" class="block py-1.5 hover:text-primary-600 transition-colors">Sampul Dokumen</a>
+                    <a href="#sec-1" class="block py-1.5 hover:text-primary-600 transition-colors">1. Tujuan Sistem</a>
+                    <a href="#sec-2" class="block py-1.5 hover:text-primary-600 transition-colors">2. Peran Pengguna</a>
+                    <a href="#sec-3" class="block py-1.5 hover:text-primary-600 transition-colors">3. Aturan Umum</a>
+                    <a href="#sec-4" class="block py-1.5 hover:text-primary-600 transition-colors">4. Data Klinis</a>
+                    <a href="#sec-5" class="block py-1.5 hover:text-primary-600 transition-colors">5. Alur Umum</a>
+                    <a href="#sec-6" class="block py-1.5 hover:text-primary-600 transition-colors">6. Login &amp; Akses</a>
+                    <a href="#sec-7" class="block py-1.5 hover:text-primary-600 transition-colors font-medium text-slate-800 mt-2">7. Modul RS</a>
+                    <a href="#sec-8" class="block py-1.5 hover:text-primary-600 transition-colors font-medium text-slate-800 mt-2">8. Modul Puskesmas</a>
+                    <a href="#sec-9" class="block py-1.5 hover:text-primary-600 transition-colors font-medium text-slate-800 mt-2">9. Modul Kader</a>
+                    <a href="#sec-10" class="block py-1.5 hover:text-primary-600 transition-colors font-medium text-slate-800 mt-2">10. Modul Pasien</a>
+                    <a href="#sec-11" class="block py-1.5 hover:text-primary-600 transition-colors mt-2">11. Modul Workflow</a>
+                    <a href="#sec-12" class="block py-1.5 hover:text-primary-600 transition-colors">12. Modul Admin</a>
+                    <a href="#sec-13" class="block py-1.5 hover:text-primary-600 transition-colors">13. Notifikasi Sistem</a>
+                    <a href="#sec-14" class="block py-1.5 hover:text-primary-600 transition-colors">14. Kesalahan Umum</a>
+                    <a href="#sec-15" class="block py-1.5 hover:text-primary-600 transition-colors font-medium text-primary-600 mt-2">15. Checklist Harian</a>
+                </nav>
+            </div>
+        </aside>
+
+        <!-- Document Body -->
+        <article class="flex-1 min-w-0 pb-20">
+            
+            <!-- Cover Section -->
+            <section id="cover" class="bg-white p-10 md:p-16 rounded-2xl border border-slate-200 shadow-sm text-center mb-10 print-text-black relative overflow-hidden">
+                <div class="absolute top-0 inset-x-0 h-2 bg-gradient-to-r from-primary-400 to-primary-600"></div>
+                <div class="inline-flex items-center justify-center w-24 h-24 mb-6">
+                    <img src="/favicon_kader.png" alt="Logo STC" class="w-24 h-24 object-contain drop-shadow-md">
+                </div>
+                <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight text-slate-900 mb-4">Buku Manual STC</h1>
+                <p class="text-xl md:text-2xl text-slate-600 font-light mb-8">Subang Transisi Care · Panduan Penggunaan</p>
+                
+                <div class="flex flex-wrap justify-center gap-3 mb-10">
+                    <span class="px-3 py-1 bg-slate-100 text-slate-600 text-sm font-medium rounded-full">Versi: v1.0</span>
+                    <span class="px-3 py-1 bg-slate-100 text-slate-600 text-sm font-medium rounded-full">Tanggal: 26 April 2026</span>
+                    <span class="px-3 py-1 bg-teal-100 text-teal-700 text-sm font-medium rounded-full">Status: Official</span>
+                </div>
+
+                <div class="text-left bg-slate-50 p-6 rounded-xl border border-slate-100 mt-8">
+                    <p class="text-slate-600 leading-relaxed">
+                        Dokumen ini adalah panduan penggunaan harian aplikasi <strong>STC (Subang Transisi Care)</strong> untuk seluruh peran pengguna. 
+                        Ditujukan untuk memberikan arahan operasional sistem yang terstandar.
+                    </p>
+                </div>
+            </section>
+
+            <div class="print-page-break"></div>
+
+            <!-- Section 1 & 2 -->
+            <div class="space-y-8 mb-8">
+                <section id="sec-1" class="bg-white p-8 rounded-xl border border-slate-200 shadow-sm">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-5 border-b border-slate-100 pb-3 flex items-center gap-3">
+                        <span class="bg-primary-100 text-primary-700 w-8 h-8 rounded-lg flex items-center justify-center text-sm">1</span> 
+                        Tujuan Sistem
+                    </h2>
+                    <p class="text-slate-600 mb-6 leading-relaxed">
+                        STC dipakai untuk mengelola transisi layanan pasien dari rumah sakit ke layanan lanjutan, memantau tindak lanjut klinis, mengoordinasikan kader, mendukung monitoring mandiri pasien, dan memberi visibilitas workflow lintas aktor.
+                    </p>
+                    <div class="bg-primary-50 rounded-xl p-6 border border-primary-100">
+                        <h4 class="font-semibold text-primary-900 mb-3 flex items-center gap-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                            Fungsi Utama Sistem
+                        </h4>
+                        <ul class="space-y-2 text-primary-800 list-disc pl-5">
+                            <li>Mencatat discharge planning pasien dari RS.</li>
+                            <li>Mengirim serah terima data klinis ke Puskesmas.</li>
+                            <li>Memantau alert klinis dan tindak lanjut pasca-pulang.</li>
+                            <li>Mengatur koordinasi kunjungan kader.</li>
+                            <li>Mendukung self-check dan kepatuhan obat pasien.</li>
+                            <li>Menyediakan audit trail dan monitoring workflow untuk admin.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section id="sec-2" class="bg-white p-8 rounded-xl border border-slate-200 shadow-sm">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-5 border-b border-slate-100 pb-3 flex items-center gap-3">
+                        <span class="bg-primary-100 text-primary-700 w-8 h-8 rounded-lg flex items-center justify-center text-sm">2</span> 
+                        Peran Pengguna
+                    </h2>
+                    <p class="text-slate-600 mb-4">Hak akses utama di STC terbagi menjadi beberapa peran fungsional:</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="flex p-4 border border-slate-100 rounded-lg bg-slate-50">
+                            <div class="font-semibold w-28 shrink-0 text-slate-900">Superadmin</div>
+                            <div class="text-slate-600 text-sm">Akses penuh ke modul RS, Puskesmas, Kader, Pasien, Workflow, dan Admin.</div>
+                        </div>
+                        <div class="flex p-4 border border-slate-100 rounded-lg bg-slate-50">
+                            <div class="font-semibold w-28 shrink-0 text-slate-900">Admin</div>
+                            <div class="text-slate-600 text-sm">Akses ke modul Workflow dan Admin.</div>
+                        </div>
+                        <div class="flex p-4 border border-slate-100 rounded-lg bg-slate-50">
+                            <div class="font-semibold w-28 shrink-0 text-slate-900">RS</div>
+                            <div class="text-slate-600 text-sm">Akses khusus ke modul RS.</div>
+                        </div>
+                        <div class="flex p-4 border border-slate-100 rounded-lg bg-slate-50">
+                            <div class="font-semibold w-28 shrink-0 text-slate-900">Puskesmas</div>
+                            <div class="text-slate-600 text-sm">Akses khusus ke modul Puskesmas.</div>
+                        </div>
+                        <div class="flex p-4 border border-slate-100 rounded-lg bg-slate-50">
+                            <div class="font-semibold w-28 shrink-0 text-slate-900">Kader</div>
+                            <div class="text-slate-600 text-sm">Akses khusus ke modul Kader.</div>
+                        </div>
+                        <div class="flex p-4 border border-slate-100 rounded-lg bg-slate-50">
+                            <div class="font-semibold w-28 shrink-0 text-slate-900">Pasien</div>
+                            <div class="text-slate-600 text-sm">Akses khusus ke modul Pasien.</div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Section 3 & 4 -->
+            <div class="space-y-8 mb-8">
+                <section id="sec-3" class="bg-white p-8 rounded-xl border border-slate-200 shadow-sm">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-5 border-b border-slate-100 pb-3 flex items-center gap-3">
+                        <span class="bg-primary-100 text-primary-700 w-8 h-8 rounded-lg flex items-center justify-center text-sm">3</span> 
+                        Aturan Umum Penggunaan
+                    </h2>
+                    <ul class="space-y-3 text-slate-600 list-disc pl-5 marker:text-primary-500">
+                        <li><strong>Gunakan akun sesuai peran.</strong> Akun pasien hanya untuk aplikasi pasien, dan akun kader hanya untuk aplikasi kader.</li>
+                        <li>Setelah reset atau pembuatan akun baru, pengguna wajib mengganti password saat login pertama.</li>
+                        <li><strong>Dilarang berbagi akun</strong> antar petugas untuk menjaga validitas log aktivitas.</li>
+                        <li>Semua input klinis harus diisi berdasarkan sumber data yang valid: resume medis, pemeriksaan langsung, atau hasil monitoring yang dapat dipertanggungjawabkan.</li>
+                        <li>Jika data belum pasti, jangan mengarang. Tunda simpan final atau beri tindak lanjut manual sesuai SOP.</li>
+                    </ul>
+                </section>
+
+                <section id="sec-4" class="bg-white p-8 rounded-xl border border-slate-200 shadow-sm">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-5 border-b border-slate-100 pb-3 flex items-center gap-3">
+                        <span class="bg-primary-100 text-primary-700 w-8 h-8 rounded-lg flex items-center justify-center text-sm">4</span> 
+                        Data Klinis yang Digunakan
+                    </h2>
+                    <p class="text-slate-600 mb-4">Data klinis yang saat ini dipakai di ekosistem STC meliputi:</p>
+                    <ul class="space-y-3 text-slate-600 list-none mb-6">
+                        <li class="flex items-start gap-3"><svg class="w-5 h-5 text-green-500 mt-0.5 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg> <span><strong>Identitas pasien:</strong> NIK, nama, jenis kelamin, umur, nomor telepon, alamat, pendamping.</span></li>
+                        <li class="flex items-start gap-3"><svg class="w-5 h-5 text-green-500 mt-0.5 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg> <span><strong>Data discharge:</strong> diagnosis utama, diagnosis sekunder, ringkasan edukasi, fasilitas tindak lanjut (follow-up facility), jadwal kontrol.</span></li>
+                        <li class="flex items-start gap-3"><svg class="w-5 h-5 text-green-500 mt-0.5 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg> <span><strong>Tanda vital &amp; parameter:</strong> sistolik, diastolik, GDS, GDP, HbA1c, kolesterol, nadi, berat badan.</span></li>
+                        <li class="flex items-start gap-3"><svg class="w-5 h-5 text-green-500 mt-0.5 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg> <span><strong>Risiko klinis:</strong> skor LACE, level risiko, warning signs, status workflow.</span></li>
+                        <li class="flex items-start gap-3"><svg class="w-5 h-5 text-green-500 mt-0.5 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg> <span><strong>Obat dan kepatuhan:</strong> daftar obat pulang, tracker konsumsi obat, perubahan terapi, status aktif/nonaktif.</span></li>
+                        <li class="flex items-start gap-3"><svg class="w-5 h-5 text-green-500 mt-0.5 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg> <span><strong>Koordinasi:</strong> penugasan (assignment) kader, outreach Puskesmas, rujukan RS, log sinkronisasi (sync log), dan audit log.</span></li>
+                    </ul>
+                    <div class="border-l-4 border-amber-500 bg-amber-50 p-4 rounded-r-lg mt-6">
+                        <h4 class="font-bold text-amber-800 mb-1">Catatan Operasional</h4>
+                        <ul class="list-disc pl-5 text-amber-800 text-sm space-y-1">
+                            <li>GDS dan GDP adalah kolom terpisah dan tidak boleh dipertukarkan.</li>
+                            <li>HbA1c tersedia untuk konteks klinis yang membutuhkan kontrol glikemik longitudinal.</li>
+                            <li>Kolesterol dapat diisi sebagai pemeriksaan opsional dan dapat berkontribusi pada warning klinis.</li>
+                            <li>Jenis kelamin wajib diisi bila tersedia pada sumber identitas pasien.</li>
+                        </ul>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Section 5 & 6 -->
+            <div class="space-y-8 mb-8">
+                <section id="sec-5" class="bg-white p-8 rounded-xl border border-slate-200 shadow-sm">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-5 border-b border-slate-100 pb-3 flex items-center gap-3">
+                        <span class="bg-primary-100 text-primary-700 w-8 h-8 rounded-lg flex items-center justify-center text-sm">5</span> 
+                        Alur Umum Penggunaan STC
+                    </h2>
+                    <div class="relative pl-4 border-l-2 border-slate-200 space-y-6 text-slate-600">
+                        <div class="relative"><div class="absolute -left-6 bg-primary-500 text-white w-4 h-4 rounded-full mt-1.5 ring-4 ring-white"></div><p><strong>1. RS</strong> membuat discharge planning dan resume pulang.</p></div>
+                        <div class="relative"><div class="absolute -left-6 bg-slate-300 text-white w-4 h-4 rounded-full mt-1.5 ring-4 ring-white"></div><p><strong>2. Sistem</strong> menyimpan episode discharge pasien.</p></div>
+                        <div class="relative"><div class="absolute -left-6 bg-primary-500 text-white w-4 h-4 rounded-full mt-1.5 ring-4 ring-white"></div><p><strong>3. Puskesmas</strong> menerima pasien pada antrean monitoring dan tindak lanjut.</p></div>
+                        <div class="relative"><div class="absolute -left-6 bg-primary-500 text-white w-4 h-4 rounded-full mt-1.5 ring-4 ring-white"></div><p><strong>4. Puskesmas</strong> menilai risiko, alert, kebutuhan outreach, assignment kader, atau rujukan lanjut.</p></div>
+                        <div class="relative"><div class="absolute -left-6 bg-primary-500 text-white w-4 h-4 rounded-full mt-1.5 ring-4 ring-white"></div><p><strong>5. Kader</strong> menjalankan kunjungan lapangan atau follow-up sesuai assignment.</p></div>
+                        <div class="relative"><div class="absolute -left-6 bg-primary-500 text-white w-4 h-4 rounded-full mt-1.5 ring-4 ring-white"></div><p><strong>6. Pasien</strong> melakukan self-check, memantau obat, dan mengajukan kontrol dipercepat bila perlu.</p></div>
+                        <div class="relative"><div class="absolute -left-6 bg-slate-700 text-white w-4 h-4 rounded-full mt-1.5 ring-4 ring-white"></div><p><strong>7. Admin</strong> memantau workflow, user management, dan audit log.</p></div>
+                    </div>
+                </section>
+
+                <section id="sec-6" class="bg-white p-8 rounded-xl border border-slate-200 shadow-sm">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-5 border-b border-slate-100 pb-3 flex items-center gap-3">
+                        <span class="bg-primary-100 text-primary-700 w-8 h-8 rounded-lg flex items-center justify-center text-sm">6</span> 
+                        Login dan Akses Awal
+                    </h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-slate-50 border border-slate-100 p-5 rounded-xl">
+                            <h4 class="font-bold text-slate-800 mb-3 flex items-center gap-2">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-primary-600"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path><polyline points="10 17 15 12 10 7"></polyline><line x1="15" y1="12" x2="3" y2="12"></line></svg>
+                                Langkah Login
+                            </h4>
+                            <ol class="list-decimal pl-4 space-y-1 text-sm text-slate-600">
+                                <li>Buka aplikasi web atau APK sesuai peran.</li>
+                                <li>Masukkan username dan password.</li>
+                                <li>Klik tombol masuk.</li>
+                                <li>Jika diminta ganti password, isi password lama, password baru, dan konfirmasi password baru.</li>
+                                <li>Setelah berhasil, modul yang tampil mengikuti hak akses akun.</li>
+                            </ol>
+                        </div>
+                        <div class="bg-rose-50 border border-rose-100 p-5 rounded-xl">
+                            <h4 class="font-bold text-rose-800 mb-3 flex items-center gap-2">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-rose-600"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                                Bila Login Gagal
+                            </h4>
+                            <ul class="list-disc pl-4 space-y-1 text-sm text-rose-700">
+                                <li>Periksa huruf besar atau kecil pada password.</li>
+                                <li>Pastikan akun masih aktif.</li>
+                                <li>Pastikan akun membuka aplikasi yang sesuai peran.</li>
+                                <li>Hubungi admin unit atau admin STC bila akun terkunci atau lupa password.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Section 7: Modul RS -->
+            <section id="sec-7" class="bg-white p-8 rounded-xl border border-slate-200 shadow-sm mb-8">
+                <div class="bg-indigo-600 -mx-8 -mt-8 p-6 rounded-t-xl mb-6 text-white">
+                    <h2 class="text-2xl font-bold flex items-center gap-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+                        7. Manual Modul RS
+                    </h2>
+                    <p class="text-indigo-100 mt-2">Modul RS dipakai untuk discharge planning, resume pulang, pemantauan antrean rujukan, dan rekap discharge.</p>
+                </div>
+                <div class="mb-6 flex gap-2 flex-wrap">
+                    <span class="text-xs font-semibold uppercase text-slate-500 tracking-wider w-full mb-1">Menu Utama:</span>
+                    <span class="px-3 py-1 bg-slate-100 rounded text-slate-700 text-sm">Dasbor</span>
+                    <span class="px-3 py-1 bg-slate-100 rounded text-slate-700 text-sm">Form E-Discharge Planning</span>
+                    <span class="px-3 py-1 bg-slate-100 rounded text-slate-700 text-sm">Daftar Pasien/Discharge</span>
+                    <span class="px-3 py-1 bg-slate-100 rounded text-slate-700 text-sm">Antrean Rujukan</span>
+                    <span class="px-3 py-1 bg-slate-100 rounded text-slate-700 text-sm">Laporan</span>
+                    <span class="px-3 py-1 bg-slate-100 rounded text-slate-700 text-sm">Pengaturan Profil</span>
+                </div>
+                <div class="space-y-8">
+                    <div> Mengisi Discharge Planning Baru</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <h4 class="font-medium text-slate-700 mb-2 text-sm uppercase tracking-wide">Langkah Kerja</h4>
+                                <ol class="list-decimal pl-5 text-sm text-slate-600 space-y-1">
+                                    <li>Buka menu Form E-Discharge Planning.</li>
+                                    <li>Isi identitas pasien (NIK, nama, jk, umur, telepon, alamat).</li>
+                                    <li>Isi diagnosis utama dan detail klinis.</li>
+                                    <li>Isi tanda vital dan data klinis (sistolik, diastolik, GDS, GDP, dll).</li>
+                                    <li>Isi komponen risiko dan LACE sesuai kondisi.</li>
+                                    <li>Isi pendamping atau caregiver.</li>
+                                    <li>Pilih fasilitas tindak lanjut dan jadwal kontrol.</li>
+                                    <li>Lengkapi checklist discharge dan edukasi.</li>
+                                    <li>Isi daftar obat pulang dan warning signs.</li>
+                                    <li>Simpan discharge. Tinjau ringkasan &amp; cetak bila perlu.</li>
+                                </ol>
+                            </div>
+                            <div class="bg-emerald-50 border border-emerald-100 rounded-lg p-4">
+                                <h4 class="font-medium text-emerald-800 mb-2 text-sm flex items-center gap-1">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+                                    Checklist Sebelum Simpan
+                                </h4>
+                                <ul class="list-disc pl-4 text-sm text-emerald-700 space-y-1">
+                                    <li>Alamat domisili cukup lengkap.</li>
+                                    <li>Fasilitas follow-up sudah dipilih.</li>
+                                    <li>Pendamping atau keluarga tercatat.</li>
+                                    <li>Jadwal kontrol tersedia.</li>
+                                    <li>Warning signs relevan dengan kondisi pasien.</li>
+                                    <li>Obat pulang cocok dengan resume klinis.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div> Menggunakan Data Arsip untuk Discharge Baru</h3>
+                        <p class="text-sm text-slate-600 mb-2">Fitur ini dipakai bila pasien yang sama menjalani discharge baru.</p>
+                        <ol class="list-decimal pl-5 text-sm text-slate-600 space-y-1 mb-3">
+                            <li>Buka menu <strong>Daftar Pasien/Discharge</strong>.</li>
+                            <li>Cari pasien pada arsip resume.</li>
+                            <li>Klik <strong>Buat Discharge Baru</strong>. Sistem memprefill identitas.</li>
+                            <li>Koreksi data yang berubah pada episode baru. Simpan discharge.</li>
+                        </ol>
+                        <p class="text-sm text-amber-700 bg-amber-50 px-3 py-2 rounded-md inline-block"><strong>Catatan:</strong> Jangan menimpa episode lama bila yang dimaksud adalah perawatan baru.</p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="border border-slate-100 p-4 rounded-lg">
+                            <h3 class="font-bold text-slate-800 mb-2 text-md">7.3 Melihat Resume Pasien Lama</h3>
+                            <ul class="list-disc pl-4 text-sm text-slate-600 space-y-1">
+                                <li>Buka Daftar Pasien/Discharge.</li>
+                                <li>Cari pasien (nama/NIK).</li>
+                                <li>Klik Lihat Resume.</li>
+                                <li>Tinjau ringkasan, obat, follow-up.</li>
+                            </ul>
+                        </div>
+                        <div class="border border-slate-100 p-4 rounded-lg">
+                            <h3 class="font-bold text-slate-800 mb-2 text-md">7.4 Mengelola Antrean Rujukan</h3>
+                            <ul class="list-disc pl-4 text-sm text-slate-600 space-y-1">
+                                <li>Buka Antrean Rujukan.</li>
+                                <li>Prioritaskan status <span class="bg-amber-100 text-amber-800 text-[10px] px-1 rounded">PENDING_CONFIRMATION</span>.</li>
+                                <li>Perhatikan badge SLA.</li>
+                                <li>Tinjau dan simpan status respons.</li>
+                            </ul>
+                        </div>
+                        <div class="border border-slate-100 p-4 rounded-lg">
+                            <h3 class="font-bold text-slate-800 mb-2 text-md">7.5 Melihat Laporan RS</h3>
+                            <ul class="list-disc pl-4 text-sm text-slate-600 space-y-1">
+                                <li>Buka Laporan. Gunakan filter.</li>
+                                <li>Tinjau rekap discharge, follow-up.</li>
+                                <li>Cetak/gunakan untuk rapat.</li>
+                            </ul>
+                        </div>
+                        <div class="border border-slate-100 p-4 rounded-lg">
+                            <h3 class="font-bold text-slate-800 mb-2 text-md">7.6 Mengatur Profil Unit</h3>
+                            <p class="text-sm text-slate-600">Di menu Pengaturan Profil, petugas dapat memperbarui nama tampilan, jabatan, unit, dan preferensi kerja.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 8: Modul Puskesmas -->
+            <section id="sec-8" class="bg-white p-8 rounded-xl border border-slate-200 shadow-sm mb-8">
+                <div class="bg-teal-600 -mx-8 -mt-8 p-6 rounded-t-xl mb-6 text-white">
+                    <h2 class="text-2xl font-bold flex items-center gap-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg>
+                        8. Manual Modul Puskesmas
+                    </h2>
+                    <p class="text-teal-100 mt-2">Modul untuk menerima transisi pasien, menilai alert, outreach, mengatur kader, terapi, &amp; rujukan lanjut.</p>
+                </div>
+                <div class="flex gap-4 flex-wrap mb-6">
+                    <div class="flex-1 min-w-[200px]">
+                        <span class="text-xs font-semibold uppercase text-slate-500 tracking-wider block mb-2">Menu Utama:</span>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2 py-1 bg-slate-100 rounded text-slate-700 text-xs">Dasbor</span>
+                            <span class="px-2 py-1 bg-slate-100 rounded text-slate-700 text-xs">Pasien &amp; Tindak Lanjut</span>
+                            <span class="px-2 py-1 bg-slate-100 rounded text-slate-700 text-xs">Alert &amp; Rujukan</span>
+                            <span class="px-2 py-1 bg-slate-100 rounded text-slate-700 text-xs">Rujukan RS</span>
+                            <span class="px-2 py-1 bg-slate-100 rounded text-slate-700 text-xs">Laporan</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <h3 class="text-lg font-bold text-slate-800 mb-2">8.1 Membaca Dasbor</h3>
+                            <p class="text-sm text-slate-600 mb-2">Menampilkan ringkasan:</p>
+                            <ul class="list-disc pl-5 text-sm text-slate-600">
+                                <li>Pasien aktif &amp; mendesak.</li>
+                                <li>Alert aktif &amp; antrean kontrol.</li>
+                                <li>Sync gagal.</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-slate-800 mb-2">8.2 Pasien &amp; Tindak Lanjut</h3>
+                            <p class="text-sm text-slate-600 mb-1">Area kerja inti Puskesmas. Langkah kerja:</p>
+                            <ol class="list-decimal pl-5 text-sm text-slate-600 space-y-1">
+                                <li>Gunakan filter risiko, LACE, alert.</li>
+                                <li>Pilih pasien untuk detail (riwayat tampil satu layar).</li>
+                                <li>Isi formulir outreach/telemonitoring.</li>
+                                <li>Perbarui status workflow, assign kader, atau ubah terapi jika perlu.</li>
+                            </ol>
+                        </div>
+                    </div>
+                    <div class="bg-slate-50 p-5 rounded-xl border border-slate-200">
+                        <h3 class="text-lg font-bold text-slate-800 mb-3 flex items-center gap-2">
+                            <svg class="text-rose-500" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                            8.3 Menangani Alert (Prinsip Triage)
+                        </h3>
+                        <p class="text-sm text-slate-600 mb-3">Prioritaskan alert merah. Jangan menutup alert hanya untuk merapikan tampilan.</p>
+                        <div class="flex flex-col sm:flex-row gap-3">
+                            <div class="flex-1 bg-white p-3 rounded border-l-4 border-rose-500 shadow-sm"><span class="font-bold text-rose-700 text-xs block mb-1">MERAH</span><span class="text-xs text-slate-600">Tangani segera, pertimbangkan IGD atau RS.</span></div>
+                            <div class="flex-1 bg-white p-3 rounded border-l-4 border-amber-500 shadow-sm"><span class="font-bold text-amber-700 text-xs block mb-1">KUNING</span><span class="text-xs text-slate-600">Evaluasi cepat dan follow-up terarah.</span></div>
+                            <div class="flex-1 bg-white p-3 rounded border-l-4 border-slate-500 shadow-sm"><span class="font-bold text-slate-700 text-xs block mb-1">OPEN</span><span class="text-xs text-slate-600">Masih membutuhkan tindakan/belum resolve.</span></div>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-4">
+                        <div><h3 class="text-[15px] font-bold text-slate-800">8.4 Kontrol Dipercepat</h3><p class="text-sm text-slate-600">Tinjau antrean dari dashboard. Tentukan respons: diterima, dijadwalkan ulang, atau rujuk RS.</p></div>
+                        <div><h3 class="text-[15px] font-bold text-slate-800">8.5 Assignment Kader</h3><p class="text-sm text-slate-600">Buka detail pasien -&gt; Pilih kader sesuai unit/wilayah -&gt; Simpan. Lakukan reassign bila perlu.</p></div>
+                        <div><h3 class="text-[15px] font-bold text-slate-800">8.6 Mengelola Obat</h3><p class="text-sm text-slate-600">Dapat menambah/memperbarui terapi. <i>Hanya berdasarkan keputusan klinis yang valid.</i></p></div>
+                        <div><h3 class="text-[15px] font-bold text-slate-800">8.7 Rujukan RS</h3><p class="text-sm text-slate-600">Pantau rujukan aktif dan histori respons rumah sakit untuk evaluasi koordinasi.</p></div>
+                        <div class="col-span-1 md:col-span-2 mt-2 p-3 bg-slate-50 rounded text-sm text-slate-700 border border-slate-100"><strong>8.8 Menutup Kasus:</strong> Kasus dapat di-closed bila stabil. Self-check baru setelah closed dapat memicu reopen otomatis/review manual.</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 9 & 10 -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                <section id="sec-9" class="bg-white p-8 rounded-xl border border-slate-200 shadow-sm">
+                    <h2 class="text-xl font-bold text-slate-900 mb-4 pb-2 border-b border-slate-100 flex items-center gap-2">
+                        <svg class="text-orange-500" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                        9. Manual Modul Kader
+                    </h2>
+                    <div class="space-y-4">
+                        <div><h3 class="font-semibold text-slate-800 text-sm">9.1 Beranda Kader</h3><p class="text-sm text-slate-600">Menampilkan antrean prioritas lapangan: pasien prioritas, assignment baru, kontrol hari ini, &amp; kunjungan terlewat.</p></div>
+                        <div>
+                            <h3 class="font-semibold text-slate-800 text-sm">9.2 Mengisi Kunjungan</h3>
+                            <ul class="list-decimal pl-4 text-sm text-slate-600 space-y-1">
+                                <li>Buka menu Kunjungan -&gt; Pilih pasien.</li>
+                                <li>Isi hasil pemantauan (vital, gejala, kepatuhan obat).</li>
+                                <li>Tentukan hasil: belum/sudah dikunjungi/perlu eskalasi.</li>
+                                <li>Simpan. Gunakan status 'eskalasi' jika ada gejala bahaya.</li>
+                            </ul>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="flex-1"><h3 class="font-semibold text-slate-800 text-sm">9.3 Riwayat</h3><p class="text-sm text-slate-600">Tinjau detail gejala &amp; tindakan terdahulu.</p></div>
+                            <div class="flex-1"><h3 class="font-semibold text-slate-800 text-sm">9.4 Percepat Kontrol</h3><p class="text-sm text-slate-600">Ajukan dari app kader beserta alasan.</p></div>
+                        </div>
+                    </div>
+                </section>
+                <section id="sec-10" class="bg-white p-8 rounded-xl border border-slate-200 shadow-sm">
+                    <h2 class="text-xl font-bold text-slate-900 mb-4 pb-2 border-b border-slate-100 flex items-center gap-2">
+                        <svg class="text-blue-500" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line><path d="M8 14h.01"></path><path d="M12 14h.01"></path><path d="M16 14h.01"></path><path d="M8 18h.01"></path><path d="M12 18h.01"></path><path d="M16 18h.01"></path></svg>
+                        10. Manual Modul Pasien
+                    </h2>
+                    <div class="space-y-4">
+                        <div><h3 class="font-semibold text-slate-800 text-sm">10.1 Beranda Pasien</h3><p class="text-sm text-slate-600">Ringkasan obat, jadwal, edukasi dinamis, dan status notifikasi.</p></div>
+                        <div>
+                            <h3 class="font-semibold text-slate-800 text-sm">10.2 Mengisi Self-Check &amp; Obat (10.3)</h3>
+                            <ul class="list-disc pl-4 text-sm text-slate-600 space-y-1">
+                                <li><strong>Periksa:</strong> Isi tekanan darah, gula darah, gejala. Simpan/Submit. Data dikirim dapat memicu alert di Puskesmas.</li>
+                                <li><strong>Obat:</strong> Tandai obat yang diminum setiap hari agar Puskesmas tahu tingkat kepatuhan.</li>
+                            </ul>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="flex-1"><h3 class="font-semibold text-slate-800 text-sm">10.4 Percepat Kontrol</h3><p class="text-sm text-slate-600">Ajukan tanggal &amp; alasan kontrol maju.</p></div>
+                            <div class="flex-1"><h3 class="font-semibold text-slate-800 text-sm">10.5 Riwayat</h3><p class="text-sm text-slate-600">Lihat histori instruksi dan pengobatan.</p></div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Sections 11, 12, 13 -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                <section id="sec-11" class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                    <h2 class="text-lg font-bold text-slate-900 mb-3 border-b border-slate-100 pb-2">11. Modul Workflow</h2>
+                    <ul class="text-sm text-slate-600 space-y-3">
+                        <li><strong>11.1 Overview:</strong> Metrik inti (total sync, alert merah, rujukan pending).</li>
+                        <li><strong>11.2 Feed:</strong> Sync log berdasarkan sumber (RS, PKM, Kader).</li>
+                        <li><strong>11.3 Pasien:</strong> Status workflow tiap pasien secara realtime.</li>
+                    </ul>
+                </section>
+                <section id="sec-12" class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                    <h2 class="text-lg font-bold text-slate-900 mb-3 border-b border-slate-100 pb-2">12. Modul Admin</h2>
+                    <ul class="text-sm text-slate-600 space-y-3">
+                        <li><strong>12.1 User Baru:</strong> Atur role, unit, wajib ganti password.</li>
+                        <li><strong>12.2 Import CSV:</strong> Upload massal user sesuai template.</li>
+                        <li><strong>12.3 Audit Log:</strong> Telusuri aktivitas <code class="bg-slate-100 px-1 rounded text-xs">auth.*</code>, <code class="bg-slate-100 px-1 rounded text-xs">patient.*</code> dll.</li>
+                    </ul>
+                </section>
+                <section id="sec-13" class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                    <h2 class="text-lg font-bold text-slate-900 mb-3 border-b border-slate-100 pb-2">13. Notifikasi</h2>
+                    <p class="text-sm text-slate-600 mb-3">Prinsip pembacaan status:</p>
+                    <div class="space-y-2">
+                        <div class="flex items-center gap-2 text-xs"><span class="w-3 h-3 rounded-full bg-rose-500"></span> <strong>Danger:</strong> Butuh respons cepat.</div>
+                        <div class="flex items-center gap-2 text-xs"><span class="w-3 h-3 rounded-full bg-amber-500"></span> <strong>Warning:</strong> Cek dalam waktu dekat.</div>
+                        <div class="flex items-center gap-2 text-xs"><span class="w-3 h-3 rounded-full bg-blue-500"></span> <strong>Info:</strong> Pengingat operasional.</div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Section 14 -->
+            <section id="sec-14" class="bg-rose-50 p-8 rounded-xl border border-rose-200 shadow-sm mb-8 text-rose-900">
+                <h2 class="text-xl font-bold mb-4 flex items-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                    14. Kesalahan Umum yang Harus Dihindari
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-2 text-sm">
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li>Mengisi GDS pada kolom GDP atau sebaliknya.</li>
+                        <li>Menutup alert tanpa tindakan yang jelas.</li>
+                        <li>Membuat discharge baru untuk episode lama tanpa verifikasi.</li>
+                        <li>Menggunakan akun bersama.</li>
+                    </ul>
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li>Menghapus konteks klinis penting hanya untuk merapikan tampilan.</li>
+                        <li>Menetapkan kader tanpa memastikan unit/wilayah sesuai.</li>
+                        <li>Melakukan perubahan terapi tanpa dasar klinis terdokumentasi.</li>
+                    </ul>
+                </div>
+            </section>
+
+
+            <!-- Section 15 -->
+            <section id="sec-15" class="mb-10">
+                <h2 class="text-2xl font-bold text-slate-900 mb-6">15. Checklist Harian Pengguna</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
+                        <div class="font-bold text-indigo-700 border-b border-slate-100 pb-2 mb-3 flex items-center gap-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+                            RS
+                        </div>
+                        <ul class="space-y-2 text-sm text-slate-600">
+                            <li class="flex items-start gap-2"><input type="checkbox" class="mt-1"> Tinjau dasbor.</li>
+                            <li class="flex items-start gap-2"><input type="checkbox" class="mt-1"> Pastikan discharge hari ini lengkap.</li>
+                            <li class="flex items-start gap-2"><input type="checkbox" class="mt-1"> Tinjau antrean rujukan.</li>
+                        </ul>
+                    </div>
+                    <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
+                        <div class="font-bold text-teal-700 border-b border-slate-100 pb-2 mb-3 flex items-center gap-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg>
+                            Puskesmas
+                        </div>
+                        <ul class="space-y-2 text-sm text-slate-600">
+                            <li class="flex items-start gap-2"><input type="checkbox" class="mt-1"> Tinjau alert merah/kuning.</li>
+                            <li class="flex items-start gap-2"><input type="checkbox" class="mt-1"> Tinjau pasien baru dari RS.</li>
+                            <li class="flex items-start gap-2"><input type="checkbox" class="mt-1"> Respons antrean kontrol.</li>
+                            <li class="flex items-start gap-2"><input type="checkbox" class="mt-1"> Pantau sync gagal.</li>
+                        </ul>
+                    </div>
+                    <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
+                        <div class="font-bold text-orange-600 border-b border-slate-100 pb-2 mb-3 flex items-center gap-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                            Kader
+                        </div>
+                        <ul class="space-y-2 text-sm text-slate-600">
+                            <li class="flex items-start gap-2"><input type="checkbox" class="mt-1"> Cek assignment baru.</li>
+                            <li class="flex items-start gap-2"><input type="checkbox" class="mt-1"> Tinjau kunjungan overdue.</li>
+                            <li class="flex items-start gap-2"><input type="checkbox" class="mt-1"> Laporkan kunjungan selesai.</li>
+                        </ul>
+                    </div>
+                    <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
+                        <div class="font-bold text-blue-600 border-b border-slate-100 pb-2 mb-3 flex items-center gap-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                            Pasien / Admin
+                        </div>
+                        <ul class="space-y-2 text-sm text-slate-600">
+                            <li class="flex items-start gap-2"><input type="checkbox" class="mt-1"> Tandai obat &amp; self-check.</li>
+                            <li class="flex items-start gap-2"><input type="checkbox" class="mt-1"> Cek jadwal kontrol.</li>
+                            <li class="flex items-start gap-2 border-t border-slate-100 pt-2"><input type="checkbox" class="mt-1"> (Admin) Pantau workflow &amp; kelola user.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 16 -->
+            <section class="bg-slate-800 text-white p-8 rounded-xl text-center">
+                <h2 class="text-xl font-bold mb-3">16. Penutup</h2>
+                <p class="text-slate-300 max-w-2xl mx-auto leading-relaxed">
+                    STC harus dipakai sebagai sistem koordinasi klinis, bukan sekadar arsip data. Ketepatan input, disiplin follow-up, dan penggunaan peran yang benar akan menentukan kualitas transisi layanan pasien.
+                </p>
+            </section>
+        </article>
+    </main>
+
+    <footer class="border-t border-slate-200 bg-white py-6 mt-auto">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center text-sm text-slate-500 gap-4">
+            <div><strong>Buku Manual STC</strong> &copy; 2026</div>
+            <div class="flex gap-4 items-center">
+                <span>Versi: v1.0</span>
+                <span>·</span>
+                <span>Tanggal: 26 April 2026</span>
+                <span>·</span>
+                <span class="bg-slate-100 px-2 py-1 rounded text-slate-700 font-medium">Internal Use Only</span>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
