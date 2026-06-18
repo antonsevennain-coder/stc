@@ -5,39 +5,42 @@ import { WORKFLOW_COLOR_MAP, getWorkflowPatientSummary } from './workflowModuleS
 export default function WorkflowPatientsSection({ alerts, patients, workflowSteps }) {
   if (!patients.length) {
     return (
-      <section className="rounded-[2rem] border border-dashed border-slate-300 bg-white/80 px-6 py-10 text-center shadow-sm">
-        <Users className="mx-auto h-10 w-10 text-slate-300" />
-        <h3 className="mt-4 text-base font-black text-slate-900">Belum ada pasien aktif</h3>
-        <p className="mt-2 text-sm leading-relaxed text-slate-500">Daftar pasien aktif akan muncul ketika ada kasus discharge, follow-up, atau alert yang sedang berjalan di workflow STC.</p>
-      </section>
+      <div className="bg-indigo-50/80 p-3 rounded-2xl border border-indigo-100 shadow-sm">
+        <section className="rounded-xl border border-dashed border-slate-300 bg-white px-4 py-8 text-center shadow-sm">
+          <Users className="mx-auto h-8 w-8 text-slate-300" />
+          <h3 className="mt-3 text-sm font-black text-slate-900">Belum ada pasien aktif</h3>
+          <p className="mt-1 text-xs leading-relaxed text-slate-500">Daftar pasien aktif akan muncul ketika ada kasus discharge, follow-up, atau alert yang sedang berjalan di workflow STC.</p>
+        </section>
+      </div>
     );
   }
 
   return (
-    <section className="rounded-[2rem] border border-slate-200 bg-white shadow-sm overflow-hidden">
-      <div className="border-b border-slate-100 px-5 py-4">
-        <h3 className="flex items-center gap-2 text-sm font-black text-slate-900">
-          <Users className="h-5 w-5 text-teal-600" />
-          Pasien Aktif dalam Workflow
-        </h3>
-        <p className="mt-1 text-xs text-slate-500">Pantau posisi pasien dalam alur integrasi dan alert yang masih terbuka.</p>
-      </div>
+    <div className="bg-indigo-50/80 p-3 rounded-2xl border border-indigo-100 shadow-sm">
+      <section className="rounded-xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+        <div className="border-b border-slate-100 px-4 py-3">
+          <h3 className="flex items-center gap-2 text-xs font-black text-slate-900">
+            <Users className="h-4 w-4 text-teal-600" />
+            Pasien Aktif dalam Workflow
+          </h3>
+          <p className="mt-1 text-[10px] text-slate-500">Pantau posisi pasien dalam alur integrasi dan alert yang masih terbuka.</p>
+        </div>
 
-      <div className="divide-y divide-slate-100">
-        {patients.map((patient) => {
-          const summary = getWorkflowPatientSummary(patient, alerts);
+        <div className="divide-y divide-slate-100">
+          {patients.map((patient) => {
+            const summary = getWorkflowPatientSummary(patient, alerts);
 
-          return (
-            <div key={patient.id} className="px-5 py-4 hover:bg-slate-50/60 transition-colors">
-              <div className="flex items-center justify-between gap-3">
-                <div className="flex items-center gap-3 min-w-0">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-slate-100 text-slate-600">
-                    <UserRound className="h-5 w-5" />
-                  </div>
-                  <div className="min-w-0">
-                    <p className="truncate text-sm font-black text-slate-900">{patient.name}</p>
-                    <p className="mt-1 truncate text-xs text-slate-500">{patient.diagnosis || '-'} • Risiko {patient.risk || '-'}</p>
-                  </div>
+            return (
+              <div key={patient.id} className="px-4 py-3 hover:bg-slate-50/60 transition-colors">
+                <div className="flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-slate-600">
+                      <UserRound className="h-4 w-4" />
+                    </div>
+                    <div className="min-w-0">
+                      <p className="truncate text-xs font-black text-slate-900">{patient.name}</p>
+                      <p className="mt-0.5 truncate text-[10px] text-slate-500">{patient.diagnosis || '-'} • Risiko {patient.risk || '-'}</p>
+                    </div>
                 </div>
                 <span className={`shrink-0 rounded-full px-2.5 py-1 text-[10px] font-black uppercase tracking-[0.16em] ${summary.statusTone}`}>{summary.statusLabel}</span>
               </div>
@@ -85,8 +88,9 @@ export default function WorkflowPatientsSection({ alerts, patients, workflowStep
               )}
             </div>
           );
-        })}
-      </div>
-    </section>
+          })}
+        </div>
+      </section>
+    </div>
   );
 }

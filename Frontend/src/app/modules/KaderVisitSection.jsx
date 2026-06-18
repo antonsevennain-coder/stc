@@ -119,84 +119,84 @@ export default function KaderVisitSection({
 
   return (
     <form onSubmit={handleSubmit} className="min-h-full flex flex-col">
-      <div className="p-5 space-y-5 pb-6">
-        <section className={`bg-white/95 p-4 rounded-[1.75rem] shadow-sm border ${showPatientError ? 'border-rose-300 bg-rose-50/70' : 'border-emerald-100/70'}`}>
-          <div className="flex items-center justify-between gap-3 mb-3">
+      <div className="p-4 space-y-4 pb-6">
+        <section className={`bg-white/95 p-3 rounded-2xl shadow-sm border ${showPatientError ? 'border-rose-300 bg-rose-50/70' : 'border-emerald-100/70'}`}>
+          <div className="flex items-center justify-between gap-3 mb-2">
             <div>
               <p className="text-[10px] uppercase tracking-[0.24em] text-slate-400 font-bold">Target kunjungan</p>
-              <h3 className="text-sm font-bold text-slate-800 mt-1">Pilih pasien untuk visit hari ini</h3>
+              <h3 className="text-xs font-bold text-slate-800 mt-0.5">Pilih pasien untuk visit</h3>
             </div>
-            <div className="w-10 h-10 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
-              <User className="w-5 h-5" />
+            <div className="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+              <User className="w-4 h-4" />
             </div>
           </div>
 
-          <select className="w-full p-3 rounded-2xl border border-slate-200 bg-slate-50 text-sm font-medium text-slate-800 focus:ring-emerald-500 focus:border-emerald-500" value={selectedPatientId || String(selectedPatient?.id || '')} onChange={(event) => onSelectPatient(event.target.value)} required>
+          <select className="w-full p-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-medium text-slate-800 focus:ring-emerald-500 focus:border-emerald-500" value={selectedPatientId || String(selectedPatient?.id || '')} onChange={(event) => onSelectPatient(event.target.value)} required>
             {patients.map((patient) => (
               <option key={patient.id} value={patient.id}>
                 {patient.name} ({patient.risk})
               </option>
             ))}
           </select>
-          {showPatientError ? <p className="mt-2 text-[11px] font-medium text-rose-700">Pilih pasien target kunjungan terlebih dahulu.</p> : null}
+          {showPatientError ? <p className="mt-1 text-[10px] font-medium text-rose-700">Pilih pasien target kunjungan terlebih dahulu.</p> : null}
 
           {selectedPatient ? (
-            <div className="mt-4 space-y-3">
-              <div className="rounded-[1.5rem] bg-slate-900 text-white p-4 shadow-lg shadow-slate-900/10">
-                <div className="flex items-start justify-between gap-3">
+            <div className="mt-3 space-y-2">
+              <div className="rounded-2xl bg-slate-900 text-white p-3 shadow-lg shadow-slate-900/10">
+                <div className="flex items-start justify-between gap-2">
                   <div>
                     <p className="text-[10px] uppercase tracking-[0.24em] text-slate-300 font-semibold">Profil singkat</p>
-                    <h4 className="text-base font-bold mt-1">{selectedPatient.name}</h4>
-                    <p className="text-xs text-slate-300 mt-1">{selectedPatient.primaryDiagnosis || selectedPatient.diagnosis || 'Pasien transisi pasca perawatan rumah sakit'}</p>
-                    <p className="text-[11px] text-slate-400 mt-1">{selectedPatient.gender || '-'} • {selectedPatient.age} tahun • NIK {selectedPatient.nik}</p>
+                    <h4 className="text-sm font-bold mt-0.5">{selectedPatient.name}</h4>
+                    <p className="text-[10px] text-slate-300 mt-0.5">{selectedPatient.primaryDiagnosis || selectedPatient.diagnosis || 'Pasien transisi pasca perawatan rumah sakit'}</p>
+                    <p className="text-[10px] text-slate-400 mt-0.5">{selectedPatient.gender || '-'} • {selectedPatient.age} tahun • NIK {selectedPatient.nik}</p>
                   </div>
-                  <span className={`px-2.5 py-1 rounded-full border text-[10px] font-bold ${selectedPatientStatusMeta.tone}`}>{selectedPatientStatusMeta.label}</span>
+                  <span className={`px-2 py-0.5 rounded-full border text-[9px] font-bold ${selectedPatientStatusMeta.tone}`}>{selectedPatientStatusMeta.label}</span>
                 </div>
 
-                <div className="grid grid-cols-2 gap-3 mt-4 text-xs">
-                  <div className="rounded-2xl bg-white/5 border border-white/10 p-3">
+                <div className="grid grid-cols-2 gap-2 mt-3 text-[10px]">
+                  <div className="rounded-xl bg-white/5 border border-white/10 p-2">
                     <p className="text-slate-400">Kontrol berikutnya</p>
-                    <p className="font-semibold text-slate-100 mt-1">{selectedPatient.appointmentDate || '-'} {selectedPatient.appointmentTime || ''}</p>
+                    <p className="font-semibold text-slate-100 mt-0.5">{selectedPatient.appointmentDate || '-'} {selectedPatient.appointmentTime || ''}</p>
                   </div>
-                  <div className="rounded-2xl bg-white/5 border border-white/10 p-3">
+                  <div className="rounded-xl bg-white/5 border border-white/10 p-2">
                     <p className="text-slate-400">Fasilitas lanjut</p>
-                    <p className="font-semibold text-slate-100 mt-1">{selectedPatient.followUpFacility || '-'}</p>
+                    <p className="font-semibold text-slate-100 mt-0.5">{selectedPatient.followUpFacility || '-'}</p>
                   </div>
                 </div>
               </div>
 
-              <div className="rounded-[1.5rem] bg-amber-50 border border-amber-100 p-4 text-xs text-amber-900">
-                <div className="flex items-start gap-3">
-                  <ShieldAlert className="w-4 h-4 mt-0.5 text-amber-600" />
+              <div className="rounded-xl bg-amber-50 border border-amber-100 p-2.5 text-[10px] text-amber-900">
+                <div className="flex items-start gap-2">
+                  <ShieldAlert className="w-3.5 h-3.5 mt-0.5 text-amber-600" />
                   <div>
                     <p className="font-bold">Fokus kunjungan</p>
-                    <p className="mt-1 leading-relaxed">Perhatikan tanda bahaya, kepatuhan obat, dan kesiapan pasien untuk kontrol di {selectedPatient.followUpFacility || 'fasilitas tindak lanjut'}.</p>
+                    <p className="mt-0.5 leading-relaxed">Perhatikan tanda bahaya, kepatuhan obat, & kesiapan pasien untuk kontrol.</p>
                   </div>
                 </div>
               </div>
 
-              <div className="grid grid-cols-3 gap-2 text-[11px]">
-                <button type="button" onClick={() => { void onUpdateVisitStatus(selectedPatient.id, visitStatusEnum.PENDING); }} className={`rounded-xl px-2 py-2 font-semibold border ${selectedPatientStatus === visitStatusEnum.PENDING ? 'border-amber-300 bg-amber-100 text-amber-800' : 'border-slate-200 bg-white text-slate-600'}`}>Belum</button>
-                <button type="button" onClick={() => { void onUpdateVisitStatus(selectedPatient.id, visitStatusEnum.DONE); }} className={`rounded-xl px-2 py-2 font-semibold border ${selectedPatientStatus === visitStatusEnum.DONE ? 'border-emerald-300 bg-emerald-100 text-emerald-800' : 'border-slate-200 bg-white text-slate-600'}`}>Selesai</button>
-                <button type="button" onClick={() => { void onUpdateVisitStatus(selectedPatient.id, visitStatusEnum.ESCALATED); }} className={`rounded-xl px-2 py-2 font-semibold border ${selectedPatientStatus === visitStatusEnum.ESCALATED ? 'border-rose-300 bg-rose-100 text-rose-800' : 'border-slate-200 bg-white text-slate-600'}`}>Eskalasi</button>
+              <div className="grid grid-cols-3 gap-1.5 text-[10px]">
+                <button type="button" onClick={() => { void onUpdateVisitStatus(selectedPatient.id, visitStatusEnum.PENDING); }} className={`rounded-lg px-2 py-1.5 font-semibold border ${selectedPatientStatus === visitStatusEnum.PENDING ? 'border-amber-300 bg-amber-100 text-amber-800' : 'border-slate-200 bg-white text-slate-600'}`}>Belum</button>
+                <button type="button" onClick={() => { void onUpdateVisitStatus(selectedPatient.id, visitStatusEnum.DONE); }} className={`rounded-lg px-2 py-1.5 font-semibold border ${selectedPatientStatus === visitStatusEnum.DONE ? 'border-emerald-300 bg-emerald-100 text-emerald-800' : 'border-slate-200 bg-white text-slate-600'}`}>Selesai</button>
+                <button type="button" onClick={() => { void onUpdateVisitStatus(selectedPatient.id, visitStatusEnum.ESCALATED); }} className={`rounded-lg px-2 py-1.5 font-semibold border ${selectedPatientStatus === visitStatusEnum.ESCALATED ? 'border-rose-300 bg-rose-100 text-rose-800' : 'border-slate-200 bg-white text-slate-600'}`}>Eskalasi</button>
               </div>
 
-              <div className="rounded-[1.5rem] bg-white border border-slate-200 p-4 text-xs text-slate-600 space-y-3">
-                <div className="flex items-start gap-3">
-                  <MapPin className="w-4 h-4 mt-0.5 text-emerald-600" />
+              <div className="rounded-2xl bg-white border border-slate-200 p-3 text-[10px] text-slate-600 space-y-2">
+                <div className="flex items-start gap-2">
+                  <MapPin className="w-3.5 h-3.5 mt-0.5 text-emerald-600" />
                   <div>
                     <p className="font-bold text-slate-800">Alamat kunjungan</p>
-                    <p className="mt-1 leading-relaxed">{formatPatientAddress(selectedPatient) || 'Alamat belum tersedia di backend.'}</p>
+                    <p className="mt-0.5 leading-relaxed">{formatPatientAddress(selectedPatient) || 'Alamat belum tersedia di backend.'}</p>
                   </div>
                 </div>
-                <div className="grid grid-cols-2 gap-3 text-[11px]">
-                  <div className="rounded-xl bg-slate-50 border border-slate-100 p-3">
+                <div className="grid grid-cols-2 gap-2 text-[10px]">
+                  <div className="rounded-lg bg-slate-50 border border-slate-100 p-2">
                     <p className="text-slate-500">Pendamping</p>
-                    <p className="font-semibold text-slate-800 mt-1">{selectedPatient.caregiverName || '-'}</p>
+                    <p className="font-semibold text-slate-800 mt-0.5">{selectedPatient.caregiverName || '-'}</p>
                   </div>
-                  <div className="rounded-xl bg-slate-50 border border-slate-100 p-3">
+                  <div className="rounded-lg bg-slate-50 border border-slate-100 p-2">
                     <p className="text-slate-500">Telepon</p>
-                    <p className="font-semibold text-slate-800 mt-1">{selectedPatient.caregiverPhone || '-'}</p>
+                    <p className="font-semibold text-slate-800 mt-0.5">{selectedPatient.caregiverPhone || '-'}</p>
                   </div>
                 </div>
               </div>
@@ -204,26 +204,26 @@ export default function KaderVisitSection({
           ) : null}
         </section>
 
-        <section className="rounded-[1.5rem] border border-emerald-100/80 bg-white/90 p-4 shadow-sm">
-          <div className="flex items-start justify-between gap-3">
+        <section className="rounded-2xl border border-emerald-100/80 bg-white/90 p-3 shadow-sm">
+          <div className="flex items-start justify-between gap-2">
             <div>
               <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-slate-400">Progress Visit</p>
-              <p className="mt-1 text-sm font-bold text-slate-800">{completedFieldCount}/{totalFieldCount} field visit sudah tervalidasi</p>
+              <p className="mt-0.5 text-xs font-bold text-slate-800">{completedFieldCount}/{totalFieldCount} field visit terisi</p>
             </div>
-            <span className="rounded-full bg-emerald-50 px-3 py-1 text-[11px] font-bold text-emerald-700">{progressPercentage}%</span>
+            <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-700">{progressPercentage}%</span>
           </div>
-          <div className="mt-3 h-2 overflow-hidden rounded-full bg-slate-100">
+          <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-slate-100">
             <div className="h-full rounded-full bg-gradient-to-r from-emerald-500 to-teal-500 transition-all duration-300" style={{ width: `${progressPercentage}%` }} />
           </div>
-          <p className="mt-3 text-[11px] text-slate-500">
-            Field wajib selesai: {completedRequiredCount}/{requiredItems.length}
+          <p className="mt-2 text-[10px] text-slate-500">
+            Field wajib: {completedRequiredCount}/{requiredItems.length}
             {isSubmitEnabled ? ' · siap sinkron' : ` · kurang ${remainingRequiredLabels.join(', ')}`}
           </p>
-          <div className="mt-3 flex flex-wrap gap-2">
+          <div className="mt-2 flex flex-wrap gap-1.5">
             {fieldProgressItems.map((section) => (
               <span
                 key={section.label}
-                className={`rounded-full px-3 py-1 text-[11px] font-semibold ${section.done ? 'bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200' : section.required ? 'bg-amber-50 text-amber-700 ring-1 ring-amber-200' : 'bg-slate-100 text-slate-500 ring-1 ring-slate-200'}`}
+                className={`rounded-full px-2 py-0.5 text-[9px] font-semibold ${section.done ? 'bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200' : section.required ? 'bg-amber-50 text-amber-700 ring-1 ring-amber-200' : 'bg-slate-100 text-slate-500 ring-1 ring-slate-200'}`}
               >
                 {section.required ? `${section.label} *` : section.label}
               </span>
@@ -231,92 +231,92 @@ export default function KaderVisitSection({
           </div>
         </section>
 
-        <section className="bg-white/95 p-4 rounded-[1.75rem] shadow-sm border border-slate-200/80 space-y-4">
-          <div className="flex items-center justify-between gap-3">
-            <h3 className="font-bold text-sm text-slate-800 flex items-center gap-2"><HeartPulse className="w-4 h-4 text-emerald-600" /> Hasil pengukuran di rumah</h3>
+        <section className="bg-white/95 p-3 rounded-2xl shadow-sm border border-slate-200/80 space-y-3">
+          <div className="flex items-center justify-between gap-2">
+            <h3 className="font-bold text-xs text-slate-800 flex items-center gap-1.5"><HeartPulse className="w-3.5 h-3.5 text-emerald-600" /> Hasil pengukuran di rumah</h3>
             <span className="text-[10px] uppercase tracking-[0.24em] text-slate-400 font-bold">Vital sign</span>
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
-            <div className={`p-3 rounded-2xl border ${showSysError ? 'bg-rose-50 border-rose-300' : 'bg-slate-50 border-slate-100'}`}>
-              <label className="block text-[10px] uppercase font-bold text-slate-500 mb-1">Sistolik</label>
+          <div className="grid grid-cols-2 gap-2">
+            <div className={`p-2.5 rounded-xl border ${showSysError ? 'bg-rose-50 border-rose-300' : 'bg-slate-50 border-slate-100'}`}>
+              <label className="block text-[10px] uppercase font-bold text-slate-500 mb-0.5">Sistolik</label>
               <div className="flex items-end gap-1">
-                <input required type="number" placeholder="120" className="w-full p-1 bg-transparent border-b-2 border-slate-300 focus:border-emerald-500 outline-none font-bold text-lg text-slate-800" value={vitals.sys} onChange={(event) => onSetVitals({ ...vitals, sys: event.target.value })} />
-                <span className="text-[10px] text-slate-400 font-medium mb-1 shrink-0">mmHg</span>
+                <input required type="number" placeholder="120" className="w-full p-1 bg-transparent border-b border-slate-300 focus:border-emerald-500 outline-none font-bold text-sm text-slate-800" value={vitals.sys} onChange={(event) => onSetVitals({ ...vitals, sys: event.target.value })} />
+                <span className="text-[9px] text-slate-400 font-medium mb-1 shrink-0">mmHg</span>
               </div>
-              {showSysError ? <p className="mt-2 text-[11px] font-medium text-rose-700">Sistolik wajib diisi.</p> : null}
+              {showSysError ? <p className="mt-1 text-[9px] font-medium text-rose-700">Sistolik wajib diisi.</p> : null}
             </div>
-            <div className={`p-3 rounded-2xl border ${showDiaError ? 'bg-rose-50 border-rose-300' : 'bg-slate-50 border-slate-100'}`}>
-              <label className="block text-[10px] uppercase font-bold text-slate-500 mb-1">Diastolik</label>
+            <div className={`p-2.5 rounded-xl border ${showDiaError ? 'bg-rose-50 border-rose-300' : 'bg-slate-50 border-slate-100'}`}>
+              <label className="block text-[10px] uppercase font-bold text-slate-500 mb-0.5">Diastolik</label>
               <div className="flex items-end gap-1">
-                <input required type="number" placeholder="80" className="w-full p-1 bg-transparent border-b-2 border-slate-300 focus:border-emerald-500 outline-none font-bold text-lg text-slate-800" value={vitals.dia} onChange={(event) => onSetVitals({ ...vitals, dia: event.target.value })} />
-                <span className="text-[10px] text-slate-400 font-medium mb-1 shrink-0">mmHg</span>
+                <input required type="number" placeholder="80" className="w-full p-1 bg-transparent border-b border-slate-300 focus:border-emerald-500 outline-none font-bold text-sm text-slate-800" value={vitals.dia} onChange={(event) => onSetVitals({ ...vitals, dia: event.target.value })} />
+                <span className="text-[9px] text-slate-400 font-medium mb-1 shrink-0">mmHg</span>
               </div>
-              {showDiaError ? <p className="mt-2 text-[11px] font-medium text-rose-700">Diastolik wajib diisi.</p> : null}
+              {showDiaError ? <p className="mt-1 text-[9px] font-medium text-rose-700">Diastolik wajib diisi.</p> : null}
             </div>
-            <div className="bg-slate-50 p-3 rounded-2xl border border-slate-100">
-              <label className="block text-[10px] uppercase font-bold text-slate-500 mb-1">GDS</label>
+            <div className="bg-slate-50 p-2.5 rounded-xl border border-slate-100">
+              <label className="block text-[10px] uppercase font-bold text-slate-500 mb-0.5">GDS</label>
               <div className="flex items-end gap-1">
-                <input type="number" placeholder={selectedPatient?.gds ? String(selectedPatient.gds) : '-'} className="w-full p-1 bg-transparent border-b-2 border-slate-300 focus:border-emerald-500 outline-none font-bold text-lg text-slate-800" value={vitals.gds} onChange={(event) => onSetVitals({ ...vitals, gds: event.target.value })} />
-                <span className="text-[10px] text-slate-400 font-medium mb-1 shrink-0">mg/dL</span>
-              </div>
-            </div>
-            <div className="bg-slate-50 p-3 rounded-2xl border border-slate-100">
-              <label className="block text-[10px] uppercase font-bold text-slate-500 mb-1">GDP</label>
-              <div className="flex items-end gap-1">
-                <input type="number" placeholder={selectedPatient?.gdp ? String(selectedPatient.gdp) : '-'} className="w-full p-1 bg-transparent border-b-2 border-slate-300 focus:border-emerald-500 outline-none font-bold text-lg text-slate-800" value={vitals.gdp} onChange={(event) => onSetVitals({ ...vitals, gdp: event.target.value })} />
-                <span className="text-[10px] text-slate-400 font-medium mb-1 shrink-0">mg/dL</span>
+                <input type="number" placeholder={selectedPatient?.gds ? String(selectedPatient.gds) : '-'} className="w-full p-1 bg-transparent border-b border-slate-300 focus:border-emerald-500 outline-none font-bold text-sm text-slate-800" value={vitals.gds} onChange={(event) => onSetVitals({ ...vitals, gds: event.target.value })} />
+                <span className="text-[9px] text-slate-400 font-medium mb-1 shrink-0">mg/dL</span>
               </div>
             </div>
-            <div className="bg-slate-50 p-3 rounded-2xl border border-slate-100">
-              <label className="block text-[10px] uppercase font-bold text-slate-500 mb-1">Kolesterol</label>
+            <div className="bg-slate-50 p-2.5 rounded-xl border border-slate-100">
+              <label className="block text-[10px] uppercase font-bold text-slate-500 mb-0.5">GDP</label>
               <div className="flex items-end gap-1">
-                <input type="number" placeholder={selectedPatient?.cholesterol ? String(selectedPatient.cholesterol) : '-'} className="w-full p-1 bg-transparent border-b-2 border-slate-300 focus:border-emerald-500 outline-none font-bold text-lg text-slate-800" value={vitals.cholesterol} onChange={(event) => onSetVitals({ ...vitals, cholesterol: event.target.value })} />
-                <span className="text-[10px] text-slate-400 font-medium mb-1 shrink-0">mg/dL</span>
+                <input type="number" placeholder={selectedPatient?.gdp ? String(selectedPatient.gdp) : '-'} className="w-full p-1 bg-transparent border-b border-slate-300 focus:border-emerald-500 outline-none font-bold text-sm text-slate-800" value={vitals.gdp} onChange={(event) => onSetVitals({ ...vitals, gdp: event.target.value })} />
+                <span className="text-[9px] text-slate-400 font-medium mb-1 shrink-0">mg/dL</span>
               </div>
             </div>
-            <div className="bg-slate-50 p-3 rounded-2xl border border-slate-100">
-              <label className="block text-[10px] uppercase font-bold text-slate-500 mb-1">Nadi</label>
+            <div className="bg-slate-50 p-2.5 rounded-xl border border-slate-100">
+              <label className="block text-[10px] uppercase font-bold text-slate-500 mb-0.5">Kolesterol</label>
               <div className="flex items-end gap-1">
-                <input type="number" placeholder="84" className="w-full p-1 bg-transparent border-b-2 border-slate-300 focus:border-emerald-500 outline-none font-bold text-lg text-slate-800" value={vitals.pulse} onChange={(event) => onSetVitals({ ...vitals, pulse: event.target.value })} />
-                <span className="text-[10px] text-slate-400 font-medium mb-1 shrink-0">x/mnt</span>
+                <input type="number" placeholder={selectedPatient?.cholesterol ? String(selectedPatient.cholesterol) : '-'} className="w-full p-1 bg-transparent border-b border-slate-300 focus:border-emerald-500 outline-none font-bold text-sm text-slate-800" value={vitals.cholesterol} onChange={(event) => onSetVitals({ ...vitals, cholesterol: event.target.value })} />
+                <span className="text-[9px] text-slate-400 font-medium mb-1 shrink-0">mg/dL</span>
               </div>
             </div>
-            <div className="bg-slate-50 p-3 rounded-2xl border border-slate-100 col-span-2">
-              <label className="block text-[10px] uppercase font-bold text-slate-500 mb-1">Berat badan</label>
+            <div className="bg-slate-50 p-2.5 rounded-xl border border-slate-100">
+              <label className="block text-[10px] uppercase font-bold text-slate-500 mb-0.5">Nadi</label>
               <div className="flex items-end gap-1">
-                <input type="number" step="0.1" placeholder={selectedPatient?.weight ? String(selectedPatient.weight) : '-'} className="w-full p-1 bg-transparent border-b-2 border-slate-300 focus:border-emerald-500 outline-none font-bold text-lg text-slate-800" value={vitals.weight} onChange={(event) => onSetVitals({ ...vitals, weight: event.target.value })} />
-                <span className="text-[10px] text-slate-400 font-medium mb-1 shrink-0">kg</span>
+                <input type="number" placeholder="84" className="w-full p-1 bg-transparent border-b border-slate-300 focus:border-emerald-500 outline-none font-bold text-sm text-slate-800" value={vitals.pulse} onChange={(event) => onSetVitals({ ...vitals, pulse: event.target.value })} />
+                <span className="text-[9px] text-slate-400 font-medium mb-1 shrink-0">x/mnt</span>
+              </div>
+            </div>
+            <div className="bg-slate-50 p-2.5 rounded-xl border border-slate-100 col-span-2">
+              <label className="block text-[10px] uppercase font-bold text-slate-500 mb-0.5">Berat badan</label>
+              <div className="flex items-end gap-1">
+                <input type="number" step="0.1" placeholder={selectedPatient?.weight ? String(selectedPatient.weight) : '-'} className="w-full p-1 bg-transparent border-b border-slate-300 focus:border-emerald-500 outline-none font-bold text-sm text-slate-800" value={vitals.weight} onChange={(event) => onSetVitals({ ...vitals, weight: event.target.value })} />
+                <span className="text-[9px] text-slate-400 font-medium mb-1 shrink-0">kg</span>
               </div>
             </div>
           </div>
         </section>
 
-        <section className={`bg-white/95 p-4 rounded-[1.75rem] shadow-sm border space-y-3 ${showMedicationError ? 'border-rose-300 bg-rose-50/70' : 'border-slate-200/80'}`}>
-          <div className="flex items-center justify-between gap-3">
-            <h3 className="font-bold text-sm text-slate-800 flex items-center gap-2"><Pill className="w-4 h-4 text-emerald-600" /> Kepatuhan pemberian obat</h3>
+        <section className={`bg-white/95 p-3 rounded-2xl shadow-sm border space-y-2.5 ${showMedicationError ? 'border-rose-300 bg-rose-50/70' : 'border-slate-200/80'}`}>
+          <div className="flex items-center justify-between gap-2">
+            <h3 className="font-bold text-xs text-slate-800 flex items-center gap-1.5"><Pill className="w-3.5 h-3.5 text-emerald-600" /> Kepatuhan pemberian obat</h3>
             <span className="text-[10px] uppercase tracking-[0.24em] text-slate-400 font-bold">Kepatuhan</span>
           </div>
 
           {selectedPatient?.medications?.length ? (
             <>
-              <div className="rounded-2xl bg-emerald-50 border border-emerald-100 p-3 text-xs text-emerald-900">
+              <div className="rounded-xl bg-emerald-50 border border-emerald-100 p-2.5 text-[10px] text-emerald-900">
                 <div className="flex items-center justify-between gap-2">
                   <p className="font-semibold">Obat discharge</p>
-                  <span className="rounded-full bg-white px-2 py-1 text-[10px] font-bold text-emerald-700 ring-1 ring-emerald-200">{selectedPatient.medications.length} item</span>
+                  <span className="rounded-full bg-white px-2 py-0.5 text-[9px] font-bold text-emerald-700 ring-1 ring-emerald-200">{selectedPatient.medications.length} item</span>
                 </div>
-                <div className="mt-2 space-y-2">
+                <div className="mt-2 space-y-1.5">
                   {selectedPatient.medications.map((medication, index) => {
                     const normalizedMedication = normalizeMedicationRoute(medication);
                     const administrationCopy = getMedicationAdministrationCopy(normalizedMedication.route);
 
                     return (
-                    <div key={medication.id || `${medication.name}-${index}`} className="rounded-xl border border-emerald-100 bg-white/80 px-3 py-2.5">
+                    <div key={medication.id || `${medication.name}-${index}`} className="rounded-lg border border-emerald-100 bg-white/80 px-2.5 py-2">
                       <p className="font-semibold text-emerald-950">{normalizedMedication.name}</p>
-                      <p className="mt-1 leading-relaxed text-emerald-900">
+                      <p className="mt-0.5 leading-relaxed text-emerald-900">
                         {normalizedMedication.dose || '-'} · {formatMedicationSchedule(normalizedMedication)}
                       </p>
-                      <div className="mt-3 flex gap-2">
+                      <div className="mt-2 flex gap-1.5">
                         {['Ya', 'Tidak'].map((value) => {
                           const medicationKey = String(medication.id || `${medication.name}-${index}`);
                           const isActive = (vitals.medicationAdherence?.[medicationKey]?.status || 'Ya') === value;
@@ -325,7 +325,7 @@ export default function KaderVisitSection({
                               key={`${medicationKey}-${value}`}
                               type="button"
                               onClick={() => onSetMedicationAdherenceStatus(medicationKey, value)}
-                              className={`flex-1 rounded-xl border px-3 py-2 text-sm font-bold transition-colors ${isActive ? value === 'Ya' ? 'border-emerald-300 bg-emerald-100 text-emerald-800' : 'border-rose-300 bg-rose-100 text-rose-800' : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'}`}
+                              className={`flex-1 rounded-lg border px-2 py-1.5 text-[10px] font-bold transition-colors ${isActive ? value === 'Ya' ? 'border-emerald-300 bg-emerald-100 text-emerald-800' : 'border-rose-300 bg-rose-100 text-rose-800' : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'}`}
                             >
                               {value === 'Ya' ? administrationCopy.shortPositive : 'Belum'}
                             </button>
@@ -334,12 +334,12 @@ export default function KaderVisitSection({
                       </div>
                       {(vitals.medicationAdherence?.[String(medication.id || `${medication.name}-${index}`)]?.status || 'Ya') === 'Tidak' ? (
                         <div className="pt-2 animate-in fade-in">
-                          <label className="block text-[10px] uppercase font-bold text-slate-500 mb-2">{administrationCopy.pendingReasonLabel}</label>
+                          <label className="block text-[9px] uppercase font-bold text-slate-500 mb-1">{administrationCopy.pendingReasonLabel}</label>
                           <input
                             type="text"
                             value={vitals.medicationAdherence?.[String(medication.id || `${medication.name}-${index}`)]?.reason || ''}
                             onChange={(event) => onSetMedicationAdherenceReason(String(medication.id || `${medication.name}-${index}`), event.target.value)}
-                            className="w-full rounded-2xl border border-rose-200 bg-rose-50 px-3 py-2.5 text-sm text-rose-800 outline-none focus:border-rose-400"
+                            className="w-full rounded-xl border border-rose-200 bg-rose-50 px-2.5 py-2 text-[10px] text-rose-800 outline-none focus:border-rose-400"
                             placeholder="Cth: obat habis / lupa / takut efek samping"
                           />
                         </div>
@@ -349,73 +349,73 @@ export default function KaderVisitSection({
                   })}
                 </div>
               </div>
-              <div className={`rounded-2xl border px-3 py-3 ${vitals.adherence === 'Tidak' ? 'border-rose-200 bg-rose-50 text-rose-800' : 'border-emerald-200 bg-emerald-50 text-emerald-800'}`}>
-                <div className="flex items-center gap-2">
-                  {vitals.adherence === 'Tidak' ? <XCircle className="w-4 h-4" /> : <CheckCircle className="w-4 h-4" />}
-                  <p className="font-bold">Ringkasan kepatuhan: {vitals.adherence === 'Tidak' ? 'Ada regimen obat yang belum diberikan' : 'Semua regimen obat sudah dikonfirmasi sesuai rute'}</p>
+              <div className={`rounded-xl border px-2.5 py-2.5 ${vitals.adherence === 'Tidak' ? 'border-rose-200 bg-rose-50 text-rose-800' : 'border-emerald-200 bg-emerald-50 text-emerald-800'}`}>
+                <div className="flex items-center gap-1.5">
+                  {vitals.adherence === 'Tidak' ? <XCircle className="w-3.5 h-3.5" /> : <CheckCircle className="w-3.5 h-3.5" />}
+                  <p className="font-bold text-[10px]">Ringkasan: {vitals.adherence === 'Tidak' ? 'Ada regimen obat yang belum diberikan' : 'Semua regimen obat sudah dikonfirmasi sesuai rute'}</p>
                 </div>
-                {vitals.adherence === 'Tidak' ? <p className="mt-1 text-[11px] leading-relaxed">Pastikan setiap regimen yang belum diberikan memiliki alasan agar evaluasi CDSS dan tindak lanjut Puskesmas tetap akurat.</p> : null}
+                {vitals.adherence === 'Tidak' ? <p className="mt-0.5 text-[9px] leading-relaxed">Pastikan setiap regimen yang belum diberikan memiliki alasan agar evaluasi CDSS dan tindak lanjut Puskesmas tetap akurat.</p> : null}
               </div>
-              {showMedicationError ? <p className="text-[11px] font-medium text-rose-700">Tinjau semua obat discharge dan isi alasan bila ada yang belum diberikan.</p> : null}
+              {showMedicationError ? <p className="text-[10px] font-medium text-rose-700">Tinjau semua obat discharge dan isi alasan bila ada yang belum diberikan.</p> : null}
             </>
           ) : (
-            <div className="rounded-2xl border border-slate-200 bg-slate-50 px-3 py-3 text-xs text-slate-500">
+            <div className="rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-2.5 text-[10px] text-slate-500">
               Belum ada obat discharge yang tercatat untuk pasien ini.
             </div>
           )}
         </section>
 
-        <section className="bg-rose-50/95 p-4 rounded-[1.75rem] shadow-sm border border-rose-100 space-y-3">
-          <div className="flex items-center justify-between gap-3">
-            <h3 className="font-bold text-sm text-rose-800 flex items-center gap-2"><AlertTriangle className="w-4 h-4" /> Tanda bahaya saat visit</h3>
+        <section className="bg-rose-50/95 p-3 rounded-2xl shadow-sm border border-rose-100 space-y-2">
+          <div className="flex items-center justify-between gap-2">
+            <h3 className="font-bold text-xs text-rose-800 flex items-center gap-1.5"><AlertTriangle className="w-3.5 h-3.5" /> Tanda bahaya saat visit</h3>
             <span className="text-[10px] uppercase tracking-[0.24em] text-rose-500 font-bold">Screening</span>
           </div>
-          <p className="text-[11px] text-rose-700 leading-relaxed">Tandai semua gejala yang dilaporkan pasien saat ini agar Puskesmas bisa memprioritaskan tindak lanjut.</p>
+          <p className="text-[10px] text-rose-700 leading-relaxed">Tandai semua gejala yang dilaporkan pasien saat ini agar Puskesmas bisa memprioritaskan tindak lanjut.</p>
 
-          <div className="space-y-2.5">
+          <div className="space-y-1.5">
             {dangerSymptoms.map((symptom) => (
-              <label key={symptom} className={`flex items-start gap-3 text-sm p-3 rounded-2xl border transition-colors ${symptoms.includes(symptom) ? 'bg-white border-rose-300 shadow-sm' : 'bg-white/80 border-rose-100'}`}>
-                <input type="checkbox" className="mt-0.5 rounded text-rose-600 focus:ring-rose-500 w-4 h-4 border-slate-300" checked={symptoms.includes(symptom)} onChange={() => onToggleSymptom(symptom)} />
+              <label key={symptom} className={`flex items-start gap-2 text-xs p-2 rounded-xl border transition-colors ${symptoms.includes(symptom) ? 'bg-white border-rose-300 shadow-sm' : 'bg-white/80 border-rose-100'}`}>
+                <input type="checkbox" className="mt-0.5 rounded text-rose-600 focus:ring-rose-500 w-3.5 h-3.5 border-slate-300" checked={symptoms.includes(symptom)} onChange={() => onToggleSymptom(symptom)} />
                 <span className="font-medium leading-tight text-slate-700">{symptom}</span>
               </label>
             ))}
           </div>
         </section>
 
-        <section className="bg-white/95 p-4 rounded-[1.75rem] shadow-sm border border-slate-200/80 space-y-3">
-          <div className="flex items-center justify-between gap-3">
-            <h3 className="font-bold text-sm text-slate-800 flex items-center gap-2"><ClipboardCheck className="w-4 h-4 text-emerald-600" /> Catatan kunjungan</h3>
+        <section className="bg-white/95 p-3 rounded-2xl shadow-sm border border-slate-200/80 space-y-2.5">
+          <div className="flex items-center justify-between gap-2">
+            <h3 className="font-bold text-xs text-slate-800 flex items-center gap-1.5"><ClipboardCheck className="w-3.5 h-3.5 text-emerald-600" /> Catatan kunjungan</h3>
             <span className="text-[10px] uppercase tracking-[0.24em] text-slate-400 font-bold">Observasi</span>
           </div>
 
-          <div className="rounded-2xl bg-slate-50 border border-slate-100 p-3 text-xs text-slate-600 flex items-start gap-3">
-            <Stethoscope className="w-4 h-4 mt-0.5 text-emerald-600" />
+          <div className="rounded-xl bg-slate-50 border border-slate-100 p-2 text-[10px] text-slate-600 flex items-start gap-2">
+            <Stethoscope className="w-3.5 h-3.5 mt-0.5 text-emerald-600" />
             <p className="leading-relaxed">Catat kondisi rumah, dukungan keluarga, stok obat, dan hambatan hadir kontrol untuk membantu tindak lanjut Puskesmas.</p>
           </div>
 
           <div>
-            <label className="block text-[10px] uppercase font-bold text-slate-500 mb-2">Catatan tambahan</label>
-            <textarea placeholder="Tuliskan observasi lingkungan, keluhan tambahan, atau tindak lanjut yang perlu segera dilakukan..." className="w-full p-3 rounded-2xl border border-slate-200 bg-slate-50 text-sm text-slate-700 focus:ring-emerald-500 focus:border-emerald-500 min-h-[96px]" value={vitals.notes} onChange={(event) => onSetVitals({ ...vitals, notes: event.target.value })}></textarea>
+            <label className="block text-[10px] uppercase font-bold text-slate-500 mb-1">Catatan tambahan</label>
+            <textarea placeholder="Tuliskan observasi lingkungan, keluhan tambahan, atau tindak lanjut yang perlu segera dilakukan..." className="w-full p-2.5 rounded-xl border border-slate-200 bg-slate-50 text-[11px] text-slate-700 focus:ring-emerald-500 focus:border-emerald-500 min-h-[72px]" value={vitals.notes} onChange={(event) => onSetVitals({ ...vitals, notes: event.target.value })}></textarea>
           </div>
         </section>
       </div>
 
-      <div ref={submitRevealRef} className="px-5 pb-5 pt-1">
-        <div className={`overflow-hidden rounded-[1.75rem] border border-slate-200 bg-white/95 p-3 shadow-xl shadow-slate-900/10 backdrop-blur-md transition-all duration-300 ${showSubmitAction ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-4 opacity-0'}`}>
-          <div className="mb-3 flex items-center justify-between gap-3 rounded-2xl bg-slate-50 px-3 py-2 text-[11px] text-slate-500">
-            <span className="font-semibold text-slate-700">Tombol kirim muncul saat Anda sudah sampai area finalisasi</span>
+      <div ref={submitRevealRef} className="px-4 pb-4 pt-1">
+        <div className={`overflow-hidden rounded-2xl border border-slate-200 bg-white/95 p-3 shadow-xl shadow-slate-900/10 backdrop-blur-md transition-all duration-300 ${showSubmitAction ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-4 opacity-0'}`}>
+          <div className="mb-2 flex items-center justify-between gap-2 rounded-xl bg-slate-50 px-2.5 py-1.5 text-[10px] text-slate-500">
+            <span className="font-semibold text-slate-700">Tombol kirim muncul saat finalisasi</span>
             <span>{isSubmitEnabled ? 'Siap sinkron' : `${requiredItems.length - completedRequiredCount} wajib lagi`}</span>
           </div>
           {!isSubmitEnabled && attemptedSubmit ? (
-            <div className="mb-3 rounded-2xl border border-rose-200 bg-rose-50 px-3 py-2 text-[11px] font-medium text-rose-700">
+            <div className="mb-2 rounded-xl border border-rose-200 bg-rose-50 px-2.5 py-1.5 text-[10px] font-medium text-rose-700">
               Lengkapi field wajib terlebih dahulu. Fokus berikutnya: {missingRequiredLabel}.
             </div>
           ) : null}
-          <button type={isSubmitEnabled ? 'submit' : 'button'} onClick={() => { if (!isSubmitEnabled) { setAttemptedSubmit(true); } }} className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-4 px-4 rounded-2xl shadow-lg shadow-emerald-600/25 transition-transform active:scale-[0.99] flex justify-center gap-2 items-center text-base disabled:cursor-not-allowed disabled:bg-emerald-300 disabled:shadow-none">
-            Sinkronkan kunjungan kader <ArrowRight className="w-5 h-5" />
+          <button type={isSubmitEnabled ? 'submit' : 'button'} onClick={() => { if (!isSubmitEnabled) { setAttemptedSubmit(true); } }} className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-3 rounded-xl shadow-lg shadow-emerald-600/25 transition-transform active:scale-[0.99] flex justify-center gap-1.5 items-center text-sm disabled:cursor-not-allowed disabled:bg-emerald-300 disabled:shadow-none">
+            Sinkronkan kunjungan <ArrowRight className="w-4 h-4" />
           </button>
-          <div className="mt-2 flex items-center justify-between text-[11px] text-slate-500 px-1">
-            <span className="flex items-center gap-1.5"><Activity className="w-3.5 h-3.5 text-emerald-600" /> Data dikirim ke sistem STC</span>
+          <div className="mt-2 flex items-center justify-between text-[10px] text-slate-500 px-1">
+            <span className="flex items-center gap-1"><Activity className="w-3 h-3 text-emerald-600" /> Data dikirim ke sistem STC</span>
             <span>{isSubmitEnabled ? 'Siap kirim' : 'Lengkapi field wajib dulu'}</span>
           </div>
         </div>

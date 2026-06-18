@@ -1104,14 +1104,16 @@ export default function ModulRS({ onDischarge, patients = [], syncLog = [], curr
 
   return (
     <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
-      <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-visible">
-        <div className="px-6 py-5 bg-gradient-to-r from-blue-700 to-cyan-600 text-white">
-          <div className="flex flex-col gap-5 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(320px,520px)] lg:items-center lg:gap-6">
-            <div className="max-w-3xl text-left lg:self-center">
-              <p className="text-xs uppercase tracking-[0.2em] font-bold text-blue-100">Modul 1 Subang Transisi Care</p>
-              <h2 className="text-2xl font-black mt-2">Rumah Sakit - Pusat Transisi dan Discharge</h2>
-              <p className="text-sm text-blue-50 mt-2">Struktur submenu untuk kerja harian petugas RS: pantau dasbor, isi formulir discharge, telusuri daftar pasien pulang, dan kelola profil unit.</p>
-            </div>
+      {(rsSubmenu === 'dashboard' || !hideSubmenuGrid) && (
+        <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-visible">
+          {rsSubmenu === 'dashboard' && (
+            <div className="px-6 py-5 bg-gradient-to-r from-blue-700 to-cyan-600 text-white">
+              <div className="flex flex-col gap-5 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(320px,520px)] lg:items-center lg:gap-6">
+                <div className="max-w-3xl text-left lg:self-center">
+                  <p className="text-xs uppercase tracking-[0.2em] font-bold text-blue-100">Modul 1 Subang Transisi Care</p>
+                  <h2 className="text-2xl font-black mt-2">Rumah Sakit - Pusat Transisi dan Discharge</h2>
+                  <p className="text-sm text-blue-50 mt-2">Struktur submenu untuk kerja harian petugas RS: pantau dasbor, isi formulir discharge, telusuri daftar pasien pulang, dan kelola profil unit.</p>
+                </div>
             <div className="flex flex-col items-stretch gap-3 lg:items-end">
               {(rsOverdueReferralResponses.length > 0 || rsNewReferralResponses.length > 0) && (
                 <button
@@ -1203,6 +1205,7 @@ export default function ModulRS({ onDischarge, patients = [], syncLog = [], curr
             </div>
           </div>
         </div>
+        )}
 
         {!hideSubmenuGrid && (
         <div className="px-4 py-4 border-t border-white/10 bg-slate-50">
@@ -1236,6 +1239,7 @@ export default function ModulRS({ onDischarge, patients = [], syncLog = [], curr
         </div>
         )}
       </div>
+      )}
 
       {rsSubmenu === 'dashboard' && (
         <RsDashboardSection

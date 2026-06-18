@@ -149,8 +149,9 @@ export function evaluateHealthData(patient, data, source) {
     );
   }
 
+  const personalizedWarningSigns = Array.isArray(patient.warningSigns) ? patient.warningSigns : [];
   const reportedSevere =
-    data.symptoms?.filter((symptom) => severeSymptoms.includes(symptom)) || [];
+    data.symptoms?.filter((symptom) => severeSymptoms.includes(symptom) || personalizedWarningSigns.includes(symptom)) || [];
   if (reportedSevere.length > 0) {
     pushAlert(
       'MERAH',

@@ -875,7 +875,7 @@ export default function ModulPasien({ patients, alerts = [], syncLog = [], selfC
               onSetSelfCheck={setSelfCheck}
               onToggleSymptom={toggleSymptom}
               onSubmit={handleSubmitSelfCheck}
-              symptomOptions={PATIENT_SELF_SYMPTOMS}
+              symptomOptions={Array.from(new Set([...(patient?.warningSigns || []), ...PATIENT_SELF_SYMPTOMS]))}
             />
           ) : null}
 

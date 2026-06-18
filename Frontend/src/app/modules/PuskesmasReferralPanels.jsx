@@ -416,11 +416,12 @@ export function PuskesmasReferralCompactSection(props) {
   } = props;
 
   return (
-    <div className={embedded ? 'bg-white overflow-hidden' : 'bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden'}>
-      <div className="bg-slate-50/80 px-6 py-4 border-b border-slate-200 flex flex-col gap-4 xl:flex-row xl:items-start xl:justify-between">
+    <div className={embedded ? 'bg-white overflow-hidden' : 'bg-cyan-50/80 p-3 rounded-2xl border border-cyan-100 shadow-sm overflow-hidden flex flex-col'}>
+      <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+      <div className="bg-slate-50/80 px-4 py-3 border-b border-slate-200 flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
         <div className="max-w-2xl">
-          <h3 className="font-black text-slate-900 flex items-center gap-2"><ArrowRight className="w-4 h-4 text-red-500" /> Rujukan RS</h3>
-          <p className="text-sm text-slate-500 mt-1">Pasien tetap ada di daftar aktif, sementara rujukan dipisah menjadi antrean aktif dan riwayat.</p>
+          <h3 className="font-black text-sm text-slate-900 flex items-center gap-2"><ArrowRight className="w-4 h-4 text-red-500" /> Rujukan RS</h3>
+          <p className="text-[11px] text-slate-500 mt-0.5">Pasien tetap ada di daftar aktif, sementara rujukan dipisah menjadi antrean aktif dan riwayat.</p>
         </div>
         <div className="flex flex-wrap items-center gap-2 xl:justify-end">
           <button type="button" onClick={() => setReferralViewTab('active')} className={`rounded-full px-3 py-1.5 text-[10px] font-black transition-colors ${referralViewTab === 'active' ? 'bg-red-600 text-white' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'}`}>Rujukan Aktif {activeReferralQueue.length}</button>
@@ -488,25 +489,26 @@ export function PuskesmasReferralCompactSection(props) {
         )) : <div className="px-6 py-10 text-center text-slate-500">{getReferralEmptyStateMessage({ referralViewTab, query: referralViewTab === 'history' ? appliedReferralHistorySearch : appliedReferralActiveSearch })}</div>}
       </div>
       {referralQueue.length > 0 && (
-        <div className="border-t border-slate-200 bg-slate-50 px-4 py-4 sm:px-6 flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
+        <div className="border-t border-slate-200 bg-slate-50 px-4 py-4 flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-3">
-            <p className="text-sm text-slate-500">Menampilkan {((referralPage - 1) * referralPageSize) + 1}-{Math.min(referralPage * referralPageSize, referralQueue.length)} dari {referralQueue.length} {referralViewTab === 'history' ? 'riwayat rujukan' : 'rujukan aktif'}.</p>
-            <label className="flex items-center gap-2 text-sm text-slate-500">
+            <p className="text-[11px] text-slate-500">Menampilkan {((referralPage - 1) * referralPageSize) + 1}-{Math.min(referralPage * referralPageSize, referralQueue.length)} dari {referralQueue.length} {referralViewTab === 'history' ? 'riwayat rujukan' : 'rujukan aktif'}.</p>
+            <label className="flex items-center gap-2 text-[11px] text-slate-500">
               <span>Item per halaman</span>
-              <select value={referralPageSize} onChange={(event) => { setReferralPageSize(Number(event.target.value)); setReferralPage(1); }} className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 outline-none focus:border-red-400">
+              <select value={referralPageSize} onChange={(event) => { setReferralPageSize(Number(event.target.value)); setReferralPage(1); }} className="rounded-xl border border-slate-200 bg-white px-2 py-1.5 text-[11px] font-bold text-slate-700 outline-none focus:border-red-400">
                 {pageSizeOptions.map((option) => <option key={`referral-page-size-${option}`} value={option}>{option}</option>)}
               </select>
             </label>
           </div>
           {referralTotalPages > 1 && (
-            <div className="flex flex-wrap items-center gap-2">
-              <button type="button" onClick={() => setReferralPage((page) => Math.max(1, page - 1))} disabled={referralPage === 1} className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-bold text-slate-700 transition-colors hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50">Sebelumnya</button>
-              {getVisiblePageNumbers(referralPage, referralTotalPages).map((page) => <button key={`referral-page-${page}`} type="button" onClick={() => setReferralPage(page)} className={`min-w-10 rounded-xl px-3 py-2 text-sm font-bold transition-colors ${referralPage === page ? 'bg-red-600 text-white' : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-100'}`}>{page}</button>)}
-              <button type="button" onClick={() => setReferralPage((page) => Math.min(referralTotalPages, page + 1))} disabled={referralPage === referralTotalPages} className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-bold text-slate-700 transition-colors hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50">Berikutnya</button>
+            <div className="flex flex-wrap items-center gap-1.5">
+              <button type="button" onClick={() => setReferralPage((page) => Math.max(1, page - 1))} disabled={referralPage === 1} className="rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-[11px] font-bold text-slate-700 transition-colors hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50">Sebelumnya</button>
+              {getVisiblePageNumbers(referralPage, referralTotalPages).map((page) => <button key={`referral-page-${page}`} type="button" onClick={() => setReferralPage(page)} className={`min-w-8 rounded-xl px-2.5 py-1.5 text-[11px] font-bold transition-colors ${referralPage === page ? 'bg-red-600 text-white' : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-100'}`}>{page}</button>)}
+              <button type="button" onClick={() => setReferralPage((page) => Math.min(referralTotalPages, page + 1))} disabled={referralPage === referralTotalPages} className="rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-[11px] font-bold text-slate-700 transition-colors hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50">Berikutnya</button>
             </div>
           )}
         </div>
       )}
+      </div>
     </div>
   );
 }
@@ -544,14 +546,15 @@ export function PuskesmasReferralWorkspaceSection(props) {
   } = props;
 
   return (
-    <div className="grid xl:grid-cols-[minmax(0,1fr)_300px] gap-6 items-start">
-      <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-        <div className="bg-slate-50/80 px-6 py-4 border-b border-slate-200 flex items-center justify-between gap-3">
+    <div className="grid xl:grid-cols-[minmax(0,1fr)_300px] gap-4 items-start">
+      <div className="bg-cyan-50/80 p-3 rounded-2xl border border-cyan-100 shadow-sm overflow-hidden flex flex-col">
+        <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+        <div className="bg-slate-50/80 px-4 py-3 border-b border-slate-200 flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3">
           <div>
-            <h2 className="font-bold text-slate-800 flex items-center gap-2"><ArrowRight className="w-5 h-5 text-red-500" /> Antrian Rujukan Rumah Sakit</h2>
-            <p className="text-sm text-slate-500 mt-1">Pantau rujukan aktif, lalu arsipkan episode yang sudah selesai atau ditolak ke riwayat rujukan.</p>
+            <h2 className="font-bold text-sm text-slate-800 flex items-center gap-2"><ArrowRight className="w-4 h-4 text-red-500" /> Antrean Rujukan Rumah Sakit</h2>
+            <p className="text-[11px] text-slate-500 mt-0.5">Pantau rujukan aktif, lalu arsipkan episode yang sudah selesai atau ditolak ke riwayat rujukan.</p>
           </div>
-          <div className="flex flex-wrap items-center justify-end gap-2">
+          <div className="flex flex-wrap items-center xl:justify-end gap-2">
             <button type="button" onClick={() => setReferralViewTab('active')} className={`rounded-full px-3 py-1.5 text-[10px] font-black transition-colors ${referralViewTab === 'active' ? 'bg-red-600 text-white' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'}`}>Rujukan Aktif {activeReferralQueue.length}</button>
             <button type="button" onClick={() => setReferralViewTab('history')} className={`rounded-full px-3 py-1.5 text-[10px] font-black transition-colors ${referralViewTab === 'history' ? 'bg-slate-900 text-white' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'}`}>Riwayat Rujukan {referralHistoryQueue.length}</button>
             {referralViewTab === 'history' && (
@@ -619,42 +622,45 @@ export function PuskesmasReferralWorkspaceSection(props) {
           )) : <div className="p-8 text-center text-slate-500">{getReferralEmptyStateMessage({ referralViewTab, query: referralViewTab === 'history' ? appliedReferralHistorySearch : appliedReferralActiveSearch })}</div>}
         </div>
       </div>
+      </div>
 
-      <aside className="space-y-6">
-        <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
-          <p className="text-xs uppercase tracking-wider font-bold text-slate-500 mb-3">Ringkasan Status Rujukan</p>
-          <div className="grid grid-cols-2 gap-3">
-            {['PENDING_CONFIRMATION', 'ACCEPTED_BY_HOSPITAL', 'COMPLETED', 'FAILED'].map((status) => {
-              const statusMeta = getCommunicationStatusMeta(status);
-              const total = allReferralQueue.filter((entry) => entry.status === status).length;
-              return (
-                <div key={status} className="rounded-xl border border-slate-200 bg-slate-50 p-4">
-                  <p className={`text-[10px] uppercase tracking-wider font-bold ${statusMeta.tone}`}>{statusMeta.label}</p>
-                  <p className="text-2xl font-black text-slate-900 mt-1">{total}</p>
-                </div>
-              );
-            })}
+      <aside className="space-y-4">
+        <div className="bg-cyan-50/80 rounded-2xl border border-cyan-100 shadow-sm p-4">
+          <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-4 mb-4">
+            <p className="text-[10px] uppercase tracking-wider font-bold text-slate-500 mb-3">Distribusi Status Rujukan</p>
+            <div className="grid grid-cols-2 gap-2">
+              {['PENDING_CONFIRMATION', 'ACCEPTED_BY_HOSPITAL', 'COMPLETED', 'FAILED'].map((status) => {
+                const statusMeta = getCommunicationStatusMeta(status);
+                const total = allReferralQueue.filter((entry) => entry.status === status).length;
+                return (
+                  <div key={status} className="rounded-xl border border-slate-200 bg-slate-50 p-3">
+                    <p className={`text-[10px] uppercase tracking-wider font-bold line-clamp-1 ${statusMeta.tone}`}>{statusMeta.label}</p>
+                    <p className="text-xl font-black text-slate-900 mt-0.5">{total}</p>
+                  </div>
+                );
+              })}
+            </div>
           </div>
-        </div>
 
-        <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
-          <p className="text-xs uppercase tracking-wider font-bold text-slate-500 mb-3">Panduan Pengelolaan Rujukan</p>
-          <div className="space-y-3 text-sm text-slate-600">
-            <div className="rounded-xl bg-slate-50 border border-slate-200 p-4">
-              <p className="font-bold text-slate-900">Menunggu konfirmasi</p>
-              <p className="mt-1">Gunakan saat surat sudah dikirim tetapi RS tujuan belum memberi jawaban.</p>
-            </div>
-            <div className="rounded-xl bg-slate-50 border border-slate-200 p-4">
-              <p className="font-bold text-slate-900">Diterima RS</p>
-              <p className="mt-1">Tandai setelah ada kepastian pasien diterima dan proses rujukan berjalan di rumah sakit tujuan.</p>
-            </div>
-            <div className="rounded-xl bg-slate-50 border border-slate-200 p-4">
-              <p className="font-bold text-slate-900">Selesai</p>
-              <p className="mt-1">Gunakan ketika episode rujukan selesai dan kasus berpindah ke riwayat untuk audit tindak lanjut.</p>
-            </div>
-            <div className="rounded-xl bg-slate-50 border border-slate-200 p-4">
-              <p className="font-bold text-slate-900">Ditolak / Gagal</p>
-              <p className="mt-1">Simpan alasannya agar tim Puskesmas dapat menentukan rujukan ulang, perubahan tujuan, atau tindak lanjut alternatif.</p>
+          <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-4">
+            <p className="text-[10px] uppercase tracking-wider font-bold text-slate-500 mb-3">Panduan Pengelolaan Rujukan</p>
+            <div className="space-y-2 text-[11px] text-slate-600">
+              <div className="rounded-xl bg-slate-50 border border-slate-200 p-3">
+                <p className="font-bold text-slate-900">Menunggu konfirmasi</p>
+                <p className="mt-0.5">Gunakan saat surat sudah dikirim tetapi RS tujuan belum memberi jawaban.</p>
+              </div>
+              <div className="rounded-xl bg-slate-50 border border-slate-200 p-3">
+                <p className="font-bold text-slate-900">Diterima RS</p>
+                <p className="mt-0.5">Tandai setelah ada kepastian pasien diterima dan proses rujukan berjalan di rumah sakit tujuan.</p>
+              </div>
+              <div className="rounded-xl bg-slate-50 border border-slate-200 p-3">
+                <p className="font-bold text-slate-900">Selesai</p>
+                <p className="mt-0.5">Gunakan ketika episode rujukan selesai dan kasus berpindah ke riwayat untuk audit tindak lanjut.</p>
+              </div>
+              <div className="rounded-xl bg-slate-50 border border-slate-200 p-3">
+                <p className="font-bold text-slate-900">Ditolak / Gagal</p>
+                <p className="mt-0.5">Simpan alasannya agar tim Puskesmas dapat menentukan rujukan ulang, perubahan tujuan, atau tindak lanjut alternatif.</p>
+              </div>
             </div>
           </div>
         </div>

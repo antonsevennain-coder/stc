@@ -1156,7 +1156,7 @@ export default function ModulKader({ patients, alerts = [], syncLog = [], curren
               onSetMedicationAdherenceReason={handleMedicationAdherenceReasonChange}
               onToggleSymptom={handleSymptomToggle}
               onUpdateVisitStatus={updateVisitQueueStatus}
-              dangerSymptoms={DANGER_SYMPTOMS}
+              dangerSymptoms={Array.from(new Set([...(selectedPatient?.warningSigns || []), ...DANGER_SYMPTOMS]))}
               visitStatusEnum={VISIT_STATUS}
             />
           ) : null}
