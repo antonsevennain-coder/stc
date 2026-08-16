@@ -33,8 +33,8 @@ export default function RsDashboardSection({
                     <p className="text-xs text-slate-500 mt-0.5">{patient.diagnosis} • KRS {patient.krsDate} • {patient.followUpFacility || 'Follow-up belum diisi'}</p>
                   </div>
                   <div className="flex flex-wrap gap-1.5 mt-2 lg:mt-0">
-                    <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${patient.risk === 'TINGGI' ? 'bg-red-100 text-red-700' : patient.risk === 'SEDANG' ? 'bg-yellow-100 text-yellow-700' : 'bg-green-100 text-green-700'}`}>Risiko {patient.risk}</span>
-                    <span className="px-2 py-0.5 rounded-full bg-cyan-50 text-cyan-700 text-[10px] font-bold">{getPatientLaceSummary(patient)}</span>
+                    <span className={`px-2 py-0.5 rounded-full text-xs font-bold ${patient.risk === 'TINGGI' ? 'bg-red-100 text-red-700' : patient.risk === 'SEDANG' ? 'bg-yellow-100 text-yellow-700' : 'bg-green-100 text-green-700'}`}>Risiko {patient.risk}</span>
+                    <span className="px-2 py-0.5 rounded-full bg-cyan-50 text-cyan-700 text-xs font-bold">{getPatientLaceSummary(patient)}</span>
                   </div>
                 </div>
               </button>
@@ -46,7 +46,7 @@ export default function RsDashboardSection({
 
       <aside className="space-y-4">
         <div className="bg-white rounded-xl border border-slate-200 shadow-sm p-4">
-          <p className="text-[10px] uppercase tracking-wider font-bold text-slate-500 mb-2.5">Aksi Cepat Subang Transisi Care</p>
+          <p className="text-xs uppercase tracking-wider font-bold text-slate-500 mb-2.5">Aksi Cepat Subang Transisi Care</p>
           <div className="space-y-2">
             <button type="button" onClick={() => setRsSubmenu('form')} className="w-full rounded-xl border border-blue-200 bg-blue-50 hover:bg-blue-100 px-3 py-2 text-left transition-colors">
               <p className="font-bold text-sm text-blue-900">Input e-discharge baru</p>
@@ -64,7 +64,7 @@ export default function RsDashboardSection({
         </div>
 
         <div className="bg-white rounded-xl border border-slate-200 shadow-sm p-4">
-          <p className="text-[10px] uppercase tracking-wider font-bold text-slate-500 mb-2.5">Checklist Manajerial</p>
+          <p className="text-xs uppercase tracking-wider font-bold text-slate-500 mb-2.5">Checklist Manajerial</p>
           <div className="space-y-2 text-xs">
             {[
               ['Pastikan resume pulang lengkap', `${rsPatients.length} resume tersimpan di modul RS`],

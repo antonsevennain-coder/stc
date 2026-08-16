@@ -134,7 +134,7 @@ export function getLatestVitalSummary(patient) {
       { id: 'bp', label: 'Tensi akhir', value: `${patient.sys || '-'} / ${patient.dia || '-'}`, tone: 'bg-rose-50 text-rose-700 border-rose-100' },
       { id: 'gds', label: 'GDS akhir', value: patient.gds || '-', tone: 'bg-blue-50 text-blue-700 border-blue-100' },
       { id: 'cholesterol', label: 'Kolesterol', value: patient.cholesterol || '-', tone: 'bg-amber-50 text-amber-700 border-amber-100' },
-      { id: 'risk', label: 'Risiko', value: patient.risk || 'RENDAH', tone: 'bg-indigo-50 text-indigo-700 border-indigo-100' },
+      { id: 'risk', label: 'Risiko', value: patient.risk || 'RENDAH', tone: 'bg-brand-50 text-brand-700 border-brand-100' },
     ],
   };
 }
@@ -164,10 +164,10 @@ export function buildPatientNotificationSignals({ patient, appointmentMeta, medi
           id: `patient-priority-alert-${priorityAlert.level.toLowerCase()}`,
           signature: `patient-priority-alert:${patient.id}:${priorityAlert.id || priorityAlert.message}`,
           tone: priorityAlert.level === 'MERAH' ? 'danger' : 'warning',
-          label: priorityAlert.level === 'MERAH' ? 'Alert merah' : 'Alert kuning',
-          title: priorityAlert.level === 'MERAH' ? 'Ada alert prioritas tinggi' : 'Ada alert yang perlu ditindaklanjuti',
+          label: priorityAlert.level === 'MERAH' ? 'Peringatan merah' : 'Peringatan kuning',
+          title: priorityAlert.level === 'MERAH' ? 'Ada peringatan prioritas tinggi' : 'Ada peringatan yang perlu ditindaklanjuti',
           message: priorityAlert.recommendedAction || priorityAlert.message,
-          actionLabel: 'Buka riwayat & instruksi',
+          actionLabel: 'Lihat riwayat & petunjuk',
           targetScreen: 'history',
         }
       : null,
@@ -179,7 +179,7 @@ export function buildPatientNotificationSignals({ patient, appointmentMeta, medi
           label: 'Kontrol hari ini',
           title: 'Jadwal kontrol hari ini',
           message: `Anda punya jadwal kontrol hari ini${patient.appointmentTime ? ` pukul ${patient.appointmentTime}` : ''}.`,
-          actionLabel: 'Buka check-in mandiri',
+          actionLabel: 'Buka periksa mandiri',
           targetScreen: 'checkin',
         }
       : null,
@@ -190,7 +190,7 @@ export function buildPatientNotificationSignals({ patient, appointmentMeta, medi
           tone: 'danger',
           label: 'Kontrol terlewat',
           title: 'Kontrol Anda terlewat',
-          message: 'Segera hubungi fasilitas tindak lanjut atau lakukan check-in mandiri hari ini.',
+          message: 'Segera hubungi fasilitas tindak lanjut atau lakukan periksa mandiri hari ini.',
           actionLabel: 'Lihat detail kontrol',
           targetScreen: 'history',
         }
@@ -323,8 +323,8 @@ function buildDiagnosisEducation(patient) {
 function buildAlertEducation(alerts = []) {
   return alerts.slice(0, 2).map((alert, index) => ({
     id: `edu-alert-${alert.id || index}`,
-    badge: alert.level === 'MERAH' ? 'Prioritas tinggi' : 'CDSS aktif',
-    title: alert.level === 'MERAH' ? 'Ikuti instruksi eskalasi segera' : 'Perhatikan pesan CDSS terbaru',
+    badge: alert.level === 'MERAH' ? 'Prioritas tinggi' : 'Perlu perhatian',
+    title: alert.level === 'MERAH' ? 'Ikuti instruksi eskalasi segera' : 'Perhatikan peringatan terbaru',
     description: alert.recommendedAction || alert.message,
     tone: alert.level === 'MERAH'
       ? 'border-rose-200 bg-rose-50 text-rose-800'
@@ -341,7 +341,7 @@ export function buildDynamicEducationCards(patient, alerts = []) {
         badge: 'Rencana pulang',
         title: 'Ikuti rencana perawatan dari discharge',
         description: [patient?.diet, patient?.activityLimit, patient?.followUpNotes].filter(Boolean).join(' | '),
-        tone: 'border-indigo-200 bg-indigo-50 text-indigo-800',
+        tone: 'border-brand-200 bg-brand-50 text-brand-800',
       }]
     : [];
 
@@ -420,10 +420,10 @@ export function buildBackendEventNotificationSignals(syncLogs = [], patientName 
       id: `patient-backend-alert-${entry.id}`,
       signature: `patient-backend-alert:${entry.id}`,
       tone: /merah/i.test(entry.detail) ? 'danger' : 'warning',
-      label: /merah/i.test(entry.detail) ? 'Alert merah' : 'Alert kuning',
+      label: /merah/i.test(entry.detail) ? 'Peringatan merah' : 'Peringatan kuning',
       title: 'Event log STC terbaru',
       message: entry.detail,
-      actionLabel: 'Buka riwayat check-in',
+      actionLabel: 'Buka riwayat periksa',
       targetScreen: 'history',
       createdAt: entry.timestamp,
     }));

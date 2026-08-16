@@ -16,22 +16,22 @@ export default function RsSettingsSection({
     <div className="bg-cyan-50/80 p-4 rounded-2xl border border-cyan-100">
       <div className="grid xl:grid-cols-[320px_minmax(0,1fr)] gap-4">
         <div className="bg-white rounded-xl border border-slate-200 shadow-sm p-4 h-fit">
-          <p className="text-[10px] uppercase tracking-wider font-bold text-slate-500">Pengaturan Profil</p>
+          <p className="text-xs uppercase tracking-wider font-bold text-slate-500">Pengaturan Profil</p>
           <h3 className="text-sm font-bold text-slate-900 mt-1">Profil unit discharge RS</h3>
-          <p className="text-[11px] text-slate-500 mt-1.5">Pengaturan ini dipakai untuk header resume, laporan discharge, dan default kerja unit RS.</p>
+          <p className="text-[13px] text-slate-500 mt-1.5">Pengaturan ini dipakai untuk header resume, laporan discharge, dan default kerja unit RS.</p>
 
           <div className="mt-4 rounded-xl border border-blue-100 bg-gradient-to-br from-blue-50 to-white p-4">
-            <p className="text-[9px] font-black uppercase tracking-[0.22em] text-blue-700">Kartu Profil Aktif</p>
-            <h4 className="mt-1.5 text-sm font-black text-slate-900">{profileSettings.unitName || currentUser?.profileSettings?.unitName || 'Institusi RS belum diatur'}</h4>
+            <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-blue-700">Kartu Profil Aktif</p>
+            <h4 className="mt-1.5 text-sm font-bold text-slate-900">{profileSettings.unitName || currentUser?.profileSettings?.unitName || 'Institusi RS belum diatur'}</h4>
             <p className="mt-0.5 text-xs font-bold text-blue-700">{profileSettings.roleLabel || currentUser?.profileSettings?.roleLabel || currentUser?.role || 'Petugas RS'}</p>
-            <p className="mt-0.5 text-[11px] text-slate-600">{profileSettings.displayName || currentUser?.displayName || currentUser?.username || '-'}</p>
-            <div className="mt-3 flex flex-wrap gap-1.5 text-[9px] font-bold">
+            <p className="mt-0.5 text-[13px] text-slate-600">{profileSettings.displayName || currentUser?.displayName || currentUser?.username || '-'}</p>
+            <div className="mt-3 flex flex-wrap gap-1.5 text-[11px] font-bold">
               <span className="rounded-full bg-white px-2 py-1 text-slate-700 ring-1 ring-slate-200">Institusi: {profileSettings.unitName || currentUser?.profileSettings?.unitName || '-'}</span>
               <span className="rounded-full bg-white px-2 py-1 text-slate-700 ring-1 ring-slate-200">Hotline: {profileSettings.extension || currentUser?.profileSettings?.extension || '-'}</span>
             </div>
           </div>
 
-          <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-2.5 text-[11px]">
+          <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-2.5 text-[13px]">
             <p><span className="font-semibold text-slate-600">Pengguna aktif:</span> {currentUser?.displayName || currentUser?.username || '-'}</p>
             <p><span className="font-semibold text-slate-600">Jabatan:</span> {profileSettings.roleLabel || currentUser?.profileSettings?.roleLabel || currentUser?.role || '-'}</p>
             <p><span className="font-semibold text-slate-600">Institusi / Unit:</span> {profileSettings.unitName || currentUser?.profileSettings?.unitName || '-'}</p>
@@ -44,31 +44,31 @@ export default function RsSettingsSection({
           <div className="grid md:grid-cols-2 gap-3">
             <div>
               <label className="block text-xs font-bold text-slate-700 mb-1">Nama Tampilan Petugas</label>
-              <input value={profileSettings.displayName} onChange={(event) => setProfileSettings((prev) => ({ ...prev, displayName: event.target.value }))} className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-[11px] outline-none focus:border-blue-500 focus:bg-white" />
+              <input value={profileSettings.displayName} onChange={(event) => setProfileSettings((prev) => ({ ...prev, displayName: event.target.value }))} className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-[13px] outline-none focus:border-blue-500 focus:bg-white" />
             </div>
             <div>
               <label className="block text-xs font-bold text-slate-700 mb-1">Label Role</label>
-              <input value={profileSettings.roleLabel} onChange={(event) => setProfileSettings((prev) => ({ ...prev, roleLabel: event.target.value }))} className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-[11px] outline-none focus:border-blue-500 focus:bg-white" />
+              <input value={profileSettings.roleLabel} onChange={(event) => setProfileSettings((prev) => ({ ...prev, roleLabel: event.target.value }))} className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-[13px] outline-none focus:border-blue-500 focus:bg-white" />
             </div>
           </div>
 
           <div className="grid md:grid-cols-2 gap-3">
             <div>
               <label className="block text-xs font-bold text-slate-700 mb-1">Institusi RS</label>
-              <select value={profileSettings.unitName} onChange={(event) => setProfileSettings((prev) => ({ ...prev, unitName: event.target.value }))} className={`w-full rounded-lg border border-slate-200 px-3 py-2 text-[11px] outline-none ${isUnitAdmin ? 'bg-slate-100 text-slate-500' : 'bg-slate-50 focus:border-blue-500 focus:bg-white'}`} disabled={isUnitAdmin}>
+              <select value={profileSettings.unitName} onChange={(event) => setProfileSettings((prev) => ({ ...prev, unitName: event.target.value }))} className={`w-full rounded-lg border border-slate-200 px-3 py-2 text-[13px] outline-none ${isUnitAdmin ? 'bg-slate-100 text-slate-500' : 'bg-slate-50 focus:border-blue-500 focus:bg-white'}`} disabled={isUnitAdmin}>
                 <option value="">Pilih Rumah Sakit</option>
                 {subangHospitalInstitutionOptions.map((option) => <option key={option} value={option}>{option}</option>)}
               </select>
             </div>
             <div>
               <label className="block text-xs font-bold text-slate-700 mb-1">Ext / Hotline</label>
-              <input value={profileSettings.extension} onChange={(event) => setProfileSettings((prev) => ({ ...prev, extension: event.target.value }))} className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-[11px] outline-none focus:border-blue-500 focus:bg-white" />
+              <input value={profileSettings.extension} onChange={(event) => setProfileSettings((prev) => ({ ...prev, extension: event.target.value }))} className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-[13px] outline-none focus:border-blue-500 focus:bg-white" />
             </div>
           </div>
 
           <div>
             <label className="block text-xs font-bold text-slate-700 mb-1">Fasilitas Follow-Up Default</label>
-            <select value={profileSettings.defaultFollowUpFacility} onChange={(event) => setProfileSettings((prev) => ({ ...prev, defaultFollowUpFacility: event.target.value }))} className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-[11px] outline-none focus:border-blue-500 focus:bg-white">
+            <select value={profileSettings.defaultFollowUpFacility} onChange={(event) => setProfileSettings((prev) => ({ ...prev, defaultFollowUpFacility: event.target.value }))} className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-[13px] outline-none focus:border-blue-500 focus:bg-white">
               <option value="">Pilih Puskesmas Follow-Up</option>
               {subangPuskesmasInstitutionOptions.map((option) => <option key={option} value={option}>{option}</option>)}
             </select>
@@ -79,19 +79,19 @@ export default function RsSettingsSection({
               <input type="checkbox" checked={profileSettings.autoPrintSummary} onChange={(event) => setProfileSettings((prev) => ({ ...prev, autoPrintSummary: event.target.checked }))} className="mt-0.5 rounded border-slate-300 text-blue-600" />
               <div>
                 <p className="text-xs font-bold text-slate-900">Auto-open resume print</p>
-                <p className="text-[10px] text-slate-500 mt-0.5">Cocok untuk alur kerja discharge station.</p>
+                <p className="text-xs text-slate-500 mt-0.5">Cocok untuk alur kerja discharge station.</p>
               </div>
             </label>
             <label className="rounded-xl border border-slate-200 p-3 flex items-start gap-2.5 cursor-pointer bg-slate-50">
               <input type="checkbox" checked={profileSettings.notifyPuskesmas} onChange={(event) => setProfileSettings((prev) => ({ ...prev, notifyPuskesmas: event.target.checked }))} className="mt-0.5 rounded border-slate-300 text-blue-600" />
               <div>
                 <p className="text-xs font-bold text-slate-900">Tandai sinkronisasi</p>
-                <p className="text-[10px] text-slate-500 mt-0.5">Preferensi serah terima lintas layanan.</p>
+                <p className="text-xs text-slate-500 mt-0.5">Preferensi serah terima lintas layanan.</p>
               </div>
             </label>
           </div>
 
-          {settingsSavedMessage && <div className={`rounded-xl border px-3 py-2.5 text-[11px] font-bold ${settingsSavedMessage.toLowerCase().includes('gagal') ? 'border-red-200 bg-red-50 text-red-700' : 'border-emerald-200 bg-emerald-50 text-emerald-700'}`}>{settingsSavedMessage}</div>}
+          {settingsSavedMessage && <div className={`rounded-xl border px-3 py-2.5 text-[13px] font-bold ${settingsSavedMessage.toLowerCase().includes('gagal') ? 'border-red-200 bg-red-50 text-red-700' : 'border-emerald-200 bg-emerald-50 text-emerald-700'}`}>{settingsSavedMessage}</div>}
 
           <div className="flex justify-end gap-2.5 pt-2">
             <button type="button" onClick={() => setRsSubmenu('dashboard')} className="rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-4 py-2 text-xs transition-colors">Kembali ke Dasbor</button>

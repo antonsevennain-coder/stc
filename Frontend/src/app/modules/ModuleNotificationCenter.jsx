@@ -34,7 +34,7 @@ export default function ModuleNotificationCenter({
       <button
         type="button"
         onClick={onToggle}
-        className={`inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-2 text-sm font-bold text-white shadow-sm transition-colors hover:bg-white/15 ${buttonClassName || ''}`}
+        className={`inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-2 text-base font-bold text-white shadow-sm transition-colors hover:bg-white/15 ${buttonClassName || ''}`}
       >
         <span className="relative inline-flex">
           {unreadCount > 0 && hasPulse && <span className={`absolute -inset-1 rounded-full animate-ping ${pulseClassName || 'border border-rose-300/70 bg-rose-200/25'}`} />}
@@ -47,12 +47,12 @@ export default function ModuleNotificationCenter({
         <div className="absolute right-0 top-full z-30 mt-3 flex max-h-[min(80vh,32rem)] w-[min(92vw,360px)] flex-col rounded-3xl border border-slate-200 bg-white p-4 text-slate-800 shadow-2xl">
           <div className="flex items-start justify-between gap-3 border-b border-slate-100 pb-3">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-slate-500">{headerEyebrow}</p>
-              <p className="mt-1 text-sm font-black text-slate-900">{headerTitle}</p>
+              <p className="text-sm font-bold uppercase tracking-[0.1em] text-slate-500">{headerEyebrow}</p>
+              <p className="mt-1 text-base font-bold text-slate-900">{headerTitle}</p>
             </div>
             <div className="flex items-center gap-2">
               {items.length > 0 && (
-                <button type="button" onClick={onClear} className="rounded-full border border-slate-200 px-3 py-1.5 text-[11px] font-bold text-slate-600 transition-colors hover:bg-slate-50">
+                <button type="button" onClick={onClear} className="rounded-full border border-slate-200 px-3 py-1.5 text-[13px] font-bold text-slate-600 transition-colors hover:bg-slate-50">
                   Bersihkan
                 </button>
               )}
@@ -79,11 +79,11 @@ export default function ModuleNotificationCenter({
                     </div>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center justify-between gap-2">
-                        <span className={`rounded-full px-2 py-1 text-[10px] font-black uppercase tracking-[0.18em] ${itemMeta.badgeClass}`}>{itemMeta.label}</span>
-                        <span className="text-[11px] text-slate-500">{item.createdAt}</span>
+                        <span className={`rounded-full px-2 py-1 text-xs font-bold uppercase tracking-[0.1em] ${itemMeta.badgeClass}`}>{itemMeta.label}</span>
+                        <span className="text-[13px] text-slate-500">{item.createdAt}</span>
                       </div>
-                      <p className="mt-2 text-sm font-medium leading-relaxed text-slate-800">{item.message || item.description}</p>
-                      <p className="mt-2 text-[11px] font-bold uppercase tracking-[0.16em] text-teal-700">{getItemActionLabel(item)}</p>
+                      <p className="mt-2 text-base font-medium leading-relaxed text-slate-800">{item.message || item.description}</p>
+                      <p className="mt-2 text-[13px] font-bold uppercase tracking-[0.1em] text-teal-700">{getItemActionLabel(item)}</p>
                     </div>
                   </div>
                 </button>
@@ -91,8 +91,8 @@ export default function ModuleNotificationCenter({
             }) : (
               <div className="rounded-2xl border border-dashed border-slate-200 bg-slate-50 px-4 py-6 text-center">
                 <Bell className="mx-auto h-8 w-8 text-slate-300" />
-                <p className="mt-3 text-sm font-bold text-slate-700">{emptyTitle}</p>
-                <p className="mt-1 text-xs text-slate-500">{emptyDescription}</p>
+                <p className="mt-3 text-base font-bold text-slate-700">{emptyTitle}</p>
+                <p className="mt-1 text-sm text-slate-500">{emptyDescription}</p>
               </div>
             )}
           </div>

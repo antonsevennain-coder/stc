@@ -1110,7 +1110,7 @@ export default function ModulRS({ onDischarge, patients = [], syncLog = [], curr
             <div className="px-6 py-5 bg-gradient-to-r from-blue-700 to-cyan-600 text-white">
               <div className="flex flex-col gap-5 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(320px,520px)] lg:items-center lg:gap-6">
                 <div className="max-w-3xl text-left lg:self-center">
-                  <p className="text-xs uppercase tracking-[0.2em] font-bold text-blue-100">Modul 1 Subang Transisi Care</p>
+                  <p className="text-xs uppercase tracking-[0.12em] font-bold text-blue-100">Modul 1 Subang Transisi Care</p>
                   <h2 className="text-2xl font-black mt-2">Rumah Sakit - Pusat Transisi dan Discharge</h2>
                   <p className="text-sm text-blue-50 mt-2">Struktur submenu untuk kerja harian petugas RS: pantau dasbor, isi formulir discharge, telusuri daftar pasien pulang, dan kelola profil unit.</p>
                 </div>
@@ -1119,7 +1119,7 @@ export default function ModulRS({ onDischarge, patients = [], syncLog = [], curr
                 <button
                   type="button"
                   onClick={() => setRsSubmenu('referrals')}
-                  className={`inline-flex items-center gap-2 self-start rounded-full border px-3 py-1.5 text-xs font-black shadow-sm transition-colors lg:self-end ${rsOverdueReferralResponses.length > 0 ? 'border-rose-200/80 bg-rose-50 text-rose-700 hover:bg-rose-100 animate-pulse' : 'border-amber-200/80 bg-amber-50 text-amber-800 hover:bg-amber-100'}`}
+                  className={`inline-flex items-center gap-2 self-start rounded-full border px-3 py-1.5 text-xs font-bold shadow-sm transition-colors lg:self-end ${rsOverdueReferralResponses.length > 0 ? 'border-rose-200/80 bg-rose-50 text-rose-700 hover:bg-rose-100 animate-pulse' : 'border-amber-200/80 bg-amber-50 text-amber-800 hover:bg-amber-100'}`}
                 >
                   <span className={`h-2.5 w-2.5 rounded-full ${rsOverdueReferralResponses.length > 0 ? 'bg-rose-500' : 'bg-amber-500'}`} />
                   {rsOverdueReferralResponses.length > 0
@@ -1177,29 +1177,29 @@ export default function ModulRS({ onDischarge, patients = [], syncLog = [], curr
               />
               <div className="grid grid-cols-2 lg:grid-cols-6 gap-3">
                 <div className="rounded-xl border border-cyan-200/70 bg-cyan-50/90 p-3 text-cyan-950 shadow-sm lg:col-span-2">
-                  <p className="text-[10px] uppercase tracking-wider font-bold text-cyan-700">Total discharge</p>
+                  <p className="text-xs uppercase tracking-wider font-bold text-cyan-700">Total discharge</p>
                   <p className="text-2xl font-black mt-1">{rsPatients.length}</p>
                 </div>
                 <div className="rounded-xl border border-rose-200/70 bg-rose-50/90 p-3 text-rose-950 shadow-sm lg:col-span-2">
-                  <p className="text-[10px] uppercase tracking-wider font-bold text-rose-700">Risiko tinggi</p>
+                  <p className="text-xs uppercase tracking-wider font-bold text-rose-700">Risiko tinggi</p>
                   <p className="text-2xl font-black mt-1">{rsHighRiskPatients.length}</p>
                 </div>
                 <div className="rounded-xl border border-amber-200/70 bg-amber-50/95 p-3 text-amber-950 shadow-sm lg:col-span-2">
-                  <p className="text-[10px] uppercase tracking-wider font-bold text-amber-700">Hari ini</p>
+                  <p className="text-xs uppercase tracking-wider font-bold text-amber-700">Hari ini</p>
                   <p className="text-2xl font-black mt-1">{rsTodayDischarges.length}</p>
                 </div>
                 <div className="rounded-xl border border-emerald-200/70 bg-emerald-50/90 p-3 text-emerald-950 shadow-sm lg:col-span-3">
-                  <p className="text-[10px] uppercase tracking-wider font-bold text-emerald-700">Follow-up belum lengkap</p>
+                  <p className="text-xs uppercase tracking-wider font-bold text-emerald-700">Follow-up belum lengkap</p>
                   <p className="text-2xl font-black mt-1">{rsPendingFollowUp.length}</p>
                 </div>
                 <div className={`rounded-xl border p-3 shadow-sm lg:col-span-3 ${rsOverdueReferralResponses.length > 0 ? 'border-rose-200/80 bg-rose-50 text-rose-950 shadow-lg shadow-rose-950/10' : 'border-amber-200/80 bg-amber-50 text-amber-950'}`}>
-                  <p className="text-[10px] uppercase tracking-wider font-bold text-violet-700">Rujukan masuk</p>
+                  <p className="text-xs uppercase tracking-wider font-bold text-violet-700">Rujukan masuk</p>
                   <div className="flex items-center justify-between gap-3">
-                    <p className={`text-[10px] uppercase tracking-wider font-bold ${rsOverdueReferralResponses.length > 0 ? 'text-rose-700' : 'text-amber-700'}`}>Batas respons rujukan</p>
-                    {rsOverdueReferralResponses.length > 0 && <span className="rounded-full bg-white px-2 py-1 text-[10px] font-black text-rose-700 animate-pulse">Overdue</span>}
+                    <p className={`text-xs uppercase tracking-wider font-bold ${rsOverdueReferralResponses.length > 0 ? 'text-rose-700' : 'text-amber-700'}`}>Batas respons rujukan</p>
+                    {rsOverdueReferralResponses.length > 0 && <span className="rounded-full bg-white px-2 py-1 text-xs font-bold text-rose-700 animate-pulse">Overdue</span>}
                   </div>
                   <p className="text-2xl font-black mt-1">{rsPendingReferralResponses.length}</p>
-                  <p className="text-[10px] mt-1 font-medium">{rsOverdueReferralResponses.length > 0 ? `${rsOverdueReferralResponses.length} terlewat` : `${rsDueSoonReferralResponses.length} hampir habis`}</p>
+                  <p className="text-xs mt-1 font-medium">{rsOverdueReferralResponses.length > 0 ? `${rsOverdueReferralResponses.length} terlewat` : `${rsDueSoonReferralResponses.length} hampir habis`}</p>
                 </div>
               </div>
             </div>
@@ -1224,12 +1224,12 @@ export default function ModulRS({ onDischarge, patients = [], syncLog = [], curr
                     </div>
                     <div>
                       <div className="flex items-center gap-2">
-                        <p className="font-black text-sm">{item.label}</p>
+                        <p className="font-bold text-sm">{item.label}</p>
                       </div>
                       <p className="text-xs mt-1 text-slate-500">{item.description}</p>
                     </div>
                   </div>
-                  <span className={`min-w-8 h-8 rounded-full inline-flex items-center justify-center text-xs font-black ${rsSubmenu === item.id ? 'bg-white text-blue-700 border border-blue-100' : 'bg-slate-100 text-slate-600'}`}>
+                  <span className={`min-w-8 h-8 rounded-full inline-flex items-center justify-center text-xs font-bold ${rsSubmenu === item.id ? 'bg-white text-blue-700 border border-blue-100' : 'bg-slate-100 text-slate-600'}`}>
                     {item.badge || 0}
                   </span>
                 </div>
@@ -1269,22 +1269,22 @@ export default function ModulRS({ onDischarge, patients = [], syncLog = [], curr
           <form onSubmit={handleDischarge} className="p-6 md:p-8 space-y-8">
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
               <div className="rounded-xl border border-blue-100 bg-blue-50 p-4">
-                <p className="text-[10px] uppercase tracking-wider font-bold text-blue-700">Preview Risiko</p>
+                <p className="text-xs uppercase tracking-wider font-bold text-blue-700">Preview Risiko</p>
                 <p className="text-2xl font-black text-blue-900 mt-1">{riskPreview}</p>
                 <p className="text-xs text-blue-700 mt-1">LACE {laceScore ?? '-'}</p>
               </div>
               <div className="rounded-xl border border-emerald-100 bg-emerald-50 p-4">
-                <p className="text-[10px] uppercase tracking-wider font-bold text-emerald-700">Kesiapan Discharge</p>
+                <p className="text-xs uppercase tracking-wider font-bold text-emerald-700">Kesiapan Discharge</p>
                 <p className="text-2xl font-black text-emerald-900 mt-1">{dischargeReadiness}%</p>
                 <p className="text-xs text-emerald-700 mt-1">{formData.dischargeChecklist.length}/{dischargeChecklistOptions.length} item</p>
               </div>
               <div className="rounded-xl border border-amber-100 bg-amber-50 p-4">
-                <p className="text-[10px] uppercase tracking-wider font-bold text-amber-700">Edukasi Pasien</p>
+                <p className="text-xs uppercase tracking-wider font-bold text-amber-700">Edukasi Pasien</p>
                 <p className="text-2xl font-black text-amber-900 mt-1">{educationReadiness}%</p>
                 <p className="text-xs text-amber-700 mt-1">{formData.educationChecklist.length}/{educationChecklistOptions.length} item</p>
               </div>
               <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
-                <p className="text-[10px] uppercase tracking-wider font-bold text-slate-600">Target Follow-up</p>
+                <p className="text-xs uppercase tracking-wider font-bold text-slate-600">Target Follow-up</p>
                 <p className="text-sm font-bold text-slate-900 mt-1 line-clamp-2">{formData.followUpFacility || 'Belum ditentukan'}</p>
                 <p className="text-xs text-slate-500 mt-1">{formData.appointmentDate || '-'} {formData.appointmentTime || ''}</p>
                 <p className="text-xs text-slate-500 mt-1 line-clamp-2">{recommendedPuskesmas ? `${recommendedPuskesmas.type} • ${recommendedPuskesmas.address}` : 'Isi kecamatan domisili pasien untuk rekomendasi Puskesmas.'}</p>
@@ -1299,7 +1299,7 @@ export default function ModulRS({ onDischarge, patients = [], syncLog = [], curr
             <div className="rounded-2xl border border-slate-200 bg-slate-50/80 p-4 md:p-5">
               <div className="flex flex-col gap-1 md:flex-row md:items-end md:justify-between">
                 <div>
-                  <p className="text-xs font-black uppercase tracking-[0.18em] text-slate-500">Identitas Pasien</p>
+                  <p className="text-xs font-bold uppercase tracking-[0.1em] text-slate-500">Identitas Pasien</p>
                   <p className="mt-1 text-sm text-slate-600">Susun identitas utama pasien dengan rapi agar mudah diverifikasi sebelum discharge.</p>
                 </div>
               </div>
@@ -1331,13 +1331,13 @@ export default function ModulRS({ onDischarge, patients = [], syncLog = [], curr
             <div className="mt-5 rounded-xl border border-cyan-100 bg-cyan-50/60 p-4">
               <div className="flex items-start justify-between gap-4 mb-4">
                 <div>
-                  <p className="text-sm font-black text-cyan-900">Alamat Domisili Pasien</p>
+                  <p className="text-sm font-bold text-cyan-900">Alamat Domisili Pasien</p>
                   <p className="text-xs text-cyan-700 mt-1">Dipakai untuk memetakan Puskesmas Subang yang paling dekat secara wilayah kecamatan.</p>
                 </div>
                 <div className="rounded-xl bg-white border border-cyan-100 px-3 py-2 text-right min-w-[220px]">
-                  <p className="text-[10px] uppercase tracking-wider font-bold text-cyan-600">Rekomendasi Puskesmas</p>
-                  <p className="text-sm font-black text-slate-900 mt-1">{recommendedPuskesmas?.name || 'Belum ada'}</p>
-                  <p className="text-[11px] text-slate-500 mt-1">{recommendedPuskesmas ? `${recommendedPuskesmas.type} • ${recommendedPuskesmas.address}` : 'Pilih kecamatan untuk memunculkan rekomendasi.'}</p>
+                  <p className="text-xs uppercase tracking-wider font-bold text-cyan-600">Rekomendasi Puskesmas</p>
+                  <p className="text-sm font-bold text-slate-900 mt-1">{recommendedPuskesmas?.name || 'Belum ada'}</p>
+                  <p className="text-[13px] text-slate-500 mt-1">{recommendedPuskesmas ? `${recommendedPuskesmas.type} • ${recommendedPuskesmas.address}` : 'Pilih kecamatan untuk memunculkan rekomendasi.'}</p>
                 </div>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5">

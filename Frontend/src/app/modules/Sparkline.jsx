@@ -2,7 +2,7 @@ import React from 'react';
 import { ArrowDownRight, ArrowUpRight, Minus as MinusIcon } from 'lucide-react';
 
 export default function Sparkline({ data, color = '#0d9488', width = 120, height = 32, threshold = null, thresholdColor = '#ef4444' }) {
-  if (!data || data.length < 2) return <div className="text-[10px] text-slate-400">Tidak ada data</div>;
+  if (!data || data.length < 2) return <div className="text-xs text-slate-400">Tidak ada data</div>;
   const min = Math.min(...data) * 0.95;
   const max = Math.max(...data) * 1.05;
   const range = max - min || 1;

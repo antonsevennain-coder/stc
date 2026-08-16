@@ -221,7 +221,7 @@ export default function ModulPuskesmas({ patients, alerts, resolveAlert, syncLog
   const PAGE_SIZE_OPTIONS = [5, 10, 20];
   const coordinationFieldClassName = 'w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-xs text-slate-800 shadow-sm shadow-slate-200/70 outline-none transition focus:border-teal-500 focus:ring-2 focus:ring-teal-100 disabled:bg-slate-100 disabled:text-slate-400';
   const coordinationFieldClassNameMd = 'w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-800 shadow-sm shadow-slate-200/70 outline-none transition focus:border-teal-500 focus:ring-2 focus:ring-teal-100 disabled:bg-slate-100 disabled:text-slate-400';
-  const coordinationTextareaClassName = 'w-full min-h-[76px] rounded-xl border border-slate-300 bg-white px-3 py-2 text-[11px] text-slate-800 shadow-sm shadow-slate-200/70 outline-none transition placeholder:text-slate-400 focus:border-teal-500 focus:ring-2 focus:ring-teal-100';
+  const coordinationTextareaClassName = 'w-full min-h-[76px] rounded-xl border border-slate-300 bg-white px-3 py-2 text-[13px] text-slate-800 shadow-sm shadow-slate-200/70 outline-none transition placeholder:text-slate-400 focus:border-teal-500 focus:ring-2 focus:ring-teal-100';
   const coordinationTextareaClassNameMd = 'w-full min-h-[88px] rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-xs text-slate-800 shadow-sm shadow-slate-200/70 outline-none transition placeholder:text-slate-400 focus:border-teal-500 focus:ring-2 focus:ring-teal-100';
   const [selectedPatient, setSelectedPatient] = useState(null);
   const [puskesmasSubmenuInternal, setPuskesmasSubmenuInternal] = useState('dashboard');
@@ -919,14 +919,14 @@ export default function ModulPuskesmas({ patients, alerts, resolveAlert, syncLog
 
     return (
       <div>
-        <label className="block text-[10px] uppercase tracking-wider font-bold text-slate-500 mb-1">Assignment kader</label>
+        <label className="block text-xs uppercase tracking-wider font-bold text-slate-500 mb-1">Assignment kader</label>
         <div className="rounded-xl border border-slate-200 bg-white p-3 space-y-2">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <div className="min-w-0">
               <p className="text-xs font-bold text-slate-800 break-words">
                 {currentAssigneeLabel ? `PIC aktif: ${currentAssigneeLabel}` : 'Belum ada kader PIC'}
               </p>
-              <p className="text-[11px] text-slate-500 mt-1">
+              <p className="text-[13px] text-slate-500 mt-1">
                 Cari nama kader dari daftar {sortedAssignableKaders.length} kader unit ini, lalu tetapkan ke pasien.
               </p>
             </div>
@@ -1360,11 +1360,11 @@ export default function ModulPuskesmas({ patients, alerts, resolveAlert, syncLog
           <div className="flex items-center gap-2">
             <ChevronDown className={`w-4 h-4 text-slate-500 transition-transform duration-200 ${isFilterPanelOpen ? '' : '-rotate-90'}`} />
             <div>
-              <p className="text-[10px] uppercase tracking-wider font-bold text-slate-500">Filter Pasien</p>
-              <h3 className="text-sm font-black text-slate-900 mt-0.5">Filter pasien dan prioritas tindak lanjut</h3>
+              <p className="text-xs uppercase tracking-wider font-bold text-slate-500">Filter Pasien</p>
+              <h3 className="text-sm font-bold text-slate-900 mt-0.5">Filter pasien dan prioritas tindak lanjut</h3>
             </div>
             {activeFilterCount > 0 && (
-              <span className="inline-flex items-center justify-center rounded-full bg-teal-600 text-white text-[9px] font-black min-w-4 h-4 px-1">{activeFilterCount}</span>
+              <span className="inline-flex items-center justify-center rounded-full bg-teal-600 text-white text-[11px] font-bold min-w-4 h-4 px-1">{activeFilterCount}</span>
             )}
           </div>
           <div className="flex flex-wrap gap-2 sm:items-center">
@@ -1372,13 +1372,13 @@ export default function ModulPuskesmas({ patients, alerts, resolveAlert, syncLog
               <button
                 type="button"
                 onClick={(e) => { e.stopPropagation(); resetOperationalFilters(); }}
-                className="rounded-lg border border-slate-200 bg-white hover:bg-slate-50 px-2 py-1 text-[10px] font-bold text-slate-700 transition-colors"
+                className="rounded-lg border border-slate-200 bg-white hover:bg-slate-50 px-2 py-1 text-xs font-bold text-slate-700 transition-colors"
               >
                 Atur ulang
               </button>
             )}
             {!isFilterPanelOpen && (
-              <span className="text-[11px] text-teal-600 font-bold">
+              <span className="text-[13px] text-teal-600 font-bold">
                 {groupedFilteredPatients.length} pasien
               </span>
             )}
@@ -1392,18 +1392,18 @@ export default function ModulPuskesmas({ patients, alerts, resolveAlert, syncLog
               <div className="space-y-3">
                 <div className="grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-12 gap-2">
                   <div className="min-w-0 md:col-span-2 2xl:col-span-4">
-                    <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">Cari Pasien / Alert</label>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Cari Pasien / Alert</label>
                     <input
                       type="text"
                       value={searchTerm}
                       onChange={(event) => setSearchTerm(event.target.value)}
                       placeholder="Nama, NIK, diagnosis, sumber alert"
-                      className="w-full min-w-0 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-[11px] outline-none focus:border-teal-500 focus:bg-white"
+                      className="w-full min-w-0 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-[13px] outline-none focus:border-teal-500 focus:bg-white"
                     />
                   </div>
                   <div className="min-w-0 2xl:col-span-2">
-                    <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">Filter Risiko</label>
-                    <select value={riskFilter} onChange={(event) => setRiskFilter(event.target.value)} className="w-full min-w-0 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-[11px] outline-none focus:border-teal-500 focus:bg-white">
+                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Filter Risiko</label>
+                    <select value={riskFilter} onChange={(event) => setRiskFilter(event.target.value)} className="w-full min-w-0 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-[13px] outline-none focus:border-teal-500 focus:bg-white">
                       <option value="ALL">Semua risiko</option>
                       <option value="TINGGI">Risiko tinggi</option>
                       <option value="SEDANG">Risiko sedang</option>
@@ -1411,8 +1411,8 @@ export default function ModulPuskesmas({ patients, alerts, resolveAlert, syncLog
                     </select>
                   </div>
                   <div className="min-w-0 2xl:col-span-2">
-                    <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">Fokus Pasien</label>
-                    <select value={focusFilter} onChange={(event) => setFocusFilter(event.target.value)} className="w-full min-w-0 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-[11px] outline-none focus:border-teal-500 focus:bg-white">
+                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Fokus Pasien</label>
+                    <select value={focusFilter} onChange={(event) => setFocusFilter(event.target.value)} className="w-full min-w-0 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-[13px] outline-none focus:border-teal-500 focus:bg-white">
                       <option value="ALL">Semua pasien</option>
                       <option value="URGENT">Mendesak</option>
                       <option value="REFERRAL_ACTIVE">Berstatus rujukan</option>
@@ -1424,8 +1424,8 @@ export default function ModulPuskesmas({ patients, alerts, resolveAlert, syncLog
                     </select>
                   </div>
                   <div className="min-w-0 2xl:col-span-2">
-                    <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">Filter LACE</label>
-                    <select value={laceFilter} onChange={(event) => setLaceFilter(event.target.value)} className="w-full min-w-0 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-[11px] outline-none focus:border-teal-500 focus:bg-white">
+                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Filter LACE</label>
+                    <select value={laceFilter} onChange={(event) => setLaceFilter(event.target.value)} className="w-full min-w-0 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-[13px] outline-none focus:border-teal-500 focus:bg-white">
                       <option value="ALL">Semua komponen</option>
                       <option value="ACUTE">A ≥ 3 Admission akut</option>
                       <option value="COMPLEX">C ≥ 3 Komorbid kompleks</option>
@@ -1434,8 +1434,8 @@ export default function ModulPuskesmas({ patients, alerts, resolveAlert, syncLog
                     </select>
                   </div>
                   <div className="min-w-0 2xl:col-span-2">
-                    <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">Urutkan</label>
-                    <select value={sortMode} onChange={(event) => setSortMode(event.target.value)} className="w-full min-w-0 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-[11px] outline-none focus:border-teal-500 focus:bg-white">
+                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Urutkan</label>
+                    <select value={sortMode} onChange={(event) => setSortMode(event.target.value)} className="w-full min-w-0 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-[13px] outline-none focus:border-teal-500 focus:bg-white">
                       <option value="priority">Prioritas tertinggi</option>
                       <option value="appointment">Kontrol terdekat</option>
                       <option value="lace">Skor LACE tertinggi</option>
@@ -1454,7 +1454,7 @@ export default function ModulPuskesmas({ patients, alerts, resolveAlert, syncLog
                       key={value}
                       type="button"
                       onClick={() => setAlertFilter(value)}
-                      className={`px-2 py-1 rounded-full text-[10px] font-bold border transition-colors ${alertFilter === value ? 'bg-teal-600 text-white border-teal-600' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}`}
+                      className={`px-2 py-1 rounded-full text-xs font-bold border transition-colors ${alertFilter === value ? 'bg-teal-600 text-white border-teal-600' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}`}
                     >
                       {label}
                     </button>
@@ -1463,35 +1463,35 @@ export default function ModulPuskesmas({ patients, alerts, resolveAlert, syncLog
               </div>
 
               <div className="rounded-xl border border-slate-200 bg-slate-50 p-3">
-                <p className="text-[10px] uppercase tracking-wider font-bold text-slate-500 mb-2">Ringkasan Hari Ini</p>
-                <div className="grid grid-cols-2 gap-2 text-[11px]">
+                <p className="text-xs uppercase tracking-wider font-bold text-slate-500 mb-2">Ringkasan Hari Ini</p>
+                <div className="grid grid-cols-2 gap-2 text-[13px]">
                   <div className="rounded-lg bg-white p-2 border border-slate-200">
                     <p className="text-slate-500">Pasien terfilter</p>
-                    <p className="text-lg font-black text-slate-900 mt-0.5">{groupedFilteredPatients.length}</p>
+                    <p className="text-lg font-bold text-slate-900 mt-0.5">{groupedFilteredPatients.length}</p>
                   </div>
                   <div className="rounded-lg bg-white p-2 border border-slate-200">
                     <p className="text-slate-500">Pasien prioritas</p>
-                    <p className="text-lg font-black text-slate-900 mt-0.5">{careCoordinationQueue.length}</p>
+                    <p className="text-lg font-bold text-slate-900 mt-0.5">{careCoordinationQueue.length}</p>
                   </div>
                   <div className="rounded-lg bg-white p-2 border border-slate-200">
                     <p className="text-slate-500">Alert sesuai filter</p>
-                    <p className="text-lg font-black text-slate-900 mt-0.5">{filteredAlerts.length}</p>
+                    <p className="text-lg font-bold text-slate-900 mt-0.5">{filteredAlerts.length}</p>
                   </div>
                   <div className="rounded-lg bg-white p-2 border border-slate-200">
                     <p className="text-slate-500">Kontrol cepat aktif</p>
-                    <p className={`text-lg font-black mt-0.5 ${expeditedControlOverduePatients.length ? 'text-rose-600' : 'text-amber-600'}`}>{expeditedControlQueue.length}</p>
+                    <p className={`text-lg font-bold mt-0.5 ${expeditedControlOverduePatients.length ? 'text-rose-600' : 'text-amber-600'}`}>{expeditedControlQueue.length}</p>
                   </div>
                   <div className="rounded-lg bg-white p-2 border border-slate-200">
                     <p className="text-slate-500">Sync gagal</p>
-                    <p className={`text-lg font-black mt-0.5 ${syncFailures.length ? 'text-red-600' : 'text-emerald-600'}`}>{syncFailures.length}</p>
+                    <p className={`text-lg font-bold mt-0.5 ${syncFailures.length ? 'text-red-600' : 'text-emerald-600'}`}>{syncFailures.length}</p>
                   </div>
                 </div>
                 <div className="mt-2 flex flex-wrap gap-1.5">
-                  <span className="px-2 py-0.5 rounded-full bg-white border border-slate-200 text-[9px] font-bold text-slate-600">{getLaceFilterLabel(laceFilter)}</span>
-                  <span className="px-2 py-0.5 rounded-full bg-amber-50 border border-amber-100 text-[9px] font-bold text-amber-700">C tinggi: {highComorbidityPatients.length}</span>
-            <span className="px-2.5 py-1 rounded-full bg-rose-50 border border-rose-100 text-[10px] font-bold text-rose-700">IGD berulang: {frequentEdPatients.length}</span>
-            <span className={`px-2.5 py-1 rounded-full border text-[10px] font-bold ${expeditedControlOverduePatients.length ? 'bg-rose-50 border-rose-100 text-rose-700' : 'bg-amber-50 border-amber-100 text-amber-700'}`}>Batas respons kontrol cepat: {expeditedControlDueSoonPatients.length} hampir habis • {expeditedControlOverduePatients.length} terlewat</span>
-            <span className="px-2.5 py-1 rounded-full bg-blue-50 border border-blue-100 text-[10px] font-bold text-blue-700">Tingkat penyelesaian: {alertResolutionRate}%</span>
+                  <span className="px-2 py-0.5 rounded-full bg-white border border-slate-200 text-[11px] font-bold text-slate-600">{getLaceFilterLabel(laceFilter)}</span>
+                  <span className="px-2 py-0.5 rounded-full bg-amber-50 border border-amber-100 text-[11px] font-bold text-amber-700">C tinggi: {highComorbidityPatients.length}</span>
+            <span className="px-2.5 py-1 rounded-full bg-rose-50 border border-rose-100 text-xs font-bold text-rose-700">IGD berulang: {frequentEdPatients.length}</span>
+            <span className={`px-2.5 py-1 rounded-full border text-xs font-bold ${expeditedControlOverduePatients.length ? 'bg-rose-50 border-rose-100 text-rose-700' : 'bg-amber-50 border-amber-100 text-amber-700'}`}>Batas respons kontrol cepat: {expeditedControlDueSoonPatients.length} hampir habis • {expeditedControlOverduePatients.length} terlewat</span>
+            <span className="px-2.5 py-1 rounded-full bg-blue-50 border border-blue-100 text-xs font-bold text-blue-700">Tingkat penyelesaian: {alertResolutionRate}%</span>
           </div>
         </div>
       </div>
@@ -1505,27 +1505,27 @@ export default function ModulPuskesmas({ patients, alerts, resolveAlert, syncLog
     <aside className="space-y-4">
       <div className="bg-cyan-50/80 rounded-2xl border border-cyan-100 shadow-sm p-4">
         <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-4 mb-4">
-          <p className="text-[10px] uppercase tracking-wider font-bold text-slate-500 mb-3">Navigasi Cepat Subang Transisi Care</p>
+          <p className="text-xs uppercase tracking-wider font-bold text-slate-500 mb-3">Navigasi Cepat Subang Transisi Care</p>
           <p className="sr-only">Akses cepat submenu Puskesmas</p>
           <div className="space-y-2">
             <button type="button" onClick={() => setPuskesmasSubmenu('patients')} className="w-full rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 px-3 py-2 text-left transition-colors">
-              <p className="text-[11px] font-black text-slate-900">Buka daftar pasien</p>
-              <p className="text-[10px] text-slate-600 mt-0.5">Lihat pasien terfilter dan prioritas tindak lanjut.</p>
+              <p className="text-[13px] font-bold text-slate-900">Buka daftar pasien</p>
+              <p className="text-xs text-slate-600 mt-0.5">Lihat pasien terfilter dan prioritas tindak lanjut.</p>
             </button>
             <button type="button" onClick={() => setPuskesmasSubmenu('alerts')} className="w-full rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 px-3 py-2 text-left transition-colors">
-              <p className="text-[11px] font-black text-slate-900">Tinjau alert klinis</p>
-              <p className="text-[10px] text-slate-600 mt-0.5">Tutup alert dan distribusikan tindak lanjut.</p>
+              <p className="text-[13px] font-bold text-slate-900">Tinjau alert klinis</p>
+              <p className="text-xs text-slate-600 mt-0.5">Tutup alert dan distribusikan tindak lanjut.</p>
             </button>
             <button type="button" onClick={() => setPuskesmasSubmenu('referrals')} className="w-full rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 px-3 py-2 text-left transition-colors">
-              <p className="text-[11px] font-black text-slate-900">Pantau rujukan RS</p>
-              <p className="text-[10px] text-slate-600 mt-0.5">Buka rujukan aktif dan riwayat respons rumah sakit.</p>
+              <p className="text-[13px] font-bold text-slate-900">Pantau rujukan RS</p>
+              <p className="text-xs text-slate-600 mt-0.5">Buka rujukan aktif dan riwayat respons rumah sakit.</p>
             </button>
           </div>
         </div>
 
         <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-4">
-          <p className="text-[10px] uppercase tracking-wider font-bold text-slate-500 mb-3">Checklist Manajerial</p>
-          <div className="space-y-2 text-[11px]">
+          <p className="text-xs uppercase tracking-wider font-bold text-slate-500 mb-3">Checklist Manajerial</p>
+          <div className="space-y-2 text-[13px]">
             {[
               ['Selesaikan alert merah', `${merahAlerts.length} alert merah butuh atensi cepat`],
               ['Hubungi pasien risiko tinggi', `${tinggiPatients.length} pasien risiko tinggi aktif`],
@@ -1559,13 +1559,13 @@ export default function ModulPuskesmas({ patients, alerts, resolveAlert, syncLog
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between gap-3">
-                      <span className={`rounded-full px-2 py-1 text-[10px] font-black uppercase tracking-[0.18em] ${toneStyles.badge}`}>{toneStyles.label}</span>
+                      <span className={`rounded-full px-2 py-1 text-xs font-bold uppercase tracking-[0.1em] ${toneStyles.badge}`}>{toneStyles.label}</span>
                       <button type="button" onClick={() => dismissToast(toast.id)} className="rounded-full p-1 text-current/60 hover:bg-white/70 hover:text-current transition-colors">
                         <X className="h-4 w-4" />
                       </button>
                     </div>
                     <p className="mt-2 text-sm font-medium leading-relaxed">{toast.message}</p>
-                    <p className="mt-1 text-[11px] text-current/70">{toast.createdAt}</p>
+                    <p className="mt-1 text-[13px] text-current/70">{toast.createdAt}</p>
                   </div>
                 </div>
               </div>
@@ -1580,13 +1580,13 @@ export default function ModulPuskesmas({ patients, alerts, resolveAlert, syncLog
         <div className="px-6 py-5 bg-gradient-to-r from-teal-700 to-cyan-600 text-white">
           <div className="flex flex-col gap-5 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(320px,520px)] lg:items-center lg:gap-6">
             <div className="max-w-3xl text-left lg:self-center">
-              <p className="text-xs uppercase tracking-[0.2em] font-bold text-teal-100">Modul 2 Subang Transisi Care</p>
+              <p className="text-xs uppercase tracking-[0.12em] font-bold text-teal-100">Modul 2 Subang Transisi Care</p>
               <h2 className="text-2xl font-black mt-2">Puskesmas - Pemantauan Pasien Transisi</h2>
               <p className="text-sm text-teal-50 mt-2">Pantau pasien transisi, tindak lanjuti alert, catat hasil kunjungan, dan cek sinkronisasi data lintas layanan.</p>
             </div>
             <div className="flex flex-col items-stretch gap-3 lg:items-end">
               {expeditedControlOverduePatients.length > 0 && (
-                <div className="inline-flex items-center gap-2 self-start rounded-full border border-rose-200/80 bg-rose-50 px-3 py-1.5 text-xs font-black text-rose-700 shadow-sm animate-pulse lg:self-end">
+                <div className="inline-flex items-center gap-2 self-start rounded-full border border-rose-200/80 bg-rose-50 px-3 py-1.5 text-xs font-bold text-rose-700 shadow-sm animate-pulse lg:self-end">
                   <span className="h-2.5 w-2.5 rounded-full bg-rose-500" />
                   {expeditedControlOverduePatients.length} batas respons kontrol cepat terlewat
                 </div>
@@ -1629,27 +1629,27 @@ export default function ModulPuskesmas({ patients, alerts, resolveAlert, syncLog
               />
               <div className="grid grid-cols-2 lg:grid-cols-6 gap-3">
               <div className="rounded-xl border border-cyan-200/70 bg-cyan-50 p-3 text-cyan-950 shadow-sm lg:col-span-2">
-                <p className="text-[10px] uppercase tracking-wider font-bold text-cyan-700">Pasien aktif</p>
+                <p className="text-xs uppercase tracking-wider font-bold text-cyan-700">Pasien aktif</p>
                 <p className="text-2xl font-black mt-1 text-cyan-950">{patients.length}</p>
               </div>
               <div className="rounded-xl border border-amber-200/80 bg-amber-50 p-3 text-amber-950 shadow-sm lg:col-span-2">
-                <p className="text-[10px] uppercase tracking-wider font-bold text-amber-700">Mendesak</p>
+                <p className="text-xs uppercase tracking-wider font-bold text-amber-700">Mendesak</p>
                 <p className="text-2xl font-black mt-1 text-amber-950">{urgentPatients.length}</p>
               </div>
               <div className="rounded-xl border border-rose-200/80 bg-rose-50 p-3 text-rose-950 shadow-sm lg:col-span-2">
-                <p className="text-[10px] uppercase tracking-wider font-bold text-rose-700">Alert aktif</p>
+                <p className="text-xs uppercase tracking-wider font-bold text-rose-700">Alert aktif</p>
                 <p className="text-2xl font-black mt-1 text-rose-950">{activeAlerts.length}</p>
               </div>
               <div className={`rounded-xl border p-3 shadow-sm lg:col-span-3 ${expeditedControlOverduePatients.length ? 'border-rose-200/80 bg-rose-50 text-rose-950 shadow-lg shadow-rose-950/10' : 'border-amber-200/80 bg-amber-50 text-amber-950'}`}>
                 <div className="flex items-center justify-between gap-3">
-                  <p className={`text-[10px] uppercase tracking-wider font-bold ${expeditedControlOverduePatients.length ? 'text-rose-700' : 'text-amber-700'}`}>Batas respons kontrol cepat</p>
-                  {expeditedControlOverduePatients.length > 0 && <span className="rounded-full bg-white px-2 py-1 text-[10px] font-black text-rose-700 animate-pulse">Overdue</span>}
+                  <p className={`text-xs uppercase tracking-wider font-bold ${expeditedControlOverduePatients.length ? 'text-rose-700' : 'text-amber-700'}`}>Batas respons kontrol cepat</p>
+                  {expeditedControlOverduePatients.length > 0 && <span className="rounded-full bg-white px-2 py-1 text-xs font-bold text-rose-700 animate-pulse">Overdue</span>}
                 </div>
                 <p className="text-2xl font-black mt-1">{expeditedControlQueue.length}</p>
-                <p className="text-[10px] mt-1 font-medium">{expeditedControlOverduePatients.length > 0 ? `${expeditedControlOverduePatients.length} terlewat` : `${expeditedControlDueSoonPatients.length} hampir habis`}</p>
+                <p className="text-xs mt-1 font-medium">{expeditedControlOverduePatients.length > 0 ? `${expeditedControlOverduePatients.length} terlewat` : `${expeditedControlDueSoonPatients.length} hampir habis`}</p>
               </div>
               <div className="rounded-xl border border-emerald-200/80 bg-emerald-50 p-3 text-emerald-950 shadow-sm lg:col-span-3">
-                <p className="text-[10px] uppercase tracking-wider font-bold text-emerald-700">Sync gagal</p>
+                <p className="text-xs uppercase tracking-wider font-bold text-emerald-700">Sync gagal</p>
                 <p className="text-2xl font-black mt-1 text-emerald-950">{syncFailures.length}</p>
               </div>
               </div>
@@ -1674,11 +1674,11 @@ export default function ModulPuskesmas({ patients, alerts, resolveAlert, syncLog
                       <item.icon className="w-4 h-4" />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <p className="font-black text-sm">{item.label}</p>
+                      <p className="font-bold text-sm">{item.label}</p>
                       <p className="text-xs mt-1 text-slate-500">{item.description}</p>
                     </div>
                   </div>
-                  <span className={`mt-0.5 min-w-8 h-8 rounded-full inline-flex items-center justify-center text-xs font-black ${puskesmasSubmenu === item.id ? 'bg-white text-teal-700 border border-teal-100' : 'bg-slate-100 text-slate-600'}`}>
+                  <span className={`mt-0.5 min-w-8 h-8 rounded-full inline-flex items-center justify-center text-xs font-bold ${puskesmasSubmenu === item.id ? 'bg-white text-teal-700 border border-teal-100' : 'bg-slate-100 text-slate-600'}`}>
                     {item.badge}
                   </span>
                 </div>
@@ -1818,14 +1818,14 @@ export default function ModulPuskesmas({ patients, alerts, resolveAlert, syncLog
               <button
                 type="button"
                 onClick={() => setPatientPageTab('followup')}
-                className={`flex-1 flex items-center justify-center gap-2 px-4 py-2.5 text-[11px] font-bold transition-colors border-b-2 ${patientPageTab === 'followup' ? 'border-teal-500 text-teal-700 bg-teal-50' : 'border-transparent text-slate-500 hover:text-slate-700 hover:bg-slate-50'}`}
+                className={`flex-1 flex items-center justify-center gap-2 px-4 py-2.5 text-[13px] font-bold transition-colors border-b-2 ${patientPageTab === 'followup' ? 'border-teal-500 text-teal-700 bg-teal-50' : 'border-transparent text-slate-500 hover:text-slate-700 hover:bg-slate-50'}`}
               >
                 <PhoneOutgoing className="w-3.5 h-3.5" /> Tindak Lanjut Puskesmas
               </button>
               <button
                 type="button"
                 onClick={() => setPatientPageTab('coordination')}
-                className={`flex-1 flex items-center justify-center gap-2 px-4 py-2.5 text-[11px] font-bold transition-colors border-b-2 ${patientPageTab === 'coordination' ? 'border-teal-500 text-teal-700 bg-teal-50' : 'border-transparent text-slate-500 hover:text-slate-700 hover:bg-slate-50'}`}
+                className={`flex-1 flex items-center justify-center gap-2 px-4 py-2.5 text-[13px] font-bold transition-colors border-b-2 ${patientPageTab === 'coordination' ? 'border-teal-500 text-teal-700 bg-teal-50' : 'border-transparent text-slate-500 hover:text-slate-700 hover:bg-slate-50'}`}
               >
                 <Layers className="w-3.5 h-3.5" /> Daftar Pasien & Koordinasi
               </button>
@@ -1863,9 +1863,9 @@ export default function ModulPuskesmas({ patients, alerts, resolveAlert, syncLog
              <div className="bg-slate-50/80 px-4 py-3 border-b border-slate-200 flex flex-col lg:flex-row lg:justify-between lg:items-center gap-2">
                 <div>
                   <h2 className="text-sm font-bold text-slate-800">Daftar Pasien dan Koordinasi</h2>
-                  <p className="text-[10px] text-slate-500 mt-0.5 2xl:hidden">Mode kartu aktif di laptop kecil agar koordinasi tidak terlalu melebar.</p>
+                  <p className="text-xs text-slate-500 mt-0.5 2xl:hidden">Mode kartu aktif di laptop kecil agar koordinasi tidak terlalu melebar.</p>
                 </div>
-              <span className="text-[11px] text-slate-500 font-bold">{filteredPatientsWithPostClosedActivity.length} dari {groupedPatients.length} pasien</span>
+              <span className="text-[13px] text-slate-500 font-bold">{filteredPatientsWithPostClosedActivity.length} dari {groupedPatients.length} pasien</span>
             </div>
 
             <div className="px-4 py-2.5 border-b border-slate-200 bg-white flex flex-wrap gap-1.5">
@@ -1874,7 +1874,7 @@ export default function ModulPuskesmas({ patients, alerts, resolveAlert, syncLog
                   key={`patient-post-closed-filter-${option.value}`}
                   type="button"
                   onClick={() => { setPostClosedActivityFilter(option.value); setPatientPage(1); }}
-                  className={`px-2.5 py-1 rounded-full text-[10px] font-bold border transition-colors ${postClosedActivityFilter === option.value ? 'bg-teal-600 text-white border-teal-600' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}`}
+                  className={`px-2.5 py-1 rounded-full text-xs font-bold border transition-colors ${postClosedActivityFilter === option.value ? 'bg-teal-600 text-white border-teal-600' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}`}
                 >
                   {option.label}
                 </button>
@@ -1905,44 +1905,44 @@ export default function ModulPuskesmas({ patients, alerts, resolveAlert, syncLog
                       <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
                         <div className="min-w-0">
                           <div className="flex flex-wrap items-center gap-2">
-                            <p className="font-black text-slate-900 break-words">{p.name}</p>
-                            <span className={`inline-flex px-2 py-0.5 rounded text-[10px] font-bold tracking-wide uppercase ${
+                            <p className="font-bold text-slate-900 break-words">{p.name}</p>
+                            <span className={`inline-flex px-2 py-0.5 rounded text-xs font-bold tracking-wide uppercase ${
                               p.risk === 'TINGGI'
                                 ? 'bg-red-100 text-red-700 border border-red-200'
                                 : p.risk === 'SEDANG'
                                   ? 'bg-amber-100 text-amber-700 border border-amber-200'
                                   : 'bg-emerald-100 text-emerald-700 border border-emerald-200'
                             }`}>{p.risk}</span>
-                            <span className={`inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold ${workflowStatus.tone}`}>{workflowStatus.label}</span>
+                            <span className={`inline-flex px-2 py-0.5 rounded-full text-xs font-bold ${workflowStatus.tone}`}>{workflowStatus.label}</span>
                           </div>
-                          <p className="text-[11px] text-slate-600 mt-1 break-words">{p.diagnosis}</p>
-                          <p className="text-[10px] text-slate-500 mt-0.5">NIK {p.nik} • {p.gender || '-'} • {p.phone}</p>
+                          <p className="text-[13px] text-slate-600 mt-1 break-words">{p.diagnosis}</p>
+                          <p className="text-xs text-slate-500 mt-0.5">NIK {p.nik} • {p.gender || '-'} • {p.phone}</p>
                         </div>
                         <div className="grid grid-cols-5 gap-1.5 shrink-0">
                           <div className="rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-1.5">
-                            <p className="text-[9px] uppercase tracking-wider font-bold text-slate-500">TD</p>
-                            <p className={`text-[11px] font-black mt-0.5 ${p.sys >= 180 || p.dia >= 110 ? 'text-red-600' : p.sys >= 140 || p.dia >= 90 ? 'text-amber-600' : 'text-slate-900'}`}>{p.sys}/{p.dia}</p>
+                            <p className="text-[11px] uppercase tracking-wider font-bold text-slate-500">TD</p>
+                            <p className={`text-[13px] font-bold mt-0.5 ${p.sys >= 180 || p.dia >= 110 ? 'text-red-600' : p.sys >= 140 || p.dia >= 90 ? 'text-amber-600' : 'text-slate-900'}`}>{p.sys}/{p.dia}</p>
                           </div>
                           <div className="rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-1.5">
-                            <p className="text-[9px] uppercase tracking-wider font-bold text-slate-500">GDS</p>
-                            <p className={`text-[11px] font-black mt-0.5 ${p.gds >= 200 || p.gds < 70 ? 'text-red-600' : 'text-slate-900'}`}>{p.gds}</p>
+                            <p className="text-[11px] uppercase tracking-wider font-bold text-slate-500">GDS</p>
+                            <p className={`text-[13px] font-bold mt-0.5 ${p.gds >= 200 || p.gds < 70 ? 'text-red-600' : 'text-slate-900'}`}>{p.gds}</p>
                           </div>
                           <div className="rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-1.5">
-                            <p className="text-[9px] uppercase tracking-wider font-bold text-slate-500">GDP</p>
-                            <p className={`text-[11px] font-black mt-0.5 ${p.gdp >= 126 ? 'text-amber-600' : 'text-slate-900'}`}>{p.gdp ?? '-'}</p>
+                            <p className="text-[11px] uppercase tracking-wider font-bold text-slate-500">GDP</p>
+                            <p className={`text-[13px] font-bold mt-0.5 ${p.gdp >= 126 ? 'text-amber-600' : 'text-slate-900'}`}>{p.gdp ?? '-'}</p>
                           </div>
                           <div className="rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-1.5">
-                            <p className="text-[9px] uppercase tracking-wider font-bold text-slate-500">Kolest</p>
-                            <p className={`text-[11px] font-black mt-0.5 ${p.cholesterol >= 240 ? 'text-rose-600' : p.cholesterol >= 200 ? 'text-amber-600' : 'text-slate-900'}`}>{p.cholesterol ?? '-'}</p>
+                            <p className="text-[11px] uppercase tracking-wider font-bold text-slate-500">Kolest</p>
+                            <p className={`text-[13px] font-bold mt-0.5 ${p.cholesterol >= 240 ? 'text-rose-600' : p.cholesterol >= 200 ? 'text-amber-600' : 'text-slate-900'}`}>{p.cholesterol ?? '-'}</p>
                           </div>
                           <div className="rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-1.5">
-                            <p className="text-[9px] uppercase tracking-wider font-bold text-slate-500">Alert</p>
-                            <p className="text-[11px] font-black mt-0.5 text-slate-900">{patientOpenAlerts.length}</p>
+                            <p className="text-[11px] uppercase tracking-wider font-bold text-slate-500">Alert</p>
+                            <p className="text-[13px] font-bold mt-0.5 text-slate-900">{patientOpenAlerts.length}</p>
                           </div>
                         </div>
                       </div>
 
-                      <div className="grid sm:grid-cols-2 gap-2 text-[11px]">
+                      <div className="grid sm:grid-cols-2 gap-2 text-[13px]">
                         <div className="rounded-xl border border-slate-200 bg-slate-50 p-2.5">
                           <p className="text-slate-500">Kontrol berikutnya</p>
                           <p className="font-bold text-slate-800 mt-0.5">{p.appointmentDate || '-'} {p.appointmentTime || ''}</p>
@@ -1960,55 +1960,55 @@ export default function ModulPuskesmas({ patients, alerts, resolveAlert, syncLog
                       <div className="rounded-xl border border-slate-200 bg-slate-50/80 p-2.5">
                         <div className="flex items-center justify-between gap-2">
                           <div>
-                            <p className="text-[10px] uppercase tracking-wider font-bold text-slate-700">Tren Vital Sign</p>
-                            <p className="text-[9px] text-slate-500 mt-0.5">Chart line 5 data terakhir agar petugas tidak perlu buka detail.</p>
+                            <p className="text-xs uppercase tracking-wider font-bold text-slate-700">Tren Vital Sign</p>
+                            <p className="text-[11px] text-slate-500 mt-0.5">Chart line 5 data terakhir agar petugas tidak perlu buka detail.</p>
                           </div>
-                          <span className="rounded-full border border-slate-200 bg-white px-2 py-1 text-[10px] font-bold text-slate-700">5 Data Terakhir</span>
+                          <span className="rounded-full border border-slate-200 bg-white px-2 py-1 text-xs font-bold text-slate-700">5 Data Terakhir</span>
                         </div>
                         <div className="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-3">
                           <div className="rounded-xl border border-rose-200 bg-rose-50/90 p-3 shadow-sm shadow-rose-100/70">
-                            <p className="text-[10px] uppercase font-bold text-rose-700">Sistolik</p>
-                            <p className={`text-lg font-black mt-1 ${p.sys >= 140 ? 'text-red-600' : 'text-slate-800'}`}>{p.sys} <span className="text-[10px] font-medium text-slate-400">mmHg</span></p>
+                            <p className="text-xs uppercase font-bold text-rose-700">Sistolik</p>
+                            <p className={`text-lg font-bold mt-1 ${p.sys >= 140 ? 'text-red-600' : 'text-slate-800'}`}>{p.sys} <span className="text-xs font-medium text-slate-400">mmHg</span></p>
                             <div className="mt-2">
                               <Sparkline data={p.vitalHistory?.slice(-5).map((v) => v.sys)} color={p.sys >= 140 ? '#dc2626' : '#0d9488'} width={140} height={30} threshold={140} />
                             </div>
-                            <p className="text-[10px] text-rose-700/80 mt-1">Target: &lt;140</p>
+                            <p className="text-xs text-rose-700/80 mt-1">Target: &lt;140</p>
                           </div>
                           <div className="rounded-xl border border-amber-200 bg-amber-50/90 p-3 shadow-sm shadow-amber-100/70">
-                            <p className="text-[10px] uppercase font-bold text-amber-700">Diastolik</p>
-                            <p className={`text-lg font-black mt-1 ${p.dia >= 90 ? 'text-red-600' : 'text-slate-800'}`}>{p.dia} <span className="text-[10px] font-medium text-slate-400">mmHg</span></p>
+                            <p className="text-xs uppercase font-bold text-amber-700">Diastolik</p>
+                            <p className={`text-lg font-bold mt-1 ${p.dia >= 90 ? 'text-red-600' : 'text-slate-800'}`}>{p.dia} <span className="text-xs font-medium text-slate-400">mmHg</span></p>
                             <div className="mt-2">
                               <Sparkline data={p.vitalHistory?.slice(-5).map((v) => v.dia)} color={p.dia >= 90 ? '#dc2626' : '#0d9488'} width={140} height={30} threshold={90} />
                             </div>
-                            <p className="text-[10px] text-amber-700/80 mt-1">Target: &lt;90</p>
+                            <p className="text-xs text-amber-700/80 mt-1">Target: &lt;90</p>
                           </div>
                           <div className="rounded-xl border border-blue-200 bg-blue-50/90 p-3 shadow-sm shadow-blue-100/70">
-                            <p className="text-[10px] uppercase font-bold text-blue-700">GDS</p>
-                            <p className={`text-lg font-black mt-1 ${p.gds >= 200 ? 'text-red-600' : p.gds < 70 ? 'text-orange-600' : 'text-slate-800'}`}>{p.gds} <span className="text-[10px] font-medium text-slate-400">mg/dL</span></p>
+                            <p className="text-xs uppercase font-bold text-blue-700">GDS</p>
+                            <p className={`text-lg font-bold mt-1 ${p.gds >= 200 ? 'text-red-600' : p.gds < 70 ? 'text-orange-600' : 'text-slate-800'}`}>{p.gds} <span className="text-xs font-medium text-slate-400">mg/dL</span></p>
                             <div className="mt-2">
                               <Sparkline data={p.vitalHistory?.slice(-5).map((v) => v.gds)} color={p.gds >= 200 ? '#dc2626' : '#2563eb'} width={140} height={30} threshold={200} />
                             </div>
-                            <p className="text-[10px] text-blue-700/80 mt-1">Target: 70-200</p>
+                            <p className="text-xs text-blue-700/80 mt-1">Target: 70-200</p>
                           </div>
                         </div>
                       </div>
 
                       <div className="flex flex-wrap gap-2">
-                        <span className={`inline-flex px-2 py-1 rounded-full text-[10px] font-bold ${followUpStatus.tone}`}>{followUpStatus.label}</span>
-                        <span className="inline-flex px-2 py-1 rounded-full text-[10px] font-bold bg-sky-100 text-sky-700">LACE {p.laceScore ?? '-'}</span>
+                        <span className={`inline-flex px-2 py-1 rounded-full text-xs font-bold ${followUpStatus.tone}`}>{followUpStatus.label}</span>
+                        <span className="inline-flex px-2 py-1 rounded-full text-xs font-bold bg-sky-100 text-sky-700">LACE {p.laceScore ?? '-'}</span>
                         {referralBadgeMeta && (
-                          <span className={`inline-flex px-2 py-1 rounded-full text-[10px] font-bold ${referralBadgeMeta.tone}`}>
+                          <span className={`inline-flex px-2 py-1 rounded-full text-xs font-bold ${referralBadgeMeta.tone}`}>
                             {referralBadgeMeta.shortLabel}{latestReferral?.destination?.hospitalName ? ` • ${latestReferral.destination.hospitalName}` : ''}
                           </span>
                         )}
-                        {expeditedControlSlaMeta && <span className={`inline-flex px-2 py-1 rounded-full text-[10px] font-bold ${expeditedControlSlaMeta.tone}`}>{expeditedControlSlaMeta.label}</span>}
-                        {puskesmasMedicationCount > 0 && <span className="inline-flex px-2 py-1 rounded-full text-[10px] font-bold bg-teal-100 text-teal-700">{puskesmasMedicationCount} obat Puskesmas</span>}
-                        {patientOpenAlerts.length > 0 && <span className="inline-flex px-2 py-1 rounded-full text-[10px] font-bold bg-red-100 text-red-700">{patientOpenAlerts.length} alert aktif</span>}
-                        {postClosedActivityMeta.value !== 'NONE' && <span className={`inline-flex px-2 py-1 rounded-full text-[10px] font-bold ${postClosedActivityMeta.tone}`}>{postClosedActivityMeta.label}</span>}
+                        {expeditedControlSlaMeta && <span className={`inline-flex px-2 py-1 rounded-full text-xs font-bold ${expeditedControlSlaMeta.tone}`}>{expeditedControlSlaMeta.label}</span>}
+                        {puskesmasMedicationCount > 0 && <span className="inline-flex px-2 py-1 rounded-full text-xs font-bold bg-teal-100 text-teal-700">{puskesmasMedicationCount} obat Puskesmas</span>}
+                        {patientOpenAlerts.length > 0 && <span className="inline-flex px-2 py-1 rounded-full text-xs font-bold bg-red-100 text-red-700">{patientOpenAlerts.length} alert aktif</span>}
+                        {postClosedActivityMeta.value !== 'NONE' && <span className={`inline-flex px-2 py-1 rounded-full text-xs font-bold ${postClosedActivityMeta.tone}`}>{postClosedActivityMeta.label}</span>}
                       </div>
 
                       {postClosedActivityMeta.value !== 'NONE' ? (
-                        <div className={`rounded-xl px-3 py-2 text-[11px] ${postClosedActivityMeta.value === 'REOPENED' ? 'border border-rose-200 bg-rose-100 text-rose-900 shadow-sm shadow-rose-100/80' : postClosedActivityMeta.value === 'MANUAL_REVIEW' ? 'border border-amber-200 bg-amber-100 text-amber-900 shadow-sm shadow-amber-100/80' : 'border border-dashed border-slate-200 bg-slate-50 text-slate-600'}`}>
+                        <div className={`rounded-xl px-3 py-2 text-[13px] ${postClosedActivityMeta.value === 'REOPENED' ? 'border border-rose-200 bg-rose-100 text-rose-900 shadow-sm shadow-rose-100/80' : postClosedActivityMeta.value === 'MANUAL_REVIEW' ? 'border border-amber-200 bg-amber-100 text-amber-900 shadow-sm shadow-amber-100/80' : 'border border-dashed border-slate-200 bg-slate-50 text-slate-600'}`}>
                           {postClosedActivityMeta.helper}
                         </div>
                       ) : null}
@@ -2016,20 +2016,20 @@ export default function ModulPuskesmas({ patients, alerts, resolveAlert, syncLog
                       <div className="flex flex-wrap gap-1.5">
                         <button
                           onClick={() => setSelectedPatient(p)}
-                          className="px-2.5 py-1.5 text-[11px] font-bold text-teal-700 bg-teal-50 hover:bg-teal-100 rounded-lg border border-teal-200 transition-colors inline-flex items-center gap-1"
+                          className="px-2.5 py-1.5 text-[13px] font-bold text-teal-700 bg-teal-50 hover:bg-teal-100 rounded-lg border border-teal-200 transition-colors inline-flex items-center gap-1"
                         >
                           <Eye className="w-3 h-3" /> Detail
                         </button>
                         <button
                           onClick={() => focusOutreachForm(p.id)}
-                          className="px-2.5 py-1.5 text-[11px] font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 rounded-lg border border-indigo-200 transition-colors inline-flex items-center gap-1"
+                          className="px-2.5 py-1.5 text-[13px] font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 rounded-lg border border-indigo-200 transition-colors inline-flex items-center gap-1"
                         >
                           <PhoneOutgoing className="w-3 h-3" /> Buka Form
                         </button>
                         {patientOpenAlerts[0] && (
                           <button
                             onClick={() => resolveAlert(patientOpenAlerts[0].id)}
-                            className="px-2.5 py-1.5 text-[11px] font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 rounded-lg border border-emerald-200 transition-colors inline-flex items-center gap-1"
+                            className="px-2.5 py-1.5 text-[13px] font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 rounded-lg border border-emerald-200 transition-colors inline-flex items-center gap-1"
                           >
                             <CheckSquare className="w-3 h-3" /> Tutup Alert
                           </button>
@@ -2040,15 +2040,15 @@ export default function ModulPuskesmas({ patients, alerts, resolveAlert, syncLog
                     <details className="group border-t border-slate-200 bg-slate-100/90">
                       <summary className="list-none cursor-pointer px-3 sm:px-4 py-2.5 flex items-center justify-between gap-3 bg-slate-100/95 hover:bg-slate-100 transition-colors">
                         <div>
-                          <p className="text-[11px] font-bold uppercase tracking-wider text-slate-700">Koordinasi Ringkas</p>
-                          <p className="text-[10px] text-slate-600 mt-0.5">Status, catatan, dan isu serah terima pasien.</p>
+                          <p className="text-[13px] font-bold uppercase tracking-wider text-slate-700">Koordinasi Ringkas</p>
+                          <p className="text-xs text-slate-600 mt-0.5">Status, catatan, dan isu serah terima pasien.</p>
                         </div>
                         <span className="inline-flex h-6 w-6 items-center justify-center rounded-full border border-slate-300 bg-white text-slate-600 shadow-sm transition group-open:border-teal-300 group-open:bg-teal-50 group-open:text-teal-700">
                           <ChevronDown className="w-3 h-3 transition-transform group-open:rotate-180" />
                         </span>
                       </summary>
                       <div className="px-3 sm:px-4 pb-3 space-y-2.5 border-t border-slate-200">
-                        <div className="pt-3 grid sm:grid-cols-2 gap-2 text-[11px]">
+                        <div className="pt-3 grid sm:grid-cols-2 gap-2 text-[13px]">
                           <div className="rounded-xl border border-slate-200 bg-white p-2.5">
                             <p className="text-slate-500">Checklist transisi</p>
                             <p className="font-bold text-slate-800 mt-0.5">{p.dischargeChecklist?.length || 0}/{p.educationChecklist?.length || 0}</p>
@@ -2067,7 +2067,7 @@ export default function ModulPuskesmas({ patients, alerts, resolveAlert, syncLog
                         </div>
 
                         <div>
-                          <label className="block text-[10px] uppercase tracking-wider font-bold text-slate-700 mb-1">Status koordinasi</label>
+                          <label className="block text-xs uppercase tracking-wider font-bold text-slate-700 mb-1">Status koordinasi</label>
                           <div className="relative">
                             <select value={p.workflowStatus || workflowStatus.value} onChange={(event) => handlePuskesmasWorkflowStatusChange(p, event.target.value)} className={`${coordinationFieldClassName} ${getWorkflowStatusFieldTone(p.workflowStatus || workflowStatus.value)} appearance-none pr-10`} disabled={saveState.saving}>
                               {puskesmasWorkflowStatusOptions.map((option) => (
@@ -2083,7 +2083,7 @@ export default function ModulPuskesmas({ patients, alerts, resolveAlert, syncLog
                         {renderKaderAssignmentControl(p, saveState)}
 
                         <div>
-                          <label className="block text-[10px] uppercase tracking-wider font-bold text-slate-700 mb-1">Catatan singkat</label>
+                          <label className="block text-xs uppercase tracking-wider font-bold text-slate-700 mb-1">Catatan singkat</label>
                           <textarea
                             defaultValue={p.workflowNote || workflowStatus.note}
                             onBlur={(event) => handlePuskesmasWorkflowNoteChange(p, event.target.value)}
@@ -2092,7 +2092,7 @@ export default function ModulPuskesmas({ patients, alerts, resolveAlert, syncLog
                           />
                         </div>
 
-                        <p className={`text-[11px] ${saveState.message.toLowerCase().includes('gagal') ? 'text-red-600' : 'text-slate-500'}`}>
+                        <p className={`text-[13px] ${saveState.message.toLowerCase().includes('gagal') ? 'text-red-600' : 'text-slate-500'}`}>
                           {saveState.saving ? 'Menyimpan koordinasi...' : saveState.message || 'Perubahan status dan catatan koordinasi bisa diperbarui di sini.'}
                         </p>
                       </div>
@@ -2103,7 +2103,7 @@ export default function ModulPuskesmas({ patients, alerts, resolveAlert, syncLog
             </div>
 
             <div className="hidden 2xl:block overflow-x-auto">
-              <table className="w-full text-left text-[11px] text-slate-600">
+              <table className="w-full text-left text-[13px] text-slate-600">
                 <thead className="bg-slate-100/50 text-slate-700 border-b border-slate-200">
                   <tr>
                     <th className="p-3 font-semibold whitespace-nowrap">Pasien & NIK</th>
@@ -2151,17 +2151,17 @@ export default function ModulPuskesmas({ patients, alerts, resolveAlert, syncLog
                           <p className="text-xs text-slate-500 mt-0.5">NIK: {p.nik}</p>
                           <p className="text-xs text-slate-500 mt-0.5">{p.phone}</p>
                           <p className="text-xs text-slate-500 mt-1">Pendamping: <span className="font-medium text-slate-700">{p.caregiverName || '-'}</span></p>
-                          <span className={`inline-flex mt-2 px-2 py-0.5 rounded-full text-[10px] font-bold ${followUpStatus.tone}`}>{followUpStatus.label}</span>
-                          {referralBadgeMeta && <span className={`inline-flex mt-2 ml-2 px-2 py-0.5 rounded-full text-[10px] font-bold ${referralBadgeMeta.tone}`}>{referralBadgeMeta.shortLabel}</span>}
-                          {expeditedControlSlaMeta && <span className={`inline-flex mt-2 ml-2 px-2 py-0.5 rounded-full text-[10px] font-bold ${expeditedControlSlaMeta.tone}`}>{expeditedControlSlaMeta.label}</span>}
-                          {puskesmasMedicationCount > 0 && <span className="inline-flex mt-2 ml-2 px-2 py-0.5 rounded-full text-[10px] font-bold bg-teal-100 text-teal-700">{puskesmasMedicationCount} obat Puskesmas</span>}
-                          {postClosedActivityMeta.value !== 'NONE' && <span className={`inline-flex mt-2 ml-2 px-2 py-0.5 rounded-full text-[10px] font-bold ${postClosedActivityMeta.tone}`}>{postClosedActivityMeta.label}</span>}
-                          {latestReferral?.destination?.hospitalName && <p className="mt-2 text-[11px] text-slate-500">Rujukan terakhir: <span className="font-semibold text-slate-700">{latestReferral.destination.hospitalName}</span></p>}
-                          {postClosedActivityMeta.value !== 'NONE' && <p className="mt-2 text-[11px] text-slate-500">{postClosedActivityMeta.helper}</p>}
+                          <span className={`inline-flex mt-2 px-2 py-0.5 rounded-full text-xs font-bold ${followUpStatus.tone}`}>{followUpStatus.label}</span>
+                          {referralBadgeMeta && <span className={`inline-flex mt-2 ml-2 px-2 py-0.5 rounded-full text-xs font-bold ${referralBadgeMeta.tone}`}>{referralBadgeMeta.shortLabel}</span>}
+                          {expeditedControlSlaMeta && <span className={`inline-flex mt-2 ml-2 px-2 py-0.5 rounded-full text-xs font-bold ${expeditedControlSlaMeta.tone}`}>{expeditedControlSlaMeta.label}</span>}
+                          {puskesmasMedicationCount > 0 && <span className="inline-flex mt-2 ml-2 px-2 py-0.5 rounded-full text-xs font-bold bg-teal-100 text-teal-700">{puskesmasMedicationCount} obat Puskesmas</span>}
+                          {postClosedActivityMeta.value !== 'NONE' && <span className={`inline-flex mt-2 ml-2 px-2 py-0.5 rounded-full text-xs font-bold ${postClosedActivityMeta.tone}`}>{postClosedActivityMeta.label}</span>}
+                          {latestReferral?.destination?.hospitalName && <p className="mt-2 text-[13px] text-slate-500">Rujukan terakhir: <span className="font-semibold text-slate-700">{latestReferral.destination.hospitalName}</span></p>}
+                          {postClosedActivityMeta.value !== 'NONE' && <p className="mt-2 text-[13px] text-slate-500">{postClosedActivityMeta.helper}</p>}
                         </td>
                         <td className="p-3 align-top">
                           <p className="font-medium text-slate-800 mb-1">{p.diagnosis}</p>
-                          <span className={`inline-flex px-2 py-0.5 rounded text-[10px] font-bold tracking-wide uppercase ${
+                          <span className={`inline-flex px-2 py-0.5 rounded text-xs font-bold tracking-wide uppercase ${
                             p.risk === 'TINGGI'
                               ? 'bg-red-100 text-red-700 border border-red-200'
                               : p.risk === 'SEDANG'
@@ -2177,21 +2177,21 @@ export default function ModulPuskesmas({ patients, alerts, resolveAlert, syncLog
                           <div className="grid gap-3 min-w-[170px]">
                             <div className="rounded-xl border border-rose-200 bg-rose-50/80 p-2.5">
                               <div className="flex items-center gap-2 mb-0.5">
-                                <span className="text-[10px] text-rose-700 font-bold w-14">Sistolik</span>
+                                <span className="text-xs text-rose-700 font-bold w-14">Sistolik</span>
                                 <span className={`font-bold text-xs ${p.sys >= 140 ? 'text-red-600' : 'text-slate-800'}`}>{p.sys}</span>
                               </div>
                               <Sparkline data={p.vitalHistory?.slice(-5).map(v => v.sys)} color={p.sys >= 140 ? '#dc2626' : '#0d9488'} width={120} height={24} threshold={140} />
                             </div>
                             <div className="rounded-xl border border-amber-200 bg-amber-50/80 p-2.5">
                               <div className="flex items-center gap-2 mb-0.5">
-                                <span className="text-[10px] text-amber-700 font-bold w-14">Diastolik</span>
+                                <span className="text-xs text-amber-700 font-bold w-14">Diastolik</span>
                                 <span className={`font-bold text-xs ${p.dia >= 90 ? 'text-red-600' : 'text-slate-800'}`}>{p.dia}</span>
                               </div>
                               <Sparkline data={p.vitalHistory?.slice(-5).map(v => v.dia)} color={p.dia >= 90 ? '#dc2626' : '#0d9488'} width={120} height={24} threshold={90} />
                             </div>
                             <div className="rounded-xl border border-blue-200 bg-blue-50/80 p-2.5">
                               <div className="flex items-center gap-2 mb-0.5">
-                                <span className="text-[10px] text-blue-700 font-bold w-14">GDS</span>
+                                <span className="text-xs text-blue-700 font-bold w-14">GDS</span>
                                 <span className={`font-bold text-xs ${p.gds >= 200 || p.gds < 70 ? 'text-red-600' : 'text-slate-800'}`}>{p.gds}</span>
                               </div>
                               <Sparkline data={p.vitalHistory?.slice(-5).map(v => v.gds)} color={p.gds >= 200 ? '#dc2626' : '#2563eb'} width={120} height={24} threshold={200} />
@@ -2210,7 +2210,7 @@ export default function ModulPuskesmas({ patients, alerts, resolveAlert, syncLog
                               <p className="text-emerald-600 font-medium">Serah terima dasar sudah lengkap</p>
                             )}
                             <div>
-                              <label className="block text-[10px] uppercase tracking-wider font-bold text-slate-700 mb-1">Status koordinasi</label>
+                              <label className="block text-xs uppercase tracking-wider font-bold text-slate-700 mb-1">Status koordinasi</label>
                               <div className="relative">
                                 <select value={p.workflowStatus || workflowStatus.value} onChange={(event) => handlePuskesmasWorkflowStatusChange(p, event.target.value)} className={`${coordinationFieldClassName} ${getWorkflowStatusFieldTone(p.workflowStatus || workflowStatus.value)} appearance-none pr-10`} disabled={saveState.saving}>
                                   {puskesmasWorkflowStatusOptions.map((option) => (
@@ -2224,7 +2224,7 @@ export default function ModulPuskesmas({ patients, alerts, resolveAlert, syncLog
                             </div>
                             {renderKaderAssignmentControl(p, saveState, true)}
                             <div>
-                              <label className="block text-[10px] uppercase tracking-wider font-bold text-slate-700 mb-1">Catatan singkat</label>
+                              <label className="block text-xs uppercase tracking-wider font-bold text-slate-700 mb-1">Catatan singkat</label>
                               <textarea
                                 defaultValue={p.workflowNote || workflowStatus.note}
                                 onBlur={(event) => handlePuskesmasWorkflowNoteChange(p, event.target.value)}
@@ -2232,18 +2232,18 @@ export default function ModulPuskesmas({ patients, alerts, resolveAlert, syncLog
                                 placeholder="Catatan follow-up atau kendala koordinasi"
                               />
                             </div>
-                            <p className={`text-[11px] ${saveState.message.toLowerCase().includes('gagal') ? 'text-red-600' : 'text-slate-500'}`}>
+                            <p className={`text-[13px] ${saveState.message.toLowerCase().includes('gagal') ? 'text-red-600' : 'text-slate-500'}`}>
                               {saveState.saving ? 'Menyimpan koordinasi...' : saveState.message || 'Status dan catatan koordinasi bisa diperbarui langsung di sini.'}
                             </p>
                           </div>
                         </td>
-                        <td className="p-3 align-top text-[11px] text-slate-500">
+                        <td className="p-3 align-top text-[13px] text-slate-500">
                           <p>{p.lastUpdate}</p>
                           <p className="mt-1 font-medium text-blue-600">Kontrol: {p.appointmentDate || '-'}</p>
                           <p className="mt-1 text-slate-500">
                             {appointmentDelta === null ? 'Jadwal belum ada' : appointmentDelta < 0 ? `${Math.abs(appointmentDelta)} hari terlewat` : `${appointmentDelta} hari lagi`}
                           </p>
-                          <span className={`inline-flex mt-2 px-2 py-0.5 rounded-full text-[10px] font-bold ${workflowStatus.tone}`}>{workflowStatus.label}</span>
+                          <span className={`inline-flex mt-2 px-2 py-0.5 rounded-full text-xs font-bold ${workflowStatus.tone}`}>{workflowStatus.label}</span>
                         </td>
                         <td className="p-3 align-top text-center">
                           <div className="flex flex-col gap-2 items-center">
@@ -2277,11 +2277,11 @@ export default function ModulPuskesmas({ patients, alerts, resolveAlert, syncLog
             </div>
             {groupedFilteredPatients.length > 0 && (
               <div className="border-t border-slate-200 bg-slate-50 px-4 py-3 flex flex-col gap-2 lg:flex-row lg:items-center lg:justify-between">
-                <p className="text-[11px] text-slate-500">
+                <p className="text-[13px] text-slate-500">
                   Menampilkan {filteredPatientsWithPostClosedActivity.length === 0 ? 0 : ((patientPage - 1) * patientPageSize) + 1}-{Math.min(patientPage * patientPageSize, filteredPatientsWithPostClosedActivity.length)} dari {filteredPatientsWithPostClosedActivity.length} pasien.
                 </p>
                 <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-3">
-                  <label className="flex items-center gap-2 text-[11px] text-slate-500">
+                  <label className="flex items-center gap-2 text-[13px] text-slate-500">
                     <span>Item per halaman</span>
                     <select
                       value={patientPageSize}
@@ -2289,7 +2289,7 @@ export default function ModulPuskesmas({ patients, alerts, resolveAlert, syncLog
                         setPatientPageSize(Number(event.target.value));
                         setPatientPage(1);
                       }}
-                      className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-[11px] font-medium text-slate-700 outline-none focus:border-teal-500"
+                      className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-[13px] font-medium text-slate-700 outline-none focus:border-teal-500"
                     >
                       {PAGE_SIZE_OPTIONS.map((option) => (
                         <option key={`patient-page-size-${option}`} value={option}>{option}</option>
@@ -2303,7 +2303,7 @@ export default function ModulPuskesmas({ patients, alerts, resolveAlert, syncLog
                       type="button"
                       onClick={() => setPatientPage((page) => Math.max(1, page - 1))}
                       disabled={patientPage === 1}
-                      className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-[11px] font-bold text-slate-700 transition-colors hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50"
+                      className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-[13px] font-bold text-slate-700 transition-colors hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50"
                     >
                       Sebelumnya
                     </button>
@@ -2312,7 +2312,7 @@ export default function ModulPuskesmas({ patients, alerts, resolveAlert, syncLog
                         key={`patient-page-${page}`}
                         type="button"
                         onClick={() => setPatientPage(page)}
-                        className={`min-w-8 rounded-lg px-2.5 py-1.5 text-[11px] font-bold transition-colors ${patientPage === page ? 'bg-teal-600 text-white' : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-100'}`}
+                        className={`min-w-8 rounded-lg px-2.5 py-1.5 text-[13px] font-bold transition-colors ${patientPage === page ? 'bg-teal-600 text-white' : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-100'}`}
                       >
                         {page}
                       </button>
@@ -2321,7 +2321,7 @@ export default function ModulPuskesmas({ patients, alerts, resolveAlert, syncLog
                       type="button"
                       onClick={() => setPatientPage((page) => Math.min(patientTotalPages, page + 1))}
                       disabled={patientPage === patientTotalPages}
-                      className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-[11px] font-bold text-slate-700 transition-colors hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50"
+                      className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-[13px] font-bold text-slate-700 transition-colors hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50"
                     >
                       Berikutnya
                     </button>
@@ -2342,7 +2342,7 @@ export default function ModulPuskesmas({ patients, alerts, resolveAlert, syncLog
               <h2 className="font-bold text-slate-800 flex items-center gap-2">
                 <RefreshCw className="w-4 h-4 text-purple-500" /> Log Sinkronisasi Data (Terbaru)
               </h2>
-              <span className="text-[10px] bg-purple-100 text-purple-700 px-2 py-0.5 rounded-full font-bold">{syncLog.length} entries</span>
+              <span className="text-xs bg-purple-100 text-purple-700 px-2 py-0.5 rounded-full font-bold">{syncLog.length} entries</span>
             </div>
             <div className="divide-y divide-slate-100 max-h-[200px] overflow-y-auto">
               {syncLog.slice(0, 8).map(entry => (
@@ -2354,11 +2354,11 @@ export default function ModulPuskesmas({ patients, alerts, resolveAlert, syncLog
                     <ArrowRight className="w-3 h-3 text-slate-400" />
                     <span className="text-xs font-bold text-slate-600 bg-slate-100 px-1.5 py-0.5 rounded">{entry.to}</span>
                   </div>
-                  <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded uppercase ${
+                  <span className={`text-xs font-bold px-1.5 py-0.5 rounded uppercase ${
                     entry.type === 'ALERT' ? 'bg-red-100 text-red-700' : entry.type === 'DISCHARGE' ? 'bg-blue-100 text-blue-700' : 'bg-green-100 text-green-700'
                   }`}>{entry.type}</span>
                   <span className="text-xs text-slate-600 truncate flex-1">{entry.patient}: {entry.detail}</span>
-                  <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${entry.status === 'FAILED' ? 'bg-red-100 text-red-700' : 'bg-slate-100 text-slate-600'}`}>{entry.status || 'DONE'}</span>
+                  <span className={`text-xs font-bold px-2 py-0.5 rounded-full ${entry.status === 'FAILED' ? 'bg-red-100 text-red-700' : 'bg-slate-100 text-slate-600'}`}>{entry.status || 'DONE'}</span>
                 </div>
               ))}
             </div>
@@ -2368,11 +2368,11 @@ export default function ModulPuskesmas({ patients, alerts, resolveAlert, syncLog
               <p className="text-xs uppercase tracking-wider font-bold text-slate-500 mb-3">Status Integrasi</p>
               <div className="grid grid-cols-2 gap-3">
                 <div className="rounded-xl bg-emerald-50 border border-emerald-100 p-4">
-                  <p className="text-[10px] uppercase tracking-wider font-bold text-emerald-600">Sukses</p>
+                  <p className="text-xs uppercase tracking-wider font-bold text-emerald-600">Sukses</p>
                   <p className="text-3xl font-black text-emerald-700 mt-1">{syncSuccessCount}</p>
                 </div>
                 <div className="rounded-xl bg-red-50 border border-red-100 p-4">
-                  <p className="text-[10px] uppercase tracking-wider font-bold text-red-600">Gagal</p>
+                  <p className="text-xs uppercase tracking-wider font-bold text-red-600">Gagal</p>
                   <p className="text-3xl font-black text-red-700 mt-1">{syncFailures.length}</p>
                 </div>
               </div>
@@ -2418,37 +2418,37 @@ export default function ModulPuskesmas({ patients, alerts, resolveAlert, syncLog
                   <h2 className="text-sm font-bold text-slate-800 flex items-center gap-2">
                     <Layers className="w-4 h-4 text-teal-500" /> Koordinasi Kasus Puskesmas
                   </h2>
-                  <p className="text-[10px] text-slate-500 mt-0.5">Kelola status manual dan catatan kerja untuk setiap pasien transisi.</p>
+                  <p className="text-xs text-slate-500 mt-0.5">Kelola status manual dan catatan kerja untuk setiap pasien transisi.</p>
                 </div>
-                <span className="text-[10px] bg-teal-100 text-teal-700 px-2 py-1 rounded-full font-bold">{filteredCoordinationPatientsWithPostClosedActivity.length} pasien</span>
+                <span className="text-xs bg-teal-100 text-teal-700 px-2 py-1 rounded-full font-bold">{filteredCoordinationPatientsWithPostClosedActivity.length} pasien</span>
               </div>
 
               <div className="px-4 py-3 bg-white">
                 <div className="flex flex-wrap gap-1.5 mb-2">
-                  <button type="button" onClick={() => setCoordinationStatusFilter('ALL')} className={`px-2.5 py-1 rounded-full text-[10px] font-bold border transition-colors ${coordinationStatusFilter === 'ALL' ? 'bg-teal-600 text-white border-teal-600' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}`}>
+                  <button type="button" onClick={() => setCoordinationStatusFilter('ALL')} className={`px-2.5 py-1 rounded-full text-xs font-bold border transition-colors ${coordinationStatusFilter === 'ALL' ? 'bg-teal-600 text-white border-teal-600' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}`}>
                     Semua status
                   </button>
                   {puskesmasWorkflowStatusOptions.map((option) => (
-                    <button key={option.value} type="button" onClick={() => setCoordinationStatusFilter(option.value)} className={`px-2.5 py-1 rounded-full text-[10px] font-bold border transition-colors ${coordinationStatusFilter === option.value ? 'bg-teal-600 text-white border-teal-600' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}`}>
+                    <button key={option.value} type="button" onClick={() => setCoordinationStatusFilter(option.value)} className={`px-2.5 py-1 rounded-full text-xs font-bold border transition-colors ${coordinationStatusFilter === option.value ? 'bg-teal-600 text-white border-teal-600' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}`}>
                       {option.label}
                     </button>
                   ))}
                 </div>
                 <div className="flex flex-wrap gap-1.5 mb-2">
                   {postClosedActivityFilterOptions.map((option) => (
-                    <button key={`coordination-post-closed-filter-${option.value}`} type="button" onClick={() => setPostClosedActivityFilter(option.value)} className={`px-2.5 py-1 rounded-full text-[10px] font-bold border transition-colors ${postClosedActivityFilter === option.value ? 'bg-violet-600 text-white border-violet-600' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}`}>
+                    <button key={`coordination-post-closed-filter-${option.value}`} type="button" onClick={() => setPostClosedActivityFilter(option.value)} className={`px-2.5 py-1 rounded-full text-xs font-bold border transition-colors ${postClosedActivityFilter === option.value ? 'bg-violet-600 text-white border-violet-600' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}`}>
                       {option.label} <span className="ml-1 opacity-80">{postClosedActivityFilterCounts[option.value] || 0}</span>
                     </button>
                   ))}
                 </div>
                 <div className="grid sm:grid-cols-2 gap-2 mt-3">
                   <div>
-                    <label className="block text-[9px] uppercase tracking-wider font-bold text-slate-500 mb-1">Kontrol Dari Tanggal</label>
-                    <input type="date" value={coordinationStartDate} onChange={(event) => setCoordinationStartDate(event.target.value)} className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-[11px] outline-none focus:border-teal-500 focus:bg-white" />
+                    <label className="block text-[11px] uppercase tracking-wider font-bold text-slate-500 mb-1">Kontrol Dari Tanggal</label>
+                    <input type="date" value={coordinationStartDate} onChange={(event) => setCoordinationStartDate(event.target.value)} className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-[13px] outline-none focus:border-teal-500 focus:bg-white" />
                   </div>
                   <div>
-                    <label className="block text-[9px] uppercase tracking-wider font-bold text-slate-500 mb-1">Kontrol Sampai Tanggal</label>
-                    <input type="date" value={coordinationEndDate} onChange={(event) => setCoordinationEndDate(event.target.value)} className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-[11px] outline-none focus:border-teal-500 focus:bg-white" />
+                    <label className="block text-[11px] uppercase tracking-wider font-bold text-slate-500 mb-1">Kontrol Sampai Tanggal</label>
+                    <input type="date" value={coordinationEndDate} onChange={(event) => setCoordinationEndDate(event.target.value)} className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-[13px] outline-none focus:border-teal-500 focus:bg-white" />
                   </div>
                 </div>
               </div>
@@ -2464,23 +2464,23 @@ export default function ModulPuskesmas({ patients, alerts, resolveAlert, syncLog
                   <div key={`coordination-${patient.id}`} className="px-4 py-3 grid lg:grid-cols-[0.9fr_1.1fr] gap-4 bg-white rounded-xl shadow-sm border border-slate-200">
                     <div>
                       <div className="flex flex-wrap items-center gap-1.5">
-                        <p className="font-black text-slate-900 text-[11px]">{patient.name}</p>
-                        <span className={`px-1.5 py-0.5 rounded-full text-[9px] font-bold ${patient.risk === 'TINGGI' ? 'bg-red-100 text-red-700' : patient.risk === 'SEDANG' ? 'bg-yellow-100 text-yellow-700' : 'bg-green-100 text-green-700'}`}>{patient.risk}</span>
-                        <span className={`px-1.5 py-0.5 rounded-full text-[9px] font-bold ${workflowStatus.tone}`}>{workflowStatus.label}</span>
-                        {postClosedActivityMeta.value !== 'NONE' ? <span className={`px-1.5 py-0.5 rounded-full text-[9px] font-bold ${postClosedActivityMeta.tone}`}>{postClosedActivityMeta.label}</span> : null}
+                        <p className="font-bold text-slate-900 text-[13px]">{patient.name}</p>
+                        <span className={`px-1.5 py-0.5 rounded-full text-[11px] font-bold ${patient.risk === 'TINGGI' ? 'bg-red-100 text-red-700' : patient.risk === 'SEDANG' ? 'bg-yellow-100 text-yellow-700' : 'bg-green-100 text-green-700'}`}>{patient.risk}</span>
+                        <span className={`px-1.5 py-0.5 rounded-full text-[11px] font-bold ${workflowStatus.tone}`}>{workflowStatus.label}</span>
+                        {postClosedActivityMeta.value !== 'NONE' ? <span className={`px-1.5 py-0.5 rounded-full text-[11px] font-bold ${postClosedActivityMeta.tone}`}>{postClosedActivityMeta.label}</span> : null}
                       </div>
-                      <p className="text-[10px] text-slate-500 mt-1">{patient.diagnosis} • {patient.followUpFacility || 'Fasilitas follow-up belum diisi'}</p>
-                      <div className="mt-2 flex flex-wrap gap-1.5 text-[9px]">
+                      <p className="text-xs text-slate-500 mt-1">{patient.diagnosis} • {patient.followUpFacility || 'Fasilitas follow-up belum diisi'}</p>
+                      <div className="mt-2 flex flex-wrap gap-1.5 text-[11px]">
                         <span className="px-1.5 py-0.5 rounded-full bg-cyan-50 text-cyan-700 font-bold">{getPatientLaceSummary(patient)}</span>
                         <span className="px-1.5 py-0.5 rounded-full bg-slate-100 text-slate-600 font-bold">Alert aktif {getDisplayPatientOpenAlerts(patient.id).length}</span>
                         <span className="px-1.5 py-0.5 rounded-full bg-slate-100 text-slate-600 font-bold">Kontrol {patient.appointmentDate || '-'}</span>
                       </div>
-                      <p className="text-[10px] text-slate-400 mt-2">{postClosedActivityMeta.value !== 'NONE' ? postClosedActivityMeta.helper : workflowStatus.note}</p>
+                      <p className="text-xs text-slate-400 mt-2">{postClosedActivityMeta.value !== 'NONE' ? postClosedActivityMeta.helper : workflowStatus.note}</p>
                     </div>
 
                     <div className="space-y-2.5">
                       <div>
-                        <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-700 mb-1">Status Koordinasi</label>
+                        <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">Status Koordinasi</label>
                         <div className="relative">
                           <select value={patient.workflowStatus || workflowStatus.value} onChange={(event) => handlePuskesmasWorkflowStatusChange(patient, event.target.value)} className={`${coordinationFieldClassNameMd} ${getWorkflowStatusFieldTone(patient.workflowStatus || workflowStatus.value)} appearance-none pr-10`} disabled={saveState.saving}>
                             {puskesmasWorkflowStatusOptions.map((option) => (
@@ -2496,7 +2496,7 @@ export default function ModulPuskesmas({ patients, alerts, resolveAlert, syncLog
                       {renderKaderAssignmentControl(patient, saveState)}
 
                       <div>
-                        <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-700 mb-1">Catatan Koordinasi</label>
+                        <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">Catatan Koordinasi</label>
                         <textarea
                           defaultValue={patient.workflowNote || workflowStatus.note}
                           onBlur={(event) => handlePuskesmasWorkflowNoteChange(patient, event.target.value)}
@@ -2506,14 +2506,14 @@ export default function ModulPuskesmas({ patients, alerts, resolveAlert, syncLog
                       </div>
 
                       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-                        <div className={`text-[10px] ${saveState.message.toLowerCase().includes('gagal') ? 'text-red-600' : 'text-slate-500'}`}>
+                        <div className={`text-xs ${saveState.message.toLowerCase().includes('gagal') ? 'text-red-600' : 'text-slate-500'}`}>
                           {saveState.saving ? 'Menyimpan...' : saveState.message || 'Catatan otomatis tersimpan.'}
                         </div>
                         <div className="flex gap-1.5">
-                          <button type="button" onClick={() => focusOutreachForm(patient.id)} className="rounded-xl border border-teal-200 bg-teal-50 hover:bg-teal-100 px-2.5 py-1.5 text-[10px] font-bold text-teal-700 transition-colors">
+                          <button type="button" onClick={() => focusOutreachForm(patient.id)} className="rounded-xl border border-teal-200 bg-teal-50 hover:bg-teal-100 px-2.5 py-1.5 text-xs font-bold text-teal-700 transition-colors">
                             Outreach
                           </button>
-                          <button type="button" onClick={() => setSelectedPatient(patient)} className="rounded-xl border border-slate-200 bg-white hover:bg-slate-50 px-2.5 py-1.5 text-[10px] font-bold text-slate-700 transition-colors">
+                          <button type="button" onClick={() => setSelectedPatient(patient)} className="rounded-xl border border-slate-200 bg-white hover:bg-slate-50 px-2.5 py-1.5 text-xs font-bold text-slate-700 transition-colors">
                             Detail
                           </button>
                         </div>
@@ -2522,15 +2522,15 @@ export default function ModulPuskesmas({ patients, alerts, resolveAlert, syncLog
                   </div>
                 );
               })}
-              {filteredCoordinationPatientsWithPostClosedActivity.length === 0 && <div className="px-4 py-6 bg-white rounded-xl text-center text-[11px] text-slate-500">Tidak ada pasien yang cocok untuk filter koordinasi saat ini.</div>}
+              {filteredCoordinationPatientsWithPostClosedActivity.length === 0 && <div className="px-4 py-6 bg-white rounded-xl text-center text-[13px] text-slate-500">Tidak ada pasien yang cocok untuk filter koordinasi saat ini.</div>}
             </div>
           </div>
 
           <aside className="space-y-4">
             <div className="bg-cyan-50/80 rounded-2xl border border-cyan-100 shadow-sm p-4">
               <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-4 mb-4">
-                <p className="text-[10px] uppercase tracking-wider font-bold text-slate-500 mb-3">Ringkasan Koordinasi</p>
-                <div className="space-y-2 text-[11px]">
+                <p className="text-xs uppercase tracking-wider font-bold text-slate-500 mb-3">Ringkasan Koordinasi</p>
+                <div className="space-y-2 text-[13px]">
                   {puskesmasWorkflowStatusOptions.map((option) => {
                     const total = groupedFilteredCoordinationPatients.filter((patient) => (patient.workflowStatus || getPuskesmasWorkflowStatus(patient).value) === option.value).length;
 
@@ -2538,9 +2538,9 @@ export default function ModulPuskesmas({ patients, alerts, resolveAlert, syncLog
                       <div key={option.value} className="rounded-xl bg-slate-50 border border-slate-200 p-3 flex items-center justify-between gap-2">
                         <div>
                           <p className="font-bold text-slate-900">{option.label}</p>
-                          <p className="text-[10px] text-slate-500 mt-0.5">{option.note}</p>
+                          <p className="text-xs text-slate-500 mt-0.5">{option.note}</p>
                         </div>
-                        <span className="text-lg font-black text-slate-900">{total}</span>
+                        <span className="text-lg font-bold text-slate-900">{total}</span>
                       </div>
                     );
                   })}
@@ -2548,21 +2548,21 @@ export default function ModulPuskesmas({ patients, alerts, resolveAlert, syncLog
               </div>
 
               <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-4 mb-4">
-                <p className="text-[10px] uppercase tracking-wider font-bold text-slate-500 mb-3">Filter Tanggal Aktif</p>
-                <div className="space-y-2 text-[11px]">
+                <p className="text-xs uppercase tracking-wider font-bold text-slate-500 mb-3">Filter Tanggal Aktif</p>
+                <div className="space-y-2 text-[13px]">
                   <div className="rounded-xl bg-slate-50 border border-slate-200 p-3">
                     <p className="font-bold text-slate-900">Rentang kontrol</p>
                     <p className="text-slate-500 mt-0.5">{coordinationStartDate || coordinationEndDate ? `${coordinationStartDate || 'Awal'} s.d. ${coordinationEndDate || 'Akhir'}` : 'Semua tanggal kontrol ditampilkan.'}</p>
                   </div>
-                  <button type="button" onClick={() => { setCoordinationStartDate(''); setCoordinationEndDate(''); setCoordinationStatusFilter('ALL'); }} className="w-full rounded-xl border border-slate-200 bg-white hover:bg-slate-50 px-3 py-2 text-[11px] font-bold text-slate-700 transition-colors">
+                  <button type="button" onClick={() => { setCoordinationStartDate(''); setCoordinationEndDate(''); setCoordinationStatusFilter('ALL'); }} className="w-full rounded-xl border border-slate-200 bg-white hover:bg-slate-50 px-3 py-2 text-[13px] font-bold text-slate-700 transition-colors">
                     Reset filter koordinasi
                   </button>
                 </div>
               </div>
 
               <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-4">
-                <p className="text-[10px] uppercase tracking-wider font-bold text-slate-500 mb-3">Panduan Status</p>
-                <div className="space-y-2 text-[11px]">
+                <p className="text-xs uppercase tracking-wider font-bold text-slate-500 mb-3">Panduan Status</p>
+                <div className="space-y-2 text-[13px]">
                   <div className="rounded-xl bg-slate-50 border border-slate-200 p-3">
                     <p className="font-bold text-slate-900">Menunggu asesmen Puskesmas</p>
                     <p className="text-slate-500 mt-0.5">Gunakan untuk kasus baru, pasien mendesak, atau pasien terlambat kontrol yang belum ditinjau tim.</p>
@@ -2647,7 +2647,7 @@ export default function ModulPuskesmas({ patients, alerts, resolveAlert, syncLog
           <div className="w-full max-w-2xl rounded-3xl border border-slate-200 bg-white shadow-2xl overflow-hidden">
             <div className="flex items-start justify-between gap-4 border-b border-slate-200 bg-slate-50 px-6 py-5">
               <div className="min-w-0">
-                <p className="text-[11px] uppercase tracking-[0.24em] font-bold text-slate-500">Penugasan Kader</p>
+                <p className="text-[13px] uppercase tracking-[0.12em] font-bold text-slate-500">Penugasan Kader</p>
                 <h3 className="mt-2 text-xl font-black text-slate-900 break-words">{kaderPickerState.patient.name}</h3>
                 <p className="mt-2 text-sm text-slate-500 break-words">Fasilitas follow-up: {kaderPickerState.patient.followUpFacility || 'Belum diisi'}</p>
               </div>
@@ -2700,7 +2700,7 @@ export default function ModulPuskesmas({ patients, alerts, resolveAlert, syncLog
                             <p className="mt-1 text-xs text-slate-500 break-words">@{kader.username}</p>
                             <p className="mt-1 text-xs text-slate-500 break-words">Unit: {kader.profileSettings?.unitName || '-'}</p>
                           </div>
-                          <span className={`shrink-0 rounded-full px-2.5 py-1 text-[10px] font-bold ${isCurrentAssignee ? 'bg-teal-100 text-teal-700' : 'bg-slate-100 text-slate-600'}`}>
+                          <span className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-bold ${isCurrentAssignee ? 'bg-teal-100 text-teal-700' : 'bg-slate-100 text-slate-600'}`}>
                             {isCurrentAssignee ? 'PIC aktif' : 'Pilih'}
                           </span>
                         </div>

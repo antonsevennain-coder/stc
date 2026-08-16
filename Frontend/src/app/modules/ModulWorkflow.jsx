@@ -296,13 +296,13 @@ export default function ModulWorkflow({
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between gap-3">
-                      <span className={`rounded-full px-2 py-1 text-[10px] font-black uppercase tracking-[0.18em] ${toneStyles.badge}`}>{toneStyles.label}</span>
+                      <span className={`rounded-full px-2 py-1 text-xs font-bold uppercase tracking-[0.1em] ${toneStyles.badge}`}>{toneStyles.label}</span>
                       <button type="button" onClick={() => dismissToast(toast.id)} className="rounded-full p-1 text-current/60 transition-colors hover:bg-white/70 hover:text-current">
                         <X className="h-4 w-4" />
                       </button>
                     </div>
                     <p className="mt-2 text-sm font-medium leading-relaxed">{toast.message}</p>
-                    <p className="mt-1 text-[11px] text-current/70">{toast.createdAt}</p>
+                    <p className="mt-1 text-[13px] text-current/70">{toast.createdAt}</p>
                   </div>
                 </div>
               </div>
@@ -319,16 +319,16 @@ export default function ModulWorkflow({
                 <Layers className="h-6 w-6" />
               </div>
               <div>
-                <p className="text-[10px] font-black uppercase tracking-[0.24em] text-indigo-100">Workflow & Integrasi</p>
+                <p className="text-xs font-bold uppercase tracking-[0.12em] text-indigo-100">Workflow & Integrasi</p>
                 <h2 className="mt-1 text-xl font-black tracking-tight">Mesin koordinasi lintas aktor STC</h2>
               </div>
             </div>
             <p className="mt-4 max-w-2xl text-sm leading-relaxed text-indigo-100/90">Pantau alur antar RS, Puskesmas, Kader, pasien, dan CDSS dari satu workspace yang lebih terstruktur, dengan feed integrasi dan daftar pasien aktif yang konsisten dengan modul lain.</p>
-            <div className={`mt-4 inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-[11px] font-bold backdrop-blur-sm ${liveConnectionMeta.className}`}>
+            <div className={`mt-4 inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-[13px] font-bold backdrop-blur-sm ${liveConnectionMeta.className}`}>
               <span className={`h-2.5 w-2.5 rounded-full ${liveConnectionMeta.dotClassName}`}></span>
               <span>{liveConnectionMeta.label}</span>
             </div>
-            <p className="mt-2 text-[11px] text-indigo-100/90">{liveConnectionMeta.description}</p>
+            <p className="mt-2 text-[13px] text-indigo-100/90">{liveConnectionMeta.description}</p>
           </div>
 
           <div className="flex flex-col items-end gap-3">
@@ -366,14 +366,14 @@ export default function ModulWorkflow({
             <div className="grid w-full max-w-xl grid-cols-3 gap-3 text-xs">
               <div className="rounded-2xl border border-white/15 bg-white/10 px-3 py-2.5 backdrop-blur-sm">
                 <p className="text-indigo-100">Pasien aktif</p>
-                <p className="mt-1 text-lg font-black">{metrics.activePatients}</p>
+                <p className="mt-1 text-lg font-bold">{metrics.activePatients}</p>
               </div>
               <div className={`rounded-2xl border border-white/15 bg-white/10 px-3 py-2.5 backdrop-blur-sm ${animatedSummaryChips.redAlerts ? 'animate-summary-chip-alert' : ''}`}>
                 <p className="text-indigo-100">Alert merah</p>
                 <div className="mt-1 flex items-center gap-2">
-                  <p className="text-lg font-black">{metrics.redAlerts}</p>
+                  <p className="text-lg font-bold">{metrics.redAlerts}</p>
                   {summaryMetricDeltas.redAlerts !== 0 && (
-                    <span className={`rounded-full px-1.5 py-0.5 text-[10px] font-black leading-none ${summaryMetricDeltas.redAlerts > 0 ? 'bg-rose-100 text-rose-800' : 'bg-emerald-100 text-emerald-700'}`}>
+                    <span className={`rounded-full px-1.5 py-0.5 text-xs font-bold leading-none ${summaryMetricDeltas.redAlerts > 0 ? 'bg-rose-100 text-rose-800' : 'bg-emerald-100 text-emerald-700'}`}>
                       {summaryMetricDeltas.redAlerts > 0 ? `+${summaryMetricDeltas.redAlerts}` : summaryMetricDeltas.redAlerts}
                     </span>
                   )}
@@ -382,9 +382,9 @@ export default function ModulWorkflow({
               <div className={`rounded-2xl border border-white/15 bg-white/10 px-3 py-2.5 backdrop-blur-sm ${animatedSummaryChips.pendingReferrals ? 'animate-summary-chip-alert' : ''}`}>
                 <p className="text-indigo-100">Rujukan pending</p>
                 <div className="mt-1 flex items-center gap-2">
-                  <p className="text-lg font-black">{metrics.pendingReferrals}</p>
+                  <p className="text-lg font-bold">{metrics.pendingReferrals}</p>
                   {summaryMetricDeltas.pendingReferrals !== 0 && (
-                    <span className={`rounded-full px-1.5 py-0.5 text-[10px] font-black leading-none ${summaryMetricDeltas.pendingReferrals > 0 ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-700'}`}>
+                    <span className={`rounded-full px-1.5 py-0.5 text-xs font-bold leading-none ${summaryMetricDeltas.pendingReferrals > 0 ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-700'}`}>
                       {summaryMetricDeltas.pendingReferrals > 0 ? `+${summaryMetricDeltas.pendingReferrals}` : summaryMetricDeltas.pendingReferrals}
                     </span>
                   )}
@@ -405,12 +405,12 @@ export default function ModulWorkflow({
               key={item.id}
               type="button"
               onClick={() => setActiveScreen(item.id)}
-              className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-black transition-colors ${isActive ? 'bg-slate-900 text-white' : 'border border-slate-200 bg-white text-slate-500 hover:bg-slate-50'}`}
+              className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-bold transition-colors ${isActive ? 'bg-slate-900 text-white' : 'border border-slate-200 bg-white text-slate-500 hover:bg-slate-50'}`}
             >
               <Icon className="h-4 w-4" />
               <span>{item.label}</span>
               {unreadCountsBySubtab[item.id] > 0 && (
-                <span className={`min-w-5 rounded-full px-1.5 py-0.5 text-[10px] font-black leading-none ${animatedSubtabs[item.id] ? 'animate-badge-pop' : ''} ${isActive ? 'bg-white text-slate-900' : 'bg-rose-500 text-white'}`}>
+                <span className={`min-w-5 rounded-full px-1.5 py-0.5 text-xs font-bold leading-none ${animatedSubtabs[item.id] ? 'animate-badge-pop' : ''} ${isActive ? 'bg-white text-slate-900' : 'bg-rose-500 text-white'}`}>
                   {unreadCountsBySubtab[item.id] > 9 ? '9+' : unreadCountsBySubtab[item.id]}
                 </span>
               )}
@@ -421,12 +421,12 @@ export default function ModulWorkflow({
 
       <section className="sticky top-3 z-20 md:hidden">
         <div className="rounded-[1.5rem] border border-slate-200 bg-white/90 p-3 shadow-lg backdrop-blur">
-          <div className="flex items-center gap-2 overflow-x-auto scrollbar-hide text-[11px] font-bold text-slate-600">
+          <div className="flex items-center gap-2 overflow-x-auto scrollbar-hide text-[13px] font-bold text-slate-600">
             <span className="rounded-full bg-slate-100 px-3 py-1.5 whitespace-nowrap">Pasien aktif {metrics.activePatients}</span>
             <span className={`inline-flex items-center gap-1 rounded-full bg-rose-50 px-3 py-1.5 whitespace-nowrap text-rose-700 ${animatedSummaryChips.redAlerts ? 'animate-summary-chip-alert' : ''}`}>
               <span>Alert merah {metrics.redAlerts}</span>
               {summaryMetricDeltas.redAlerts !== 0 && (
-                <span className={`rounded-full px-1.5 py-0.5 text-[10px] leading-none ${summaryMetricDeltas.redAlerts > 0 ? 'bg-rose-100 text-rose-800' : 'bg-emerald-100 text-emerald-700'}`}>
+                <span className={`rounded-full px-1.5 py-0.5 text-xs leading-none ${summaryMetricDeltas.redAlerts > 0 ? 'bg-rose-100 text-rose-800' : 'bg-emerald-100 text-emerald-700'}`}>
                   {summaryMetricDeltas.redAlerts > 0 ? `+${summaryMetricDeltas.redAlerts}` : summaryMetricDeltas.redAlerts}
                 </span>
               )}
@@ -434,7 +434,7 @@ export default function ModulWorkflow({
             <span className={`inline-flex items-center gap-1 rounded-full bg-amber-50 px-3 py-1.5 whitespace-nowrap text-amber-700 ${animatedSummaryChips.pendingReferrals ? 'animate-summary-chip-alert' : ''}`}>
               <span>Rujukan pending {metrics.pendingReferrals}</span>
               {summaryMetricDeltas.pendingReferrals !== 0 && (
-                <span className={`rounded-full px-1.5 py-0.5 text-[10px] leading-none ${summaryMetricDeltas.pendingReferrals > 0 ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-700'}`}>
+                <span className={`rounded-full px-1.5 py-0.5 text-xs leading-none ${summaryMetricDeltas.pendingReferrals > 0 ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-700'}`}>
                   {summaryMetricDeltas.pendingReferrals > 0 ? `+${summaryMetricDeltas.pendingReferrals}` : summaryMetricDeltas.pendingReferrals}
                 </span>
               )}
@@ -469,12 +469,12 @@ export default function ModulWorkflow({
                 key={`mobile-${item.id}`}
                 type="button"
                 onClick={() => setActiveScreen(item.id)}
-                className={`flex flex-col items-center justify-center gap-1 rounded-2xl px-3 py-2 text-[11px] font-black transition-colors ${isActive ? 'bg-slate-900 text-white' : 'text-slate-500 hover:bg-slate-100'}`}
+                className={`flex flex-col items-center justify-center gap-1 rounded-2xl px-3 py-2 text-[13px] font-bold transition-colors ${isActive ? 'bg-slate-900 text-white' : 'text-slate-500 hover:bg-slate-100'}`}
               >
                 <span className="relative inline-flex">
                   <Icon className="h-4 w-4" />
                   {unreadCountsBySubtab[item.id] > 0 && (
-                    <span className={`absolute -right-2 -top-2 min-w-4 rounded-full px-1 py-0.5 text-[9px] font-black leading-none ${animatedSubtabs[item.id] ? 'animate-badge-pop' : ''} ${isActive ? 'bg-white text-slate-900' : 'bg-rose-500 text-white'}`}>
+                    <span className={`absolute -right-2 -top-2 min-w-4 rounded-full px-1 py-0.5 text-[11px] font-bold leading-none ${animatedSubtabs[item.id] ? 'animate-badge-pop' : ''} ${isActive ? 'bg-white text-slate-900' : 'bg-rose-500 text-white'}`}>
                       {unreadCountsBySubtab[item.id] > 9 ? '9+' : unreadCountsBySubtab[item.id]}
                     </span>
                   )}

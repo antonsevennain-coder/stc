@@ -349,8 +349,8 @@ export default function PatientDetailModal({ patient, alerts, syncLog = [], onUp
               <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className={`inline-flex rounded-full px-3 py-1 text-[11px] font-bold ${expeditedControlStatusMeta.tone}`}>{expeditedControlStatusMeta.label}</span>
-                    {expeditedControlSlaMeta && <span className={`inline-flex rounded-full px-3 py-1 text-[11px] font-bold ${expeditedControlSlaMeta.tone}`}>{expeditedControlSlaMeta.label}</span>}
+                    <span className={`inline-flex rounded-full px-3 py-1 text-[13px] font-bold ${expeditedControlStatusMeta.tone}`}>{expeditedControlStatusMeta.label}</span>
+                    {expeditedControlSlaMeta && <span className={`inline-flex rounded-full px-3 py-1 text-[13px] font-bold ${expeditedControlSlaMeta.tone}`}>{expeditedControlSlaMeta.label}</span>}
                   </div>
                   <p className="mt-3 text-sm font-semibold text-slate-900">Permintaan percepatan kontrol</p>
                   <p className="mt-1 text-sm text-slate-600">{expeditedControlRequest?.reason || 'Tidak ada alasan klinis yang dicatat.'}</p>
@@ -361,22 +361,22 @@ export default function PatientDetailModal({ patient, alerts, syncLog = [], onUp
               </div>
               <div className="mt-4 grid gap-3 md:grid-cols-2 xl:grid-cols-4 text-sm text-slate-700">
                 <div className="rounded-xl border border-slate-200 bg-white px-3 py-3">
-                  <p className="text-[10px] uppercase tracking-wider font-bold text-slate-500">Pemohon</p>
+                  <p className="text-xs uppercase tracking-wider font-bold text-slate-500">Pemohon</p>
                   <p className="mt-1 font-semibold text-slate-900">{expeditedControlRequest?.requestedByName || '-'}</p>
                   <p className="mt-1 text-xs text-slate-500">{expeditedControlRequest?.requestedByRole || '-'}</p>
                 </div>
                 <div className="rounded-xl border border-slate-200 bg-white px-3 py-3">
-                  <p className="text-[10px] uppercase tracking-wider font-bold text-slate-500">Preferensi kontrol</p>
+                  <p className="text-xs uppercase tracking-wider font-bold text-slate-500">Preferensi kontrol</p>
                   <p className="mt-1 font-semibold text-slate-900">{expeditedControlRequest?.preferredDate || 'Secepatnya'}</p>
                   <p className="mt-1 text-xs text-slate-500">Diajukan {formatDateTime(expeditedControlRequest?.requestedAt)}</p>
                 </div>
                 <div className="rounded-xl border border-slate-200 bg-white px-3 py-3">
-                  <p className="text-[10px] uppercase tracking-wider font-bold text-slate-500">Batas respons</p>
+                  <p className="text-xs uppercase tracking-wider font-bold text-slate-500">Batas respons</p>
                   <p className="mt-1 font-semibold text-slate-900">{expeditedControlRequest?.slaDueAt ? formatDateTime(expeditedControlRequest.slaDueAt) : '-'}</p>
                   <p className="mt-1 text-xs text-slate-500">Target {expeditedControlRequest?.slaHours || '-'} jam</p>
                 </div>
                 <div className="rounded-xl border border-slate-200 bg-white px-3 py-3">
-                  <p className="text-[10px] uppercase tracking-wider font-bold text-slate-500">Respons Puskesmas</p>
+                  <p className="text-xs uppercase tracking-wider font-bold text-slate-500">Respons Puskesmas</p>
                   <p className="mt-1 font-semibold text-slate-900">{expeditedControlRequest?.responseByName || '-'}</p>
                   <p className="mt-1 text-xs text-slate-500">{expeditedControlRequest?.responseAt ? formatDateTime(expeditedControlRequest.responseAt) : expeditedControlRequest?.responseNote || 'Belum ada respons tercatat.'}</p>
                 </div>
@@ -391,23 +391,23 @@ export default function PatientDetailModal({ patient, alerts, syncLog = [], onUp
               </h3>
               <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 text-sm text-slate-700">
                 <div className="rounded-lg bg-white border border-blue-100 p-3">
-                  <p className="text-[10px] uppercase font-bold tracking-wider text-blue-600">L</p>
-                  <p className="text-lg font-black text-slate-900">{patient.laceComponents.los}</p>
+                  <p className="text-xs uppercase font-bold tracking-wider text-blue-600">L</p>
+                  <p className="text-lg font-bold text-slate-900">{patient.laceComponents.los}</p>
                   <p className="text-xs text-slate-500 mt-1">{getLaceLosRangeLabel(patient.los)}</p>
                 </div>
                 <div className="rounded-lg bg-white border border-blue-100 p-3">
-                  <p className="text-[10px] uppercase font-bold tracking-wider text-blue-600">A</p>
-                  <p className="text-lg font-black text-slate-900">{patient.laceComponents.acuteAdmission}</p>
+                  <p className="text-xs uppercase font-bold tracking-wider text-blue-600">A</p>
+                  <p className="text-lg font-bold text-slate-900">{patient.laceComponents.acuteAdmission}</p>
                   <p className="text-xs text-slate-500 mt-1">{getLaceAcuteAdmissionLabel(patient.laceComponents.acuteAdmission)}</p>
                 </div>
                 <div className="rounded-lg bg-white border border-blue-100 p-3">
-                  <p className="text-[10px] uppercase font-bold tracking-wider text-blue-600">C</p>
-                  <p className="text-lg font-black text-slate-900">{patient.laceComponents.comorbidity}</p>
+                  <p className="text-xs uppercase font-bold tracking-wider text-blue-600">C</p>
+                  <p className="text-lg font-bold text-slate-900">{patient.laceComponents.comorbidity}</p>
                   <p className="text-xs text-slate-500 mt-1">{getLaceComorbidityLabel(patient.laceComponents.comorbidity)}</p>
                 </div>
                 <div className="rounded-lg bg-white border border-blue-100 p-3">
-                  <p className="text-[10px] uppercase font-bold tracking-wider text-blue-600">E</p>
-                  <p className="text-lg font-black text-slate-900">{patient.laceComponents.emergencyVisits}</p>
+                  <p className="text-xs uppercase font-bold tracking-wider text-blue-600">E</p>
+                  <p className="text-lg font-bold text-slate-900">{patient.laceComponents.emergencyVisits}</p>
                   <p className="text-xs text-slate-500 mt-1">{getLaceEmergencyVisitLabel(patient.laceComponents.emergencyVisits)}</p>
                 </div>
               </div>
@@ -420,7 +420,7 @@ export default function PatientDetailModal({ patient, alerts, syncLog = [], onUp
                 <BarChart3 className="w-4 h-4 text-teal-500" /> Tren Vital Sign (5 Data Terakhir)
               </h3>
               {latestVitalEntrySource && (
-                <span className="inline-flex w-fit rounded-full border border-teal-200 bg-teal-50 px-3 py-1 text-[11px] font-bold text-teal-700">
+                <span className="inline-flex w-fit rounded-full border border-teal-200 bg-teal-50 px-3 py-1 text-[13px] font-bold text-teal-700">
                   Sumber terbaru: {latestVitalEntrySource}
                 </span>
               )}
@@ -429,57 +429,57 @@ export default function PatientDetailModal({ patient, alerts, syncLog = [], onUp
               <div className="bg-slate-50 rounded-xl p-4 border border-slate-100">
                 <div className="flex justify-between items-start mb-2">
                   <div>
-                    <p className="text-[10px] uppercase font-bold text-slate-500">Tekanan Darah Sistolik</p>
+                    <p className="text-xs uppercase font-bold text-slate-500">Tekanan Darah Sistolik</p>
                     <p className={`text-2xl font-bold mt-1 ${patient.sys >= 140 ? 'text-red-600' : 'text-slate-800'}`}>{patient.sys} <span className="text-xs font-normal text-slate-400">mmHg</span></p>
                   </div>
                   <HeartPulse className={`w-5 h-5 ${patient.sys >= 140 ? 'text-red-400' : 'text-teal-400'}`} />
                 </div>
                 <Sparkline data={sysHistory} color={patient.sys >= 140 ? '#dc2626' : '#0d9488'} threshold={140} />
-                <p className="text-[10px] text-slate-400 mt-1">Target: &lt;140 mmHg</p>
+                <p className="text-xs text-slate-400 mt-1">Target: &lt;140 mmHg</p>
               </div>
               <div className="bg-slate-50 rounded-xl p-4 border border-slate-100">
                 <div className="flex justify-between items-start mb-2">
                   <div>
-                    <p className="text-[10px] uppercase font-bold text-slate-500">Tekanan Darah Diastolik</p>
+                    <p className="text-xs uppercase font-bold text-slate-500">Tekanan Darah Diastolik</p>
                     <p className={`text-2xl font-bold mt-1 ${patient.dia >= 90 ? 'text-red-600' : 'text-slate-800'}`}>{patient.dia} <span className="text-xs font-normal text-slate-400">mmHg</span></p>
                   </div>
                   <HeartPulse className={`w-5 h-5 ${patient.dia >= 90 ? 'text-red-400' : 'text-teal-400'}`} />
                 </div>
                 <Sparkline data={diaHistory} color={patient.dia >= 90 ? '#dc2626' : '#0d9488'} threshold={90} />
-                <p className="text-[10px] text-slate-400 mt-1">Target: &lt;90 mmHg</p>
+                <p className="text-xs text-slate-400 mt-1">Target: &lt;90 mmHg</p>
               </div>
               <div className="bg-slate-50 rounded-xl p-4 border border-slate-100">
                 <div className="flex justify-between items-start mb-2">
                   <div>
-                    <p className="text-[10px] uppercase font-bold text-slate-500">Gula Darah Sewaktu</p>
+                    <p className="text-xs uppercase font-bold text-slate-500">Gula Darah Sewaktu</p>
                     <p className={`text-2xl font-bold mt-1 ${patient.gds >= 200 ? 'text-red-600' : patient.gds < 70 ? 'text-orange-600' : 'text-slate-800'}`}>{patient.gds} <span className="text-xs font-normal text-slate-400">mg/dL</span></p>
                   </div>
                   <Thermometer className={`w-5 h-5 ${patient.gds >= 200 ? 'text-red-400' : 'text-blue-400'}`} />
                 </div>
                 <Sparkline data={gdsHistory} color={patient.gds >= 200 ? '#dc2626' : '#2563eb'} threshold={200} />
-                <p className="text-[10px] text-slate-400 mt-1">Target: 70-200 mg/dL</p>
+                <p className="text-xs text-slate-400 mt-1">Target: 70-200 mg/dL</p>
               </div>
               <div className="bg-slate-50 rounded-xl p-4 border border-slate-100">
                 <div className="flex justify-between items-start mb-2">
                   <div>
-                    <p className="text-[10px] uppercase font-bold text-slate-500">Gula Darah Puasa</p>
+                    <p className="text-xs uppercase font-bold text-slate-500">Gula Darah Puasa</p>
                     <p className={`text-2xl font-bold mt-1 ${patient.gdp >= 126 ? 'text-amber-600' : 'text-slate-800'}`}>{patient.gdp ?? '-'} <span className="text-xs font-normal text-slate-400">mg/dL</span></p>
                   </div>
                   <Thermometer className={`w-5 h-5 ${patient.gdp >= 126 ? 'text-amber-400' : 'text-cyan-400'}`} />
                 </div>
                 <Sparkline data={gdpHistory} color={patient.gdp >= 126 ? '#d97706' : '#0891b2'} threshold={126} />
-                <p className="text-[10px] text-slate-400 mt-1">Target: &lt;126 mg/dL</p>
+                <p className="text-xs text-slate-400 mt-1">Target: &lt;126 mg/dL</p>
               </div>
               <div className="bg-slate-50 rounded-xl p-4 border border-slate-100">
                 <div className="flex justify-between items-start mb-2">
                   <div>
-                    <p className="text-[10px] uppercase font-bold text-slate-500">Kolesterol Total</p>
+                    <p className="text-xs uppercase font-bold text-slate-500">Kolesterol Total</p>
                     <p className={`text-2xl font-bold mt-1 ${patient.cholesterol >= 240 ? 'text-rose-600' : patient.cholesterol >= 200 ? 'text-amber-600' : 'text-slate-800'}`}>{patient.cholesterol ?? '-'} <span className="text-xs font-normal text-slate-400">mg/dL</span></p>
                   </div>
                   <Thermometer className={`w-5 h-5 ${patient.cholesterol >= 240 ? 'text-rose-400' : patient.cholesterol >= 200 ? 'text-amber-400' : 'text-amber-300'}`} />
                 </div>
                 <Sparkline data={cholesterolHistory} color={patient.cholesterol >= 240 ? '#e11d48' : patient.cholesterol >= 200 ? '#d97706' : '#ca8a04'} threshold={200} />
-                <p className="text-[10px] text-slate-400 mt-1">Target: &lt;200 mg/dL</p>
+                <p className="text-xs text-slate-400 mt-1">Target: &lt;200 mg/dL</p>
               </div>
             </div>
             {latestVitalEntry && latestVitalEntrySource && (
@@ -488,20 +488,20 @@ export default function PatientDetailModal({ patient, alerts, syncLog = [], onUp
               </p>
             )}
             <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-4">
-              <p className="text-[10px] uppercase tracking-wider font-bold text-slate-500">Angka Pastinya</p>
+              <p className="text-xs uppercase tracking-wider font-bold text-slate-500">Angka Pastinya</p>
               <div className="mt-3 space-y-2">
                 {recentVitalEntries.length > 0 ? recentVitalEntries.map((entry, index) => (
                   <div key={`${entry.date || 'vital'}-${index}`} className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700">
                     <div className="flex flex-col gap-1.5 md:flex-row md:items-center md:justify-between">
                       <div className="min-w-0">
-                        <span className="font-black text-slate-900">{formatVitalDate(entry.date)}</span>
+                        <span className="font-bold text-slate-900">{formatVitalDate(entry.date)}</span>
                         <span className="ml-2 font-semibold">TD {entry.sys ?? '-'} / {entry.dia ?? '-'}</span>
                         <span className="ml-2 font-semibold">GDS {entry.gds ?? '-'}</span>
                         <span className="ml-2 font-semibold">GDP {entry.gdp ?? '-'}</span>
                         <span className="ml-2 font-semibold">Kolesterol {entry.cholesterol ?? '-'}</span>
                         {entry.hba1c ? <span className="ml-2 font-semibold">HbA1c {entry.hba1c}%</span> : null}
                       </div>
-                      <span className="inline-flex w-fit rounded-full border border-teal-200 bg-teal-50 px-2.5 py-1 text-[11px] font-bold text-teal-700">
+                      <span className="inline-flex w-fit rounded-full border border-teal-200 bg-teal-50 px-2.5 py-1 text-[13px] font-bold text-teal-700">
                         Sumber: {getVitalEntrySource(entry)}
                       </span>
                     </div>
@@ -574,7 +574,7 @@ export default function PatientDetailModal({ patient, alerts, syncLog = [], onUp
                       <div>
                         <div className="flex flex-wrap items-center gap-2">
                           <p className="font-bold text-slate-900">{entry.diagnosis || 'Diagnosis belum tercatat'}</p>
-                          {index === 0 && <span className="rounded-full bg-sky-100 px-2 py-0.5 text-[10px] font-bold text-sky-700">Resume terbaru</span>}
+                          {index === 0 && <span className="rounded-full bg-sky-100 px-2 py-0.5 text-xs font-bold text-sky-700">Resume terbaru</span>}
                         </div>
                         <p className="mt-1 text-xs text-slate-500">KRS {entry.krsDate || '-'} • MRS {entry.mrsDate || '-'} • LOS {entry.los || '-'} hari</p>
                       </div>
@@ -711,9 +711,9 @@ export default function PatientDetailModal({ patient, alerts, syncLog = [], onUp
                 {patientSyncHistory.map((entry) => (
                   <div key={entry.id} className={`rounded-xl border p-3 text-sm ${entry.status === 'FAILED' ? 'bg-red-50 border-red-100' : 'bg-slate-50 border-slate-100'}`}>
                     <div className="flex flex-wrap items-center gap-2 mb-1.5">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">{entry.timestamp}</span>
-                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white border border-slate-200 text-slate-600">{entry.from}</span>
-                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white border border-slate-200 text-slate-600">{entry.type}</span>
+                      <span className="text-xs font-bold uppercase tracking-wider text-slate-500">{entry.timestamp}</span>
+                      <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-white border border-slate-200 text-slate-600">{entry.from}</span>
+                      <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-white border border-slate-200 text-slate-600">{entry.type}</span>
                     </div>
                     <p className="text-slate-700 leading-relaxed">{entry.detail}</p>
                   </div>
@@ -758,16 +758,16 @@ export default function PatientDetailModal({ patient, alerts, syncLog = [], onUp
                           <p className="font-bold text-slate-800 text-sm">{normalizeMedicationRoute(m).name} {normalizeMedicationRoute(m).dose}</p>
                           <p className="text-xs text-slate-500">{formatMedicationSchedule(normalizeMedicationRoute(m))}</p>
                           <div className="mt-1 flex flex-wrap items-center gap-2">
-                            <p className="text-[11px] font-semibold text-purple-700">Sumber: {m.sourceLabel || 'RS discharge'}</p>
-                            {String(m.sourceLabel || '').trim().toLowerCase() !== 'rs discharge' && <span className="rounded-full bg-teal-100 px-2 py-0.5 text-[10px] font-bold text-teal-700">Kelola di Puskesmas</span>}
+                            <p className="text-[13px] font-semibold text-purple-700">Sumber: {m.sourceLabel || 'RS discharge'}</p>
+                            {String(m.sourceLabel || '').trim().toLowerCase() !== 'rs discharge' && <span className="rounded-full bg-teal-100 px-2 py-0.5 text-xs font-bold text-teal-700">Kelola di Puskesmas</span>}
                           </div>
                         </>
                       )}
                     </div>
                     {editingMedicationId !== m.id && isPuskesmasMedication(m) && (
                       <div className="flex flex-col gap-2">
-                        <button type="button" onClick={() => handleStartEditMedication(m)} className="rounded-xl border border-teal-200 bg-white px-3 py-2 text-[11px] font-bold text-teal-700 hover:bg-teal-50">Edit</button>
-                        <button type="button" onClick={() => handleStopMedication(m)} disabled={medicationActionState.saving} className="rounded-xl border border-rose-200 bg-white px-3 py-2 text-[11px] font-bold text-rose-700 hover:bg-rose-50 disabled:opacity-60">Stop</button>
+                        <button type="button" onClick={() => handleStartEditMedication(m)} className="rounded-xl border border-teal-200 bg-white px-3 py-2 text-[13px] font-bold text-teal-700 hover:bg-teal-50">Edit</button>
+                        <button type="button" onClick={() => handleStopMedication(m)} disabled={medicationActionState.saving} className="rounded-xl border border-rose-200 bg-white px-3 py-2 text-[13px] font-bold text-rose-700 hover:bg-rose-50 disabled:opacity-60">Stop</button>
                       </div>
                     )}
                   </div>
@@ -789,10 +789,10 @@ export default function PatientDetailModal({ patient, alerts, syncLog = [], onUp
                       <div>
                         <p className="text-sm font-bold text-slate-900">{medication.name} {medication.dose}</p>
                         <p className="mt-1 text-xs text-slate-600">{formatMedicationSchedule(normalizeMedicationRoute(medication))}</p>
-                        <p className="mt-1 text-[11px] text-amber-700">Dihentikan: {formatVitalDate(medication.stoppedAt || medication.updatedAt)}</p>
-                        <p className="mt-1 text-[11px] text-slate-600">Alasan: {medication.stoppedReason || 'Tidak ada alasan tercatat'}</p>
+                        <p className="mt-1 text-[13px] text-amber-700">Dihentikan: {formatVitalDate(medication.stoppedAt || medication.updatedAt)}</p>
+                        <p className="mt-1 text-[13px] text-slate-600">Alasan: {medication.stoppedReason || 'Tidak ada alasan tercatat'}</p>
                       </div>
-                      <button type="button" onClick={() => handleReactivateMedication(medication)} disabled={medicationActionState.saving} className="rounded-xl border border-emerald-200 bg-white px-3 py-2 text-[11px] font-bold text-emerald-700 hover:bg-emerald-50 disabled:opacity-60">
+                      <button type="button" onClick={() => handleReactivateMedication(medication)} disabled={medicationActionState.saving} className="rounded-xl border border-emerald-200 bg-white px-3 py-2 text-[13px] font-bold text-emerald-700 hover:bg-emerald-50 disabled:opacity-60">
                         Aktifkan kembali
                       </button>
                     </div>
@@ -838,7 +838,7 @@ export default function PatientDetailModal({ patient, alerts, syncLog = [], onUp
               <div className="space-y-2">
                 {patient.therapyChanges.map((entry) => (
                   <div key={entry.id} className="rounded-xl border border-teal-100 bg-teal-50 p-3">
-                    <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold text-teal-700">
+                    <div className="flex flex-wrap items-center gap-2 text-[13px] font-bold text-teal-700">
                       <span>{formatVitalDate(entry.createdAt)}</span>
                       <span className="rounded-full border border-teal-200 bg-white px-2 py-0.5">{entry.sourceUnit || 'Puskesmas'}</span>
                       <span className="rounded-full border border-teal-200 bg-white px-2 py-0.5 text-teal-800">{therapyChangeLabelMap[entry.changeType] || entry.changeType}</span>
@@ -876,7 +876,7 @@ export default function PatientDetailModal({ patient, alerts, syncLog = [], onUp
                     }`}></div>
                     <div>
                       <p className="font-semibold text-slate-700 leading-snug">{a.message}</p>
-                      <p className="text-[10px] text-slate-400 mt-1">{a.timestamp} | {a.source} | {a.status}</p>
+                      <p className="text-xs text-slate-400 mt-1">{a.timestamp} | {a.source} | {a.status}</p>
                     </div>
                   </div>
                 ))}

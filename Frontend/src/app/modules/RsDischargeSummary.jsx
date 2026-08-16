@@ -59,20 +59,20 @@ export default function RsDischargeSummary({ dischargedPatient, printHeader, onB
 
         {dischargedPatient.accessAccount && (
           <div className="mb-6 rounded-2xl border border-emerald-200 bg-emerald-50 px-5 py-4 print:hidden">
-            <p className="text-xs font-black uppercase tracking-[0.18em] text-emerald-700">Akun Mobile Otomatis</p>
-            <h3 className="mt-2 text-lg font-black text-slate-900">Akun {accessAccountLabel} berhasil dibuat</h3>
+            <p className="text-xs font-bold uppercase tracking-[0.1em] text-emerald-700">Akun Mobile Otomatis</p>
+            <h3 className="mt-2 text-lg font-bold text-slate-900">Akun {accessAccountLabel} berhasil dibuat</h3>
             <p className="mt-2 text-sm text-slate-600">Catat kredensial ini sekarang. Password sementara hanya ditampilkan sekali setelah discharge berhasil disimpan.</p>
             <div className="mt-4 grid gap-3 md:grid-cols-3">
               <div className="rounded-xl border border-emerald-200 bg-white px-4 py-3">
-                <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Nama Akun</p>
+                <p className="text-[13px] font-bold uppercase tracking-wider text-slate-500">Nama Akun</p>
                 <p className="mt-1 font-bold text-slate-900">{dischargedPatient.accessAccount.displayName}</p>
               </div>
               <div className="rounded-xl border border-emerald-200 bg-white px-4 py-3">
-                <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Username</p>
+                <p className="text-[13px] font-bold uppercase tracking-wider text-slate-500">Username</p>
                 <p className="mt-1 font-mono font-bold text-slate-900">{dischargedPatient.accessAccount.username}</p>
               </div>
               <div className="rounded-xl border border-emerald-200 bg-white px-4 py-3">
-                <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Password Sementara</p>
+                <p className="text-[13px] font-bold uppercase tracking-wider text-slate-500">Password Sementara</p>
                 <p className="mt-1 font-mono font-bold text-slate-900">{dischargedPatient.accessAccount.temporaryPassword}</p>
               </div>
             </div>
@@ -84,8 +84,8 @@ export default function RsDischargeSummary({ dischargedPatient, printHeader, onB
           <div className="bg-slate-800 p-3 rounded-lg print:rounded-md print:p-2.5"><Activity className="w-8 h-8 text-white print:w-7 print:h-7" /></div>
           <div>
             <h1 className="text-2xl font-black text-slate-900 tracking-tight print:text-[22px]">{printHeader.hospitalName}</h1>
-            <p className="text-sm text-slate-600 font-medium print:text-[12px]">{printHeader.serviceLine}</p>
-            <p className="text-xs text-slate-500 mt-1 print:text-[11px]">Unit: {printHeader.roleLabel} • Ekstensi/Hotline: {printHeader.extension}</p>
+            <p className="text-sm text-slate-600 font-medium print:text-xs">{printHeader.serviceLine}</p>
+            <p className="text-xs text-slate-500 mt-1 print:text-[13px]">Unit: {printHeader.roleLabel} • Ekstensi/Hotline: {printHeader.extension}</p>
           </div>
         </div>
 

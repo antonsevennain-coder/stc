@@ -87,13 +87,13 @@ function ReferralHistoryControls({
   return (
     <>
       <div className="flex flex-wrap items-center gap-2">
-        <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[10px] font-black text-emerald-700">Selesai {referralHistoryStatusCounts.COMPLETED}</span>
-        <span className="rounded-full border border-rose-200 bg-rose-50 px-2.5 py-1 text-[10px] font-black text-rose-700">Ditolak {referralHistoryStatusCounts.REJECTED}</span>
-        <span className="rounded-full border border-red-200 bg-red-50 px-2.5 py-1 text-[10px] font-black text-red-700">Gagal {referralHistoryStatusCounts.FAILED}</span>
+        <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-xs font-bold text-emerald-700">Selesai {referralHistoryStatusCounts.COMPLETED}</span>
+        <span className="rounded-full border border-rose-200 bg-rose-50 px-2.5 py-1 text-xs font-bold text-rose-700">Ditolak {referralHistoryStatusCounts.REJECTED}</span>
+        <span className="rounded-full border border-red-200 bg-red-50 px-2.5 py-1 text-xs font-bold text-red-700">Gagal {referralHistoryStatusCounts.FAILED}</span>
         <select
           value={referralHistoryStatusFilter}
           onChange={(event) => setReferralHistoryStatusFilter(event.target.value)}
-          className="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-[10px] font-black text-slate-700 outline-none focus:border-slate-400"
+          className="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 outline-none focus:border-slate-400"
         >
           <option value="ALL">Semua riwayat</option>
           <option value="COMPLETED">Selesai</option>
@@ -103,7 +103,7 @@ function ReferralHistoryControls({
         <select
           value={referralHistorySort}
           onChange={(event) => setReferralHistorySort(event.target.value)}
-          className="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-[10px] font-black text-slate-700 outline-none focus:border-slate-400"
+          className="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 outline-none focus:border-slate-400"
         >
           <option value="completed-first">Status selesai dulu</option>
           <option value="newest">Terbaru</option>
@@ -154,9 +154,9 @@ function CompactReferralCard({
       <summary className="flex cursor-pointer list-none items-start justify-between gap-3 rounded-2xl">
         <div className="min-w-0 space-y-2">
           <div className="flex flex-wrap items-center gap-2">
-            <p className="font-black text-slate-900">{renderHighlightedText(log.patient, searchQuery)}</p>
-            <span className={`rounded-full px-2 py-1 text-[10px] font-bold ${statusMeta.tone}`}>{statusMeta.label}</span>
-            <span className="text-[11px] text-slate-500">{log.timestamp}</span>
+            <p className="font-bold text-slate-900">{renderHighlightedText(log.patient, searchQuery)}</p>
+            <span className={`rounded-full px-2 py-1 text-xs font-bold ${statusMeta.tone}`}>{statusMeta.label}</span>
+            <span className="text-[13px] text-slate-500">{log.timestamp}</span>
           </div>
           <p className="line-clamp-2 text-sm text-slate-600">{renderHighlightedText(log.detail, searchQuery)}</p>
         </div>
@@ -168,9 +168,9 @@ function CompactReferralCard({
         <div className="space-y-3">
           {referralHospital && (
             <div className="rounded-xl border border-red-100 bg-red-50 px-3 py-2.5 text-sm text-red-900">
-              <p className="text-[10px] uppercase tracking-wider font-bold text-red-700">Alamat RS Tujuan</p>
+              <p className="text-xs uppercase tracking-wider font-bold text-red-700">Alamat RS Tujuan</p>
               <p className="mt-1 font-semibold">{renderHighlightedText(referralHospital.name, searchQuery)}</p>
-              <div className="mt-2 flex flex-wrap gap-2 text-[10px] font-bold">
+              <div className="mt-2 flex flex-wrap gap-2 text-xs font-bold">
                 <span className="rounded-full bg-white px-2.5 py-1 text-red-700 ring-1 ring-red-200">{referralHospital.type || 'RS'}</span>
                 <span className="rounded-full bg-white px-2.5 py-1 text-red-700 ring-1 ring-red-200">Tipe {referralHospital.hospitalClass || '-'}</span>
                 <span className="rounded-full bg-white px-2.5 py-1 text-red-700 ring-1 ring-red-200">Kec. {referralHospital.district || '-'}</span>
@@ -236,12 +236,12 @@ function FullReferralCard({
     <div className={`p-5 space-y-4 ${isCompletedHistory ? 'bg-emerald-50/70' : ''}`}>
       <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-3">
         <div className="min-w-0">
-          <p className="font-black text-slate-900 break-words">{renderHighlightedText(log.patient, searchQuery)}</p>
+          <p className="font-bold text-slate-900 break-words">{renderHighlightedText(log.patient, searchQuery)}</p>
           <p className="text-sm text-slate-500 mt-1 break-words">{patient?.diagnosis || 'Diagnosis tidak tersedia'}{patient ? ` • Risiko ${patient.risk}` : ''}</p>
           <p className="text-xs text-slate-500 mt-2">Tujuan saat ini: {renderHighlightedText(log.to, searchQuery)}</p>
           {referralHospital && (
             <div className="mt-1 space-y-1">
-              <div className="flex flex-wrap gap-2 text-[10px] font-bold">
+              <div className="flex flex-wrap gap-2 text-xs font-bold">
                 <span className="rounded-full bg-red-50 px-2.5 py-1 text-red-700 ring-1 ring-red-200">{referralHospital.type || 'RS'}</span>
                 <span className="rounded-full bg-red-50 px-2.5 py-1 text-red-700 ring-1 ring-red-200">Tipe {referralHospital.hospitalClass || '-'}</span>
                 <span className="rounded-full bg-red-50 px-2.5 py-1 text-red-700 ring-1 ring-red-200">Kec. {referralHospital.district || '-'}</span>
@@ -252,21 +252,21 @@ function FullReferralCard({
           )}
         </div>
         <div className="flex items-center gap-2">
-          <span className={`rounded-full px-2.5 py-1 text-[10px] font-bold ${statusMeta.tone}`}>{statusMeta.label}</span>
-          {isCompletedHistory && <span className="rounded-full bg-white px-2.5 py-1 text-[10px] font-black text-emerald-700 ring-1 ring-emerald-200">Riwayat utama</span>}
-          <span className="text-[11px] text-slate-500">{log.timestamp}</span>
+          <span className={`rounded-full px-2.5 py-1 text-xs font-bold ${statusMeta.tone}`}>{statusMeta.label}</span>
+          {isCompletedHistory && <span className="rounded-full bg-white px-2.5 py-1 text-xs font-bold text-emerald-700 ring-1 ring-emerald-200">Riwayat utama</span>}
+          <span className="text-[13px] text-slate-500">{log.timestamp}</span>
         </div>
       </div>
 
       <div className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3">
-        <p className="text-[10px] uppercase tracking-wider font-bold text-slate-500">Ringkasan Rujukan</p>
+        <p className="text-xs uppercase tracking-wider font-bold text-slate-500">Ringkasan Rujukan</p>
         <p className="text-sm text-slate-700 mt-2 leading-relaxed">{renderHighlightedText(log.detail, searchQuery)}</p>
       </div>
 
       <details className="rounded-xl border border-slate-200 bg-white p-4 group" open={shouldOpenTimeline}>
         <summary className="flex cursor-pointer list-none items-center justify-between gap-3">
           <div>
-            <p className="text-[10px] uppercase tracking-wider font-bold text-slate-500">Timeline Kasus</p>
+            <p className="text-xs uppercase tracking-wider font-bold text-slate-500">Timeline Kasus</p>
             <p className="mt-1 text-xs text-slate-500">{caseTimeline.length} kejadian tersusun per episode rujukan.</p>
           </div>
           <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-slate-200 bg-slate-50 text-slate-600 transition group-open:rotate-180">
@@ -284,11 +284,11 @@ function FullReferralCard({
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
                     <p className="text-sm font-bold text-slate-900">{entry.type}</p>
-                    <span className={`rounded-full px-2 py-1 text-[10px] font-bold ${timelineStatus.tone}`}>{timelineStatus.label}</span>
-                    <span className="text-[11px] text-slate-400">{entry.timestamp}</span>
+                    <span className={`rounded-full px-2 py-1 text-xs font-bold ${timelineStatus.tone}`}>{timelineStatus.label}</span>
+                    <span className="text-[13px] text-slate-400">{entry.timestamp}</span>
                   </div>
                   <p className="text-sm text-slate-600 mt-1 leading-relaxed">{renderHighlightedText(entry.detail, searchQuery)}</p>
-                  <p className="text-[11px] text-slate-400 mt-1">{renderHighlightedText(entry.from, searchQuery)} → {renderHighlightedText(entry.to, searchQuery)}</p>
+                  <p className="text-[13px] text-slate-400 mt-1">{renderHighlightedText(entry.from, searchQuery)} → {renderHighlightedText(entry.to, searchQuery)}</p>
                 </div>
               </div>
             );
@@ -298,7 +298,7 @@ function FullReferralCard({
 
       <div className="grid gap-3 lg:grid-cols-[0.72fr_1.28fr] items-start">
         <div className="rounded-xl border border-slate-200 bg-white p-4 space-y-2">
-          <p className="text-[10px] uppercase tracking-wider font-bold text-slate-500">Parameter Pasien</p>
+          <p className="text-xs uppercase tracking-wider font-bold text-slate-500">Parameter Pasien</p>
           <p className="text-sm text-slate-700">TD: <span className="font-bold text-slate-900">{patient ? `${patient.sys}/${patient.dia}` : '-'}</span></p>
           <p className="text-sm text-slate-700">GDS: <span className="font-bold text-slate-900">{patient?.gds ?? '-'}</span></p>
           <p className="text-sm text-slate-700">Pendamping: <span className="font-bold text-slate-900">{patient?.caregiverName || '-'}</span></p>
@@ -336,7 +336,7 @@ function FullReferralCard({
         <details className="rounded-xl border border-slate-200 bg-white p-4 group" open={shouldOpenNotifications}>
           <summary className="flex cursor-pointer list-none items-center justify-between gap-3">
             <div>
-              <p className="text-[10px] uppercase tracking-wider font-bold text-slate-500">Konfirmasi Notifikasi Penerima</p>
+              <p className="text-xs uppercase tracking-wider font-bold text-slate-500">Konfirmasi Notifikasi Penerima</p>
               <p className="mt-1 text-xs text-slate-500">{notificationEntries.length} notifikasi terkait penerima rujukan.</p>
             </div>
             <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-slate-200 bg-slate-50 text-slate-600 transition group-open:rotate-180">
@@ -354,7 +354,7 @@ function FullReferralCard({
                       <p className="font-bold text-slate-900">{renderHighlightedText(entry.to, searchQuery)}</p>
                       <p className="text-xs text-slate-500 mt-1">{renderHighlightedText(entry.detail, searchQuery)}</p>
                     </div>
-                    <span className={`self-start rounded-full px-2 py-1 text-[10px] font-bold ${getCommunicationStatusMeta(effectiveNotificationStatus).tone}`}>{getCommunicationStatusMeta(effectiveNotificationStatus).label}</span>
+                    <span className={`self-start rounded-full px-2 py-1 text-xs font-bold ${getCommunicationStatusMeta(effectiveNotificationStatus).tone}`}>{getCommunicationStatusMeta(effectiveNotificationStatus).label}</span>
                   </div>
                   <div className="mt-3 grid sm:grid-cols-[0.38fr_0.62fr_auto] gap-2 items-center">
                     <select value={effectiveNotificationStatus} onChange={(event) => handleReferralQueueFieldChange(entry.id, 'status', event.target.value)} className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-sky-400 focus:bg-white" disabled={notificationState.saving}>
@@ -420,17 +420,17 @@ export function PuskesmasReferralCompactSection(props) {
       <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
       <div className="bg-slate-50/80 px-4 py-3 border-b border-slate-200 flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
         <div className="max-w-2xl">
-          <h3 className="font-black text-sm text-slate-900 flex items-center gap-2"><ArrowRight className="w-4 h-4 text-red-500" /> Rujukan RS</h3>
-          <p className="text-[11px] text-slate-500 mt-0.5">Pasien tetap ada di daftar aktif, sementara rujukan dipisah menjadi antrean aktif dan riwayat.</p>
+          <h3 className="font-bold text-sm text-slate-900 flex items-center gap-2"><ArrowRight className="w-4 h-4 text-red-500" /> Rujukan RS</h3>
+          <p className="text-[13px] text-slate-500 mt-0.5">Pasien tetap ada di daftar aktif, sementara rujukan dipisah menjadi antrean aktif dan riwayat.</p>
         </div>
         <div className="flex flex-wrap items-center gap-2 xl:justify-end">
-          <button type="button" onClick={() => setReferralViewTab('active')} className={`rounded-full px-3 py-1.5 text-[10px] font-black transition-colors ${referralViewTab === 'active' ? 'bg-red-600 text-white' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'}`}>Rujukan Aktif {activeReferralQueue.length}</button>
-          <button type="button" onClick={() => setReferralViewTab('history')} className={`rounded-full px-3 py-1.5 text-[10px] font-black transition-colors ${referralViewTab === 'history' ? 'bg-slate-900 text-white' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'}`}>Riwayat {referralHistoryQueue.length}</button>
+          <button type="button" onClick={() => setReferralViewTab('active')} className={`rounded-full px-3 py-1.5 text-xs font-bold transition-colors ${referralViewTab === 'active' ? 'bg-red-600 text-white' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'}`}>Rujukan Aktif {activeReferralQueue.length}</button>
+          <button type="button" onClick={() => setReferralViewTab('history')} className={`rounded-full px-3 py-1.5 text-xs font-bold transition-colors ${referralViewTab === 'history' ? 'bg-slate-900 text-white' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'}`}>Riwayat {referralHistoryQueue.length}</button>
           {referralViewTab === 'history' && (
             <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[10px] font-black text-emerald-700">Selesai {referralHistoryStatusCounts.COMPLETED}</span>
-              <span className="rounded-full border border-rose-200 bg-rose-50 px-2.5 py-1 text-[10px] font-black text-rose-700">Ditolak {referralHistoryStatusCounts.REJECTED}</span>
-              <span className="rounded-full border border-red-200 bg-red-50 px-2.5 py-1 text-[10px] font-black text-red-700">Gagal {referralHistoryStatusCounts.FAILED}</span>
+              <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-xs font-bold text-emerald-700">Selesai {referralHistoryStatusCounts.COMPLETED}</span>
+              <span className="rounded-full border border-rose-200 bg-rose-50 px-2.5 py-1 text-xs font-bold text-rose-700">Ditolak {referralHistoryStatusCounts.REJECTED}</span>
+              <span className="rounded-full border border-red-200 bg-red-50 px-2.5 py-1 text-xs font-bold text-red-700">Gagal {referralHistoryStatusCounts.FAILED}</span>
             </div>
           )}
         </div>
@@ -491,19 +491,19 @@ export function PuskesmasReferralCompactSection(props) {
       {referralQueue.length > 0 && (
         <div className="border-t border-slate-200 bg-slate-50 px-4 py-4 flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-3">
-            <p className="text-[11px] text-slate-500">Menampilkan {((referralPage - 1) * referralPageSize) + 1}-{Math.min(referralPage * referralPageSize, referralQueue.length)} dari {referralQueue.length} {referralViewTab === 'history' ? 'riwayat rujukan' : 'rujukan aktif'}.</p>
-            <label className="flex items-center gap-2 text-[11px] text-slate-500">
+            <p className="text-[13px] text-slate-500">Menampilkan {((referralPage - 1) * referralPageSize) + 1}-{Math.min(referralPage * referralPageSize, referralQueue.length)} dari {referralQueue.length} {referralViewTab === 'history' ? 'riwayat rujukan' : 'rujukan aktif'}.</p>
+            <label className="flex items-center gap-2 text-[13px] text-slate-500">
               <span>Item per halaman</span>
-              <select value={referralPageSize} onChange={(event) => { setReferralPageSize(Number(event.target.value)); setReferralPage(1); }} className="rounded-xl border border-slate-200 bg-white px-2 py-1.5 text-[11px] font-bold text-slate-700 outline-none focus:border-red-400">
+              <select value={referralPageSize} onChange={(event) => { setReferralPageSize(Number(event.target.value)); setReferralPage(1); }} className="rounded-xl border border-slate-200 bg-white px-2 py-1.5 text-[13px] font-bold text-slate-700 outline-none focus:border-red-400">
                 {pageSizeOptions.map((option) => <option key={`referral-page-size-${option}`} value={option}>{option}</option>)}
               </select>
             </label>
           </div>
           {referralTotalPages > 1 && (
             <div className="flex flex-wrap items-center gap-1.5">
-              <button type="button" onClick={() => setReferralPage((page) => Math.max(1, page - 1))} disabled={referralPage === 1} className="rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-[11px] font-bold text-slate-700 transition-colors hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50">Sebelumnya</button>
-              {getVisiblePageNumbers(referralPage, referralTotalPages).map((page) => <button key={`referral-page-${page}`} type="button" onClick={() => setReferralPage(page)} className={`min-w-8 rounded-xl px-2.5 py-1.5 text-[11px] font-bold transition-colors ${referralPage === page ? 'bg-red-600 text-white' : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-100'}`}>{page}</button>)}
-              <button type="button" onClick={() => setReferralPage((page) => Math.min(referralTotalPages, page + 1))} disabled={referralPage === referralTotalPages} className="rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-[11px] font-bold text-slate-700 transition-colors hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50">Berikutnya</button>
+              <button type="button" onClick={() => setReferralPage((page) => Math.max(1, page - 1))} disabled={referralPage === 1} className="rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-[13px] font-bold text-slate-700 transition-colors hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50">Sebelumnya</button>
+              {getVisiblePageNumbers(referralPage, referralTotalPages).map((page) => <button key={`referral-page-${page}`} type="button" onClick={() => setReferralPage(page)} className={`min-w-8 rounded-xl px-2.5 py-1.5 text-[13px] font-bold transition-colors ${referralPage === page ? 'bg-red-600 text-white' : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-100'}`}>{page}</button>)}
+              <button type="button" onClick={() => setReferralPage((page) => Math.min(referralTotalPages, page + 1))} disabled={referralPage === referralTotalPages} className="rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-[13px] font-bold text-slate-700 transition-colors hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50">Berikutnya</button>
             </div>
           )}
         </div>
@@ -552,16 +552,16 @@ export function PuskesmasReferralWorkspaceSection(props) {
         <div className="bg-slate-50/80 px-4 py-3 border-b border-slate-200 flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3">
           <div>
             <h2 className="font-bold text-sm text-slate-800 flex items-center gap-2"><ArrowRight className="w-4 h-4 text-red-500" /> Antrean Rujukan Rumah Sakit</h2>
-            <p className="text-[11px] text-slate-500 mt-0.5">Pantau rujukan aktif, lalu arsipkan episode yang sudah selesai atau ditolak ke riwayat rujukan.</p>
+            <p className="text-[13px] text-slate-500 mt-0.5">Pantau rujukan aktif, lalu arsipkan episode yang sudah selesai atau ditolak ke riwayat rujukan.</p>
           </div>
           <div className="flex flex-wrap items-center xl:justify-end gap-2">
-            <button type="button" onClick={() => setReferralViewTab('active')} className={`rounded-full px-3 py-1.5 text-[10px] font-black transition-colors ${referralViewTab === 'active' ? 'bg-red-600 text-white' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'}`}>Rujukan Aktif {activeReferralQueue.length}</button>
-            <button type="button" onClick={() => setReferralViewTab('history')} className={`rounded-full px-3 py-1.5 text-[10px] font-black transition-colors ${referralViewTab === 'history' ? 'bg-slate-900 text-white' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'}`}>Riwayat Rujukan {referralHistoryQueue.length}</button>
+            <button type="button" onClick={() => setReferralViewTab('active')} className={`rounded-full px-3 py-1.5 text-xs font-bold transition-colors ${referralViewTab === 'active' ? 'bg-red-600 text-white' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'}`}>Rujukan Aktif {activeReferralQueue.length}</button>
+            <button type="button" onClick={() => setReferralViewTab('history')} className={`rounded-full px-3 py-1.5 text-xs font-bold transition-colors ${referralViewTab === 'history' ? 'bg-slate-900 text-white' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'}`}>Riwayat Rujukan {referralHistoryQueue.length}</button>
             {referralViewTab === 'history' && (
               <div className="flex flex-wrap items-center gap-2">
-                <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[10px] font-black text-emerald-700">Selesai {referralHistoryStatusCounts.COMPLETED}</span>
-                <span className="rounded-full border border-rose-200 bg-rose-50 px-2.5 py-1 text-[10px] font-black text-rose-700">Ditolak {referralHistoryStatusCounts.REJECTED}</span>
-                <span className="rounded-full border border-red-200 bg-red-50 px-2.5 py-1 text-[10px] font-black text-red-700">Gagal {referralHistoryStatusCounts.FAILED}</span>
+                <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-xs font-bold text-emerald-700">Selesai {referralHistoryStatusCounts.COMPLETED}</span>
+                <span className="rounded-full border border-rose-200 bg-rose-50 px-2.5 py-1 text-xs font-bold text-rose-700">Ditolak {referralHistoryStatusCounts.REJECTED}</span>
+                <span className="rounded-full border border-red-200 bg-red-50 px-2.5 py-1 text-xs font-bold text-red-700">Gagal {referralHistoryStatusCounts.FAILED}</span>
               </div>
             )}
           </div>
@@ -627,14 +627,14 @@ export function PuskesmasReferralWorkspaceSection(props) {
       <aside className="space-y-4">
         <div className="bg-cyan-50/80 rounded-2xl border border-cyan-100 shadow-sm p-4">
           <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-4 mb-4">
-            <p className="text-[10px] uppercase tracking-wider font-bold text-slate-500 mb-3">Distribusi Status Rujukan</p>
+            <p className="text-xs uppercase tracking-wider font-bold text-slate-500 mb-3">Distribusi Status Rujukan</p>
             <div className="grid grid-cols-2 gap-2">
               {['PENDING_CONFIRMATION', 'ACCEPTED_BY_HOSPITAL', 'COMPLETED', 'FAILED'].map((status) => {
                 const statusMeta = getCommunicationStatusMeta(status);
                 const total = allReferralQueue.filter((entry) => entry.status === status).length;
                 return (
                   <div key={status} className="rounded-xl border border-slate-200 bg-slate-50 p-3">
-                    <p className={`text-[10px] uppercase tracking-wider font-bold line-clamp-1 ${statusMeta.tone}`}>{statusMeta.label}</p>
+                    <p className={`text-xs uppercase tracking-wider font-bold line-clamp-1 ${statusMeta.tone}`}>{statusMeta.label}</p>
                     <p className="text-xl font-black text-slate-900 mt-0.5">{total}</p>
                   </div>
                 );
@@ -643,8 +643,8 @@ export function PuskesmasReferralWorkspaceSection(props) {
           </div>
 
           <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-4">
-            <p className="text-[10px] uppercase tracking-wider font-bold text-slate-500 mb-3">Panduan Pengelolaan Rujukan</p>
-            <div className="space-y-2 text-[11px] text-slate-600">
+            <p className="text-xs uppercase tracking-wider font-bold text-slate-500 mb-3">Panduan Pengelolaan Rujukan</p>
+            <div className="space-y-2 text-[13px] text-slate-600">
               <div className="rounded-xl bg-slate-50 border border-slate-200 p-3">
                 <p className="font-bold text-slate-900">Menunggu konfirmasi</p>
                 <p className="mt-0.5">Gunakan saat surat sudah dikirim tetapi RS tujuan belum memberi jawaban.</p>

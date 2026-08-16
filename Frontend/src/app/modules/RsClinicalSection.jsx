@@ -45,28 +45,28 @@ export default function RsClinicalSection({
             <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
               <div className="rounded-xl bg-white border border-blue-100 p-4 min-h-[112px] flex flex-col justify-between">
                 <div>
-                  <p className="text-[10px] uppercase tracking-wider font-bold text-blue-600">L: Length of Stay</p>
+                  <p className="text-xs uppercase tracking-wider font-bold text-blue-600">L: Length of Stay</p>
                   <p className="text-3xl font-black text-slate-900 mt-2">{laceLosScore ?? '-'}</p>
                 </div>
                 <p className="text-xs text-slate-500 mt-3">{formData.los === '' ? 'Isi MRS & KRS terlebih dahulu' : `${formData.los} hari rawat`}</p>
               </div>
               <div className="rounded-xl bg-white border border-blue-100 p-4 min-h-[112px] flex flex-col justify-between">
                 <div>
-                  <p className="text-[10px] uppercase tracking-wider font-bold text-blue-600">A: Acute Admission</p>
+                  <p className="text-xs uppercase tracking-wider font-bold text-blue-600">A: Acute Admission</p>
                   <p className="text-3xl font-black text-slate-900 mt-2">{laceAcuteAdmissionScore ?? '-'}</p>
                 </div>
                 <p className="text-xs text-slate-500 mt-3">{selectedLaceAcuteAdmission?.label || 'Pilih tipe rawat inap'}</p>
               </div>
               <div className="rounded-xl bg-white border border-blue-100 p-4 min-h-[112px] flex flex-col justify-between">
                 <div>
-                  <p className="text-[10px] uppercase tracking-wider font-bold text-blue-600">C: Comorbidity</p>
+                  <p className="text-xs uppercase tracking-wider font-bold text-blue-600">C: Comorbidity</p>
                   <p className="text-3xl font-black text-slate-900 mt-2">{laceComorbidityScore ?? '-'}</p>
                 </div>
                 <p className="text-xs text-slate-500 mt-3">{selectedLaceComorbidity?.points ? `Kategori ${selectedLaceComorbidity.points} poin` : 'Pilih kategori komorbid'}</p>
               </div>
               <div className="rounded-xl bg-white border border-blue-100 p-4 min-h-[112px] flex flex-col justify-between">
                 <div>
-                  <p className="text-[10px] uppercase tracking-wider font-bold text-blue-600">E: Emergency Visits</p>
+                  <p className="text-xs uppercase tracking-wider font-bold text-blue-600">E: Emergency Visits</p>
                   <p className="text-3xl font-black text-slate-900 mt-2">{laceEmergencyVisitScore ?? '-'}</p>
                 </div>
                 <p className="text-xs text-slate-500 mt-3">{selectedLaceEmergencyVisit?.label || 'Pilih riwayat IGD'}</p>
@@ -118,11 +118,11 @@ export default function RsClinicalSection({
               </div>
               <div className="flex items-end gap-4 lg:text-right">
                 <div>
-                  <p className="text-[11px] uppercase tracking-wider font-bold text-slate-500">Skor Total</p>
+                  <p className="text-[13px] uppercase tracking-wider font-bold text-slate-500">Skor Total</p>
                   <p className="text-4xl font-black text-slate-900 mt-1">{laceScore ?? '-'}</p>
                 </div>
                 <div>
-                  <p className="text-[11px] uppercase tracking-wider font-bold text-slate-500">Kategori</p>
+                  <p className="text-[13px] uppercase tracking-wider font-bold text-slate-500">Kategori</p>
                   <p className="text-base font-bold text-blue-700 mt-2">Risiko {riskPreview}</p>
                 </div>
               </div>
@@ -167,7 +167,7 @@ export default function RsClinicalSection({
         </div>
         <div className="mt-4 grid grid-cols-1 gap-4 xl:grid-cols-3">
           <div className="rounded-2xl border border-blue-100 bg-white p-4 shadow-sm">
-            <p className="text-[11px] font-black uppercase tracking-[0.18em] text-slate-500">Tekanan Darah</p>
+            <p className="text-[13px] font-bold uppercase tracking-[0.1em] text-slate-500">Tekanan Darah</p>
             <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div>
                 <label className="block text-xs text-slate-500">Sistolik (mmHg)</label>
@@ -181,8 +181,8 @@ export default function RsClinicalSection({
           </div>
           <div className="rounded-2xl border border-cyan-100 bg-white p-4 shadow-sm">
             <div className="flex items-center justify-between gap-2">
-              <p className="text-[11px] font-black uppercase tracking-[0.18em] text-slate-500">Glukosa</p>
-              <span className="rounded-full bg-cyan-50 px-2.5 py-1 text-[10px] font-bold text-cyan-700">Wajib: GDS</span>
+              <p className="text-[13px] font-bold uppercase tracking-[0.1em] text-slate-500">Glukosa</p>
+              <span className="rounded-full bg-cyan-50 px-2.5 py-1 text-xs font-bold text-cyan-700">Wajib: GDS</span>
             </div>
             <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div>
@@ -192,22 +192,22 @@ export default function RsClinicalSection({
               <div>
                 <label className="block text-xs text-slate-500">GDP (mg/dL)</label>
                 <input type="number" className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5" value={formData.gdp} onChange={e => setFormData({ ...formData, gdp: e.target.value })} />
-                <p className="mt-1 text-[11px] text-slate-400">Opsional</p>
+                <p className="mt-1 text-[13px] text-slate-400">Opsional</p>
               </div>
             </div>
           </div>
           <div className="rounded-2xl border border-amber-100 bg-white p-4 shadow-sm">
-            <p className="text-[11px] font-black uppercase tracking-[0.18em] text-slate-500">Panel Tambahan</p>
+            <p className="text-[13px] font-bold uppercase tracking-[0.1em] text-slate-500">Panel Tambahan</p>
             <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-1">
               <div>
                 <label className="block text-xs text-slate-500">HbA1c (%)</label>
                 <input type="number" step="0.1" className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5" value={formData.hba1c} onChange={e => setFormData({ ...formData, hba1c: e.target.value })} />
-                <p className="mt-1 text-[11px] text-slate-400">Opsional</p>
+                <p className="mt-1 text-[13px] text-slate-400">Opsional</p>
               </div>
               <div>
                 <label className="block text-xs text-slate-500">Kolesterol (mg/dL)</label>
                 <input type="number" className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5" value={formData.cholesterol} onChange={e => setFormData({ ...formData, cholesterol: e.target.value })} />
-                <p className="mt-1 text-[11px] text-slate-400">Opsional</p>
+                <p className="mt-1 text-[13px] text-slate-400">Opsional</p>
               </div>
             </div>
           </div>

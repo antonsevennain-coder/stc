@@ -866,7 +866,7 @@ export default function ModulKader({ patients, alerts = [], syncLog = [], curren
         tone: alertCount > 0 ? 'warning' : 'success',
         title: alertCount > 0 ? 'Kunjungan terkirim dengan alert baru' : 'Kunjungan berhasil dikirim',
         message: alertCount > 0
-          ? `Sistem CDSS memicu ${alertCount} alert baru dari hasil visit ${patient.name}.`
+          ? `Sistem mendeteksi ${alertCount} peringatan baru dari hasil kunjungan ${patient.name}.`
           : `Data kunjungan ${patient.name} berhasil disinkronkan dan belum memicu alert baru.`,
       });
       setVisitConfirmationState(null);
@@ -896,10 +896,10 @@ export default function ModulKader({ patients, alerts = [], syncLog = [], curren
               <div className={`w-12 h-12 rounded-2xl ${kaderEmptyState?.iconTone || 'bg-white/15'} flex items-center justify-center mb-4 shadow-sm`}>
                 <EmptyStateIcon className="w-6 h-6" />
               </div>
-              <p className={`text-[10px] uppercase tracking-[0.24em] font-bold ${kaderEmptyState?.eyebrowTone || 'text-emerald-50/85'}`}>{kaderEmptyState?.eyebrow || 'Kader STC'}</p>
+              <p className={`text-xs uppercase tracking-[0.12em] font-bold ${kaderEmptyState?.eyebrowTone || 'text-emerald-50/85'}`}>{kaderEmptyState?.eyebrow || 'Kader STC'}</p>
               <h2 className={`text-xl font-bold tracking-tight mt-2 ${kaderEmptyState?.titleTone || 'text-white'}`}>{kaderEmptyState?.title || 'Kader STC'}</h2>
-              <p className={`text-sm mt-2 leading-relaxed ${kaderEmptyState?.descriptionTone || 'text-emerald-50'}`}>{kaderEmptyState?.description || 'Belum ada pasien yang tersedia untuk kunjungan rumah dari backend.'}</p>
-              <p className={`text-xs mt-3 leading-relaxed ${kaderEmptyState?.guidanceTone || 'text-emerald-50/90'}`}>{kaderEmptyState?.guidance || ''}</p>
+              <p className={`text-base mt-2 leading-relaxed ${kaderEmptyState?.descriptionTone || 'text-emerald-50'}`}>{kaderEmptyState?.description || 'Belum ada pasien yang tersedia untuk kunjungan rumah dari backend.'}</p>
+              <p className={`text-sm mt-3 leading-relaxed ${kaderEmptyState?.guidanceTone || 'text-emerald-50/90'}`}>{kaderEmptyState?.guidance || ''}</p>
 
               <div className="mt-5 flex flex-wrap gap-3">
                 <button
@@ -909,20 +909,20 @@ export default function ModulKader({ patients, alerts = [], syncLog = [], curren
                       window.location.reload();
                     }
                   }}
-                  className={`rounded-2xl px-4 py-2.5 text-xs font-bold transition-colors ${kaderEmptyState?.primaryButtonTone || 'bg-white text-emerald-700 hover:bg-emerald-50'}`}
+                  className={`rounded-2xl px-4 py-2.5 text-sm font-bold transition-colors ${kaderEmptyState?.primaryButtonTone || 'bg-white text-emerald-700 hover:bg-emerald-50'}`}
                 >
                   Muat ulang data
                 </button>
                 <button
                   type="button"
                   onClick={onLogout}
-                  className={`rounded-2xl px-4 py-2.5 text-xs font-bold transition-colors ${kaderEmptyState?.secondaryButtonTone || 'border-white/25 bg-white/10 text-white hover:bg-white/15'}`}
+                  className={`rounded-2xl px-4 py-2.5 text-sm font-bold transition-colors ${kaderEmptyState?.secondaryButtonTone || 'border-white/25 bg-white/10 text-white hover:bg-white/15'}`}
                 >
                   Keluar
                 </button>
               </div>
 
-              <div className="mt-5 grid gap-3 text-xs sm:grid-cols-2">
+              <div className="mt-5 grid gap-3 text-sm sm:grid-cols-2">
                 <div className={`rounded-2xl border px-4 py-3 ${kaderEmptyState?.statCardTone || 'bg-white/10 border-white/10'}`}>
                   <p className={kaderEmptyState?.statLabelTone || 'text-emerald-100'}>Akun</p>
                   <p className="mt-1 font-bold text-white">{kaderAccountName}</p>
@@ -947,8 +947,8 @@ export default function ModulKader({ patients, alerts = [], syncLog = [], curren
         <div className={`bg-gradient-to-b from-emerald-700 via-emerald-600 to-emerald-500 text-white px-5 pb-5 shrink-0 shadow-sm relative z-10 ${showDeviceShell ? 'pt-10' : 'pt-3'}`} style={mobileHeaderStyle}>
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0 flex-1 pr-2">
-              <p className="text-[10px] uppercase tracking-[0.28em] text-emerald-100 font-semibold">Kaderku</p>
-              <p className="mt-1 truncate text-base font-black leading-tight text-white">{kaderAccountName}</p>
+              <p className="text-xs uppercase tracking-[0.14em] text-emerald-100 font-semibold">Kaderku</p>
+              <p className="mt-1 truncate text-base font-bold leading-tight text-white">{kaderAccountName}</p>
             </div>
             <div className="shrink-0">
               <ModuleNotificationCenter
@@ -998,13 +998,13 @@ export default function ModulKader({ patients, alerts = [], syncLog = [], curren
               />
             </div>
           </div>
-          <div className="grid grid-cols-2 gap-3 text-xs mt-4">
+          <div className="grid grid-cols-2 gap-3 text-sm mt-4">
             <div className="rounded-2xl bg-white/12 border border-white/10 px-3 py-2.5 backdrop-blur-sm">
               <p className="text-emerald-100">Tanggal kunjungan</p>
               <p className="font-bold mt-0.5">{todayLabel}</p>
             </div>
             <div className="rounded-2xl bg-white/12 border border-white/10 px-3 py-2.5 backdrop-blur-sm">
-              <p className="text-emerald-100">Progress input</p>
+              <p className="text-emerald-100">Kelengkapan isian</p>
               <p className="font-bold mt-0.5">{visitProgress}/4 langkah</p>
             </div>
           </div>
@@ -1019,13 +1019,13 @@ export default function ModulKader({ patients, alerts = [], syncLog = [], curren
                     <UserX className="h-4 w-4" />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="text-sm font-black">{assignmentChangeBanner.title}</p>
-                    <p className="mt-1 text-xs leading-relaxed opacity-90">{assignmentChangeBanner.message}</p>
+                    <p className="text-base font-bold">{assignmentChangeBanner.title}</p>
+                    <p className="mt-1 text-sm leading-relaxed opacity-90">{assignmentChangeBanner.message}</p>
                   </div>
                   <button
                     type="button"
                     onClick={() => setAssignmentChangeBanner(null)}
-                    className="shrink-0 rounded-full border border-current/15 px-2 py-1 text-[10px] font-bold uppercase tracking-[0.18em] opacity-80 transition-opacity hover:opacity-100"
+                    className="shrink-0 rounded-full border border-current/15 px-2 py-1 text-xs font-bold uppercase tracking-[0.1em] opacity-80 transition-opacity hover:opacity-100"
                   >
                     Tutup
                   </button>
@@ -1042,13 +1042,13 @@ export default function ModulKader({ patients, alerts = [], syncLog = [], curren
                     {expeditedControlSubmitFeedback.tone === 'error' ? <XCircle className="h-4 w-4" /> : expeditedControlSubmitFeedback.tone === 'warning' ? <AlertTriangle className="h-4 w-4" /> : <CheckCircle className="h-4 w-4" />}
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="text-sm font-black">{expeditedControlSubmitFeedback.title}</p>
-                    <p className="mt-1 text-xs leading-relaxed opacity-90">{expeditedControlSubmitFeedback.message}</p>
+                    <p className="text-base font-bold">{expeditedControlSubmitFeedback.title}</p>
+                    <p className="mt-1 text-sm leading-relaxed opacity-90">{expeditedControlSubmitFeedback.message}</p>
                   </div>
                   <button
                     type="button"
                     onClick={() => setExpeditedControlSubmitFeedback(null)}
-                    className="shrink-0 rounded-full border border-current/15 px-2 py-1 text-[10px] font-bold uppercase tracking-[0.18em] opacity-80 transition-opacity hover:opacity-100"
+                    className="shrink-0 rounded-full border border-current/15 px-2 py-1 text-xs font-bold uppercase tracking-[0.1em] opacity-80 transition-opacity hover:opacity-100"
                   >
                     Tutup
                   </button>
@@ -1065,13 +1065,13 @@ export default function ModulKader({ patients, alerts = [], syncLog = [], curren
                     {visitSubmitFeedback.tone === 'error' ? <XCircle className="h-4 w-4" /> : <CheckCircle className="h-4 w-4" />}
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="text-sm font-black">{visitSubmitFeedback.title}</p>
-                    <p className="mt-1 text-xs leading-relaxed opacity-90">{visitSubmitFeedback.message}</p>
+                    <p className="text-base font-bold">{visitSubmitFeedback.title}</p>
+                    <p className="mt-1 text-sm leading-relaxed opacity-90">{visitSubmitFeedback.message}</p>
                   </div>
                   <button
                     type="button"
                     onClick={() => setVisitSubmitFeedback(null)}
-                    className="shrink-0 rounded-full border border-current/15 px-2 py-1 text-[10px] font-bold uppercase tracking-[0.18em] opacity-80 transition-opacity hover:opacity-100"
+                    className="shrink-0 rounded-full border border-current/15 px-2 py-1 text-xs font-bold uppercase tracking-[0.1em] opacity-80 transition-opacity hover:opacity-100"
                   >
                     Tutup
                   </button>
@@ -1083,27 +1083,29 @@ export default function ModulKader({ patients, alerts = [], syncLog = [], curren
           {selectedPatient ? (
             <div className="px-4 pt-4">
               <div className={`rounded-[1.5rem] border px-4 py-4 shadow-sm ${expeditedControlStatusMeta ? expeditedControlStatusMeta.tone : 'border-emerald-200 bg-white text-slate-800'}`}>
-                <div className="flex items-start gap-3">
-                  <div className={`mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl ${expeditedControlStatusMeta ? 'bg-white/70 text-current' : 'bg-emerald-50 text-emerald-700'}`}>
-                    <ExpeditedControlStatusIcon className="h-4 w-4" />
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <p className="text-sm font-black">{expeditedControlStatusMeta?.label || 'Eskalasi ke kontrol cepat Puskesmas'}</p>
-                      {expeditedControlStatusMeta ? <span className={`rounded-full px-2.5 py-1 text-[10px] font-black uppercase tracking-[0.18em] ${expeditedControlStatusMeta.badgeClass}`}>{expeditedControlStatusMeta.shortLabel}</span> : null}
+                <div className="flex flex-col gap-3 sm:flex-row sm:items-start">
+                  <div className="flex min-w-0 flex-1 items-start gap-3">
+                    <div className={`mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl ${expeditedControlStatusMeta ? 'bg-white/70 text-current' : 'bg-emerald-50 text-emerald-700'}`}>
+                      <ExpeditedControlStatusIcon className="h-4 w-4" />
                     </div>
-                    <p className="mt-1 text-xs leading-relaxed opacity-90">
-                      {expeditedControlStatusMeta
-                        ? `${expeditedControlRequest?.reason || expeditedControlStatusMeta.helperText}${expeditedControlRequest?.responseNote ? ` | Respons: ${expeditedControlRequest.responseNote}` : ''}`
-                        : 'Gunakan bila hasil kunjungan menunjukkan pasien perlu dilihat Puskesmas lebih cepat dari jadwal kontrol reguler.'}
-                    </p>
-                    {expeditedControlStatusMeta?.helperText ? <p className="mt-2 text-[11px] font-medium opacity-80">{expeditedControlStatusMeta.helperText}</p> : null}
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <p className="text-base font-bold">{expeditedControlStatusMeta?.label || 'Eskalasi ke kontrol cepat Puskesmas'}</p>
+                        {expeditedControlStatusMeta ? <span className={`rounded-full px-2.5 py-1 text-xs font-bold uppercase tracking-[0.1em] ${expeditedControlStatusMeta.badgeClass}`}>{expeditedControlStatusMeta.shortLabel}</span> : null}
+                      </div>
+                      <p className="mt-1 text-sm leading-relaxed opacity-90">
+                        {expeditedControlStatusMeta
+                          ? `${expeditedControlRequest?.reason || expeditedControlStatusMeta.helperText}${expeditedControlRequest?.responseNote ? ` | Respons: ${expeditedControlRequest.responseNote}` : ''}`
+                          : 'Gunakan bila hasil kunjungan menunjukkan pasien perlu dilihat Puskesmas lebih cepat dari jadwal kontrol reguler.'}
+                      </p>
+                      {expeditedControlStatusMeta?.helperText ? <p className="mt-2 text-[13px] font-medium opacity-80">{expeditedControlStatusMeta.helperText}</p> : null}
+                    </div>
                   </div>
                   <button
                     type="button"
                     onClick={handleOpenExpeditedControlDialog}
                     disabled={isSubmittingExpeditedControl || expeditedControlRequest?.status === 'REQUESTED'}
-                    className="shrink-0 rounded-2xl bg-emerald-600 px-3 py-2 text-xs font-bold text-white transition-colors hover:bg-emerald-700 disabled:cursor-not-allowed disabled:bg-emerald-300"
+                    className="w-full shrink-0 rounded-2xl bg-emerald-600 px-3 py-2.5 text-sm font-bold text-white transition-colors hover:bg-emerald-700 disabled:cursor-not-allowed disabled:bg-emerald-300 sm:w-auto sm:py-2"
                   >
                     {expeditedControlRequest?.status === 'REQUESTED' ? 'Menunggu respons' : expeditedControlStatusMeta?.actionLabel || 'Minta kontrol cepat'}
                   </button>
@@ -1189,20 +1191,20 @@ export default function ModulKader({ patients, alerts = [], syncLog = [], curren
                   key={item.id}
                   type="button"
                   onClick={() => setActiveScreen(item.id)}
-                  className={`rounded-2xl px-3 py-2.5 text-center transition-colors ${isActive ? 'bg-emerald-600 text-white shadow-lg shadow-emerald-600/20' : 'bg-slate-100 text-slate-500 hover:bg-slate-200'}`}
+                  className={`rounded-2xl px-2 py-2.5 text-center transition-colors ${isActive ? 'bg-emerald-600 text-white shadow-lg shadow-emerald-600/20' : 'bg-slate-100 text-slate-500 hover:bg-slate-200'}`}
                 >
                   <Icon className="w-4 h-4 mx-auto" />
-                  <span className="block text-[11px] font-semibold mt-1">{item.label}</span>
+                  <span className="block text-xs font-semibold mt-1 leading-tight">{item.label}</span>
                 </button>
               );
             })}
             <button
               type="button"
               onClick={onLogout}
-              className="rounded-2xl px-3 py-2.5 text-center transition-colors bg-slate-100 text-slate-500 hover:bg-slate-200"
+              className="rounded-2xl px-2 py-2.5 text-center transition-colors bg-slate-100 text-slate-500 hover:bg-slate-200"
             >
               <LogOut className="w-4 h-4 mx-auto" />
-              <span className="block text-[11px] font-semibold mt-1">Keluar</span>
+              <span className="block text-xs font-semibold mt-1 leading-tight">Keluar</span>
             </button>
           </div>
         </div>
@@ -1216,44 +1218,44 @@ export default function ModulKader({ patients, alerts = [], syncLog = [], curren
                     <ClipboardCheck className="h-5 w-5" />
                   </div>
                   <div>
-                    <p className="text-[10px] font-black uppercase tracking-[0.22em] text-emerald-700">Konfirmasi Kirim</p>
-                    <h3 className="mt-1 text-lg font-black text-slate-900">Sinkronkan hasil kunjungan kader?</h3>
-                    <p className="mt-1 text-sm text-slate-500">Data akan dikirim ke sistem STC dan langsung dievaluasi oleh CDSS Puskesmas.</p>
+                    <p className="text-xs font-bold uppercase tracking-[0.12em] text-emerald-700">Konfirmasi Kirim</p>
+                    <h3 className="mt-1 text-lg font-bold text-slate-900">Sinkronkan hasil kunjungan kader?</h3>
+                    <p className="mt-1 text-base text-slate-500">Data dikirim ke sistem STC dan langsung diperiksa sistem peringatan Puskesmas.</p>
                   </div>
                 </div>
               </div>
 
               <div className="space-y-4 px-5 py-4">
                 <div className="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3">
-                  <p className="font-black text-slate-900">{visitConfirmationState.patient.name}</p>
-                  <p className="mt-1 text-xs text-slate-500">Kontrol {visitConfirmationState.patient.appointmentDate || '-'} • {visitConfirmationState.patient.followUpFacility || 'Fasilitas belum diisi'}</p>
+                  <p className="font-bold text-slate-900">{visitConfirmationState.patient.name}</p>
+                  <p className="mt-1 text-sm text-slate-500">Kontrol {visitConfirmationState.patient.appointmentDate || '-'} • {visitConfirmationState.patient.followUpFacility || 'Fasilitas belum diisi'}</p>
                 </div>
 
-                <div className="grid grid-cols-2 gap-3 text-xs">
+                <div className="grid grid-cols-2 gap-3 text-sm">
                   <div className="rounded-2xl border border-slate-200 bg-white px-3 py-3">
                     <p className="font-bold uppercase tracking-wider text-slate-500">Tekanan darah</p>
-                    <p className="mt-1 text-base font-black text-slate-900">{visitConfirmationState.payload.sys}/{visitConfirmationState.payload.dia}</p>
+                    <p className="mt-1 text-base font-bold text-slate-900">{visitConfirmationState.payload.sys}/{visitConfirmationState.payload.dia}</p>
                   </div>
                   <div className="rounded-2xl border border-slate-200 bg-white px-3 py-3">
                     <p className="font-bold uppercase tracking-wider text-slate-500">Gula darah</p>
-                    <p className="mt-1 text-base font-black text-slate-900">{visitConfirmationState.payload.gds ?? '-'} <span className="text-[10px] font-medium text-slate-400">mg/dL</span></p>
+                    <p className="mt-1 text-base font-bold text-slate-900">{visitConfirmationState.payload.gds ?? '-'} <span className="text-xs font-medium text-slate-400">mg/dL</span></p>
                   </div>
                   <div className="rounded-2xl border border-slate-200 bg-white px-3 py-3 col-span-2">
                     <p className="font-bold uppercase tracking-wider text-slate-500">Kepatuhan obat & gejala</p>
-                    <p className="mt-1 text-sm font-semibold text-slate-800">Kepatuhan keseluruhan: {visitConfirmationState.payload.adherence}</p>
-                    <p className="mt-1 text-xs text-slate-500">{visitConfirmationState.medicationSummary.nonAdherentEntries.length > 0 ? `${visitConfirmationState.medicationSummary.nonAdherentEntries.length} regimen obat belum dikonfirmasi` : 'Semua regimen obat discharge sudah dikonfirmasi sesuai rute pemberian.'}</p>
+                    <p className="mt-1 text-base font-semibold text-slate-800">Kepatuhan keseluruhan: {visitConfirmationState.payload.adherence}</p>
+                    <p className="mt-1 text-sm text-slate-500">{visitConfirmationState.medicationSummary.nonAdherentEntries.length > 0 ? `${visitConfirmationState.medicationSummary.nonAdherentEntries.length} regimen obat belum dikonfirmasi` : 'Semua regimen obat discharge sudah dikonfirmasi sesuai rute pemberian.'}</p>
                     {visitConfirmationState.medicationSummary.nonAdherentEntries.length > 0 ? (
                       <div className="mt-2 space-y-1.5">
                         {visitConfirmationState.medicationSummary.nonAdherentEntries.map((entry) => (
-                          <p key={entry.key} className="text-xs text-slate-600">{entry.medication.name}: {getMedicationAdministrationCopy(normalizeMedicationRoute(entry.medication).route).negativePast}{entry.reason ? ` (${entry.reason})` : ''}</p>
+                          <p key={entry.key} className="text-sm text-slate-600">{entry.medication.name}: {getMedicationAdministrationCopy(normalizeMedicationRoute(entry.medication).route).negativePast}{entry.reason ? ` (${entry.reason})` : ''}</p>
                         ))}
                       </div>
                     ) : null}
-                    {visitConfirmationState.payload.notes ? <p className="mt-2 text-xs text-slate-600 line-clamp-3">Catatan: {visitConfirmationState.payload.notes}</p> : null}
+                    {visitConfirmationState.payload.notes ? <p className="mt-2 text-sm text-slate-600 line-clamp-3">Catatan: {visitConfirmationState.payload.notes}</p> : null}
                   </div>
                 </div>
 
-                <div className="rounded-2xl border border-amber-100 bg-amber-50 px-4 py-3 text-xs text-amber-800">
+                <div className="rounded-2xl border border-amber-100 bg-amber-50 px-4 py-3 text-sm text-amber-800">
                   Pastikan hasil ukur sudah final. Setelah dikirim, sistem dapat membuat alert baru untuk ditindaklanjuti Puskesmas.
                 </div>
               </div>
@@ -1263,7 +1265,7 @@ export default function ModulKader({ patients, alerts = [], syncLog = [], curren
                   type="button"
                   onClick={() => setVisitConfirmationState(null)}
                   disabled={isSubmittingVisit}
-                  className="rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-bold text-slate-700 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="rounded-2xl border border-slate-200 bg-white px-4 py-3 text-base font-bold text-slate-700 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   Batal
                 </button>
@@ -1271,7 +1273,7 @@ export default function ModulKader({ patients, alerts = [], syncLog = [], curren
                   type="button"
                   onClick={handleConfirmSubmit}
                   disabled={isSubmittingVisit}
-                  className="inline-flex items-center justify-center gap-2 rounded-2xl bg-emerald-600 px-4 py-3 text-sm font-bold text-white transition-colors hover:bg-emerald-700 disabled:cursor-not-allowed disabled:bg-emerald-300"
+                  className="inline-flex items-center justify-center gap-2 rounded-2xl bg-emerald-600 px-4 py-3 text-base font-bold text-white transition-colors hover:bg-emerald-700 disabled:cursor-not-allowed disabled:bg-emerald-300"
                 >
                   <ClipboardCheck className="h-4 w-4" /> {isSubmittingVisit ? 'Mengirim...' : 'Ya, Kirim ke Sistem'}
                 </button>
@@ -1289,31 +1291,31 @@ export default function ModulKader({ patients, alerts = [], syncLog = [], curren
                     <Calendar className="h-5 w-5" />
                   </div>
                   <div>
-                    <p className="text-[10px] font-black uppercase tracking-[0.22em] text-emerald-700">Eskalasi Kader</p>
-                    <h3 className="mt-1 text-lg font-black text-slate-900">Minta kontrol dipercepat untuk pasien ini?</h3>
-                    <p className="mt-1 text-sm text-slate-500">Permintaan akan masuk ke antrean prioritas Puskesmas.</p>
+                    <p className="text-xs font-bold uppercase tracking-[0.12em] text-emerald-700">Eskalasi Kader</p>
+                    <h3 className="mt-1 text-lg font-bold text-slate-900">Minta kontrol dipercepat untuk pasien ini?</h3>
+                    <p className="mt-1 text-base text-slate-500">Permintaan akan masuk ke antrean prioritas Puskesmas.</p>
                   </div>
                 </div>
               </div>
 
               <div className="space-y-4 px-5 py-4">
                 <div className="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3">
-                  <p className="font-black text-slate-900">{selectedPatient?.name}</p>
-                  <p className="mt-1 text-xs text-slate-500">Kontrol {selectedPatient?.appointmentDate || '-'} • {selectedPatient?.followUpFacility || 'Fasilitas belum diisi'}</p>
+                  <p className="font-bold text-slate-900">{selectedPatient?.name}</p>
+                  <p className="mt-1 text-sm text-slate-500">Kontrol {selectedPatient?.appointmentDate || '-'} • {selectedPatient?.followUpFacility || 'Fasilitas belum diisi'}</p>
                 </div>
                 <textarea
                   value={expeditedControlDialog.reason}
                   onChange={(event) => setExpeditedControlDialog((current) => ({ ...current, reason: event.target.value }))}
-                  className="w-full min-h-[110px] rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:border-emerald-500"
+                  className="w-full min-h-[110px] rounded-2xl border border-slate-200 bg-white px-4 py-3 text-base outline-none focus:border-emerald-500"
                   placeholder="Contoh: pasien sesak, TD memburuk, tidak stabil, atau keluarga meminta diperiksa lebih cepat."
                 />
                 <input
                   type="date"
                   value={expeditedControlDialog.preferredDate}
                   onChange={(event) => setExpeditedControlDialog((current) => ({ ...current, preferredDate: event.target.value }))}
-                  className="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:border-emerald-500"
+                  className="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-base outline-none focus:border-emerald-500"
                 />
-                <div className="rounded-2xl border border-amber-100 bg-amber-50 px-4 py-3 text-xs text-amber-800">
+                <div className="rounded-2xl border border-amber-100 bg-amber-50 px-4 py-3 text-sm text-amber-800">
                   Permintaan dari kader memakai SLA 12 jam agar antrean Puskesmas bisa mengutamakan kasus lapangan yang memburuk.
                 </div>
               </div>
@@ -1323,7 +1325,7 @@ export default function ModulKader({ patients, alerts = [], syncLog = [], curren
                   type="button"
                   onClick={() => setExpeditedControlDialog({ open: false, reason: '', preferredDate: '' })}
                   disabled={isSubmittingExpeditedControl}
-                  className="rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-bold text-slate-700 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="rounded-2xl border border-slate-200 bg-white px-4 py-3 text-base font-bold text-slate-700 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   Batal
                 </button>
@@ -1331,7 +1333,7 @@ export default function ModulKader({ patients, alerts = [], syncLog = [], curren
                   type="button"
                   onClick={handleSubmitExpeditedControl}
                   disabled={isSubmittingExpeditedControl || !expeditedControlDialog.reason.trim()}
-                  className="inline-flex items-center justify-center gap-2 rounded-2xl bg-emerald-600 px-4 py-3 text-sm font-bold text-white transition-colors hover:bg-emerald-700 disabled:cursor-not-allowed disabled:bg-emerald-300"
+                  className="inline-flex items-center justify-center gap-2 rounded-2xl bg-emerald-600 px-4 py-3 text-base font-bold text-white transition-colors hover:bg-emerald-700 disabled:cursor-not-allowed disabled:bg-emerald-300"
                 >
                   <Calendar className="h-4 w-4" /> {isSubmittingExpeditedControl ? 'Mengirim...' : 'Kirim ke Puskesmas'}
                 </button>

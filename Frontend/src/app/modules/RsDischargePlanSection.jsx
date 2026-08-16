@@ -106,19 +106,19 @@ export default function RsDischargePlanSection({
             <div className="mt-2 rounded-xl border border-slate-200 bg-slate-50 p-2.5">
               <div className="flex items-start justify-between gap-2">
                 <div>
-                  <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Detail Fasilitas</p>
+                  <p className="text-xs font-bold uppercase tracking-wider text-slate-500">Detail Fasilitas</p>
                   <p className="text-xs font-bold text-slate-900 mt-0.5">{selectedFollowUpFacility?.name || recommendedPuskesmas?.name || 'Belum ada fasilitas dipilih'}</p>
-                  <p className="text-[11px] text-slate-500 mt-0.5">{selectedFollowUpFacility ? `${selectedFollowUpFacility.type} • ${selectedFollowUpFacility.address}` : recommendedPuskesmas ? `${recommendedPuskesmas.type} • ${recommendedPuskesmas.address}` : 'Isi alamat pasien agar fasilitas follow-up terarah.'}</p>
+                  <p className="text-[13px] text-slate-500 mt-0.5">{selectedFollowUpFacility ? `${selectedFollowUpFacility.type} • ${selectedFollowUpFacility.address}` : recommendedPuskesmas ? `${recommendedPuskesmas.type} • ${recommendedPuskesmas.address}` : 'Isi alamat pasien agar fasilitas follow-up terarah.'}</p>
                   {recommendedPuskesmas?.matchReasons?.length > 0 && (
-                    <p className="text-[10px] text-cyan-700 mt-1.5">Kecocokan alamat: {recommendedPuskesmas.matchReasons.join(', ')}</p>
+                    <p className="text-xs text-cyan-700 mt-1.5">Kecocokan alamat: {recommendedPuskesmas.matchReasons.join(', ')}</p>
                   )}
                   <div className="mt-1.5 inline-flex items-center gap-1.5">
-                    <span className={`px-2 py-0.5 rounded-full text-[9px] font-bold ${routingQuality.tone}`}>{routingQuality.label}</span>
-                    <span className="text-[10px] text-slate-500">{routingQuality.note}</span>
+                    <span className={`px-2 py-0.5 rounded-full text-[11px] font-bold ${routingQuality.tone}`}>{routingQuality.label}</span>
+                    <span className="text-xs text-slate-500">{routingQuality.note}</span>
                   </div>
                 </div>
                 {recommendedPuskesmas && formData.followUpFacility !== recommendedPuskesmas.name && (
-                  <button type="button" onClick={() => setFormData({ ...formData, followUpFacility: recommendedPuskesmas.name })} className="shrink-0 rounded-lg bg-cyan-600 hover:bg-cyan-700 text-white px-2.5 py-1.5 text-[10px] font-bold transition-colors">
+                  <button type="button" onClick={() => setFormData({ ...formData, followUpFacility: recommendedPuskesmas.name })} className="shrink-0 rounded-lg bg-cyan-600 hover:bg-cyan-700 text-white px-2.5 py-1.5 text-xs font-bold transition-colors">
                     Gunakan rekomendasi
                   </button>
                 )}
@@ -126,7 +126,7 @@ export default function RsDischargePlanSection({
             </div>
             {recommendedPuskesmasOptions.length > 0 && !selectedFacilityIsRecommended && (
               <div className="mt-2 rounded-xl border border-amber-200 bg-amber-50 p-2.5">
-                <label className="block text-[10px] font-bold uppercase tracking-wider text-amber-700 mb-1">Alasan Override Fasilitas</label>
+                <label className="block text-xs font-bold uppercase tracking-wider text-amber-700 mb-1">Alasan Override Fasilitas</label>
                 <textarea
                   value={formData.followUpOverrideReason}
                   onChange={e => setFormData({ ...formData, followUpOverrideReason: e.target.value })}
@@ -168,7 +168,7 @@ export default function RsDischargePlanSection({
               className="mr-2"
             />
             <span className="font-bold text-xs text-slate-800">Buat akun keluarga</span>
-            <p className="mt-0.5 text-[10px] text-slate-500">Username otomatis untuk pendamping.</p>
+            <p className="mt-0.5 text-xs text-slate-500">Username otomatis untuk pendamping.</p>
           </label>
           <label className={`rounded-xl border p-2.5 cursor-pointer transition-colors ${formData.accessAccountMode === 'pasien' ? 'border-violet-400 bg-white shadow-sm' : 'border-violet-200 bg-violet-50/40 hover:bg-white'}`}>
             <input
@@ -180,7 +180,7 @@ export default function RsDischargePlanSection({
               className="mr-2"
             />
             <span className="font-bold text-xs text-slate-800">Buat akun pasien</span>
-            <p className="mt-0.5 text-[10px] text-slate-500">Jika pasien memantau sendiri.</p>
+            <p className="mt-0.5 text-xs text-slate-500">Jika pasien memantau sendiri.</p>
           </label>
           <label className={`rounded-xl border p-2.5 cursor-pointer transition-colors ${formData.accessAccountMode === 'none' ? 'border-violet-400 bg-white shadow-sm' : 'border-violet-200 bg-violet-50/40 hover:bg-white'}`}>
             <input
@@ -192,7 +192,7 @@ export default function RsDischargePlanSection({
               className="mr-2"
             />
             <span className="font-bold text-xs text-slate-800">Jangan buat sekarang</span>
-            <p className="mt-0.5 text-[10px] text-slate-500">Akan dibuat belakangan.</p>
+            <p className="mt-0.5 text-xs text-slate-500">Akan dibuat belakangan.</p>
           </label>
         </div>
       </div>

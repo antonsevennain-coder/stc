@@ -1284,7 +1284,7 @@ export default function App() {
                   <span className="relative inline-flex shrink-0">
                     <tab.icon className={`${isRsOrPuskesmasRole ? 'w-4 h-4' : 'w-5 h-5'} ${isTabActive(tab) ? tab.iconActive : ''}`} />
                     {tab.id === 'PASIEN' && patientUnreadBackendAlertCount > 0 && (
-                      <span className="absolute -right-2 -top-2 min-w-5 rounded-full bg-rose-500 px-1.5 py-0.5 text-[10px] font-black leading-none text-white">
+                      <span className="absolute -right-2 -top-2 min-w-5 rounded-full bg-rose-500 px-1.5 py-0.5 text-xs font-bold leading-none text-white">
                         {patientUnreadBackendAlertCount > 9 ? '9+' : patientUnreadBackendAlertCount}
                       </span>
                     )}

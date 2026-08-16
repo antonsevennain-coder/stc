@@ -39,8 +39,8 @@ export default function PuskesmasAlertsSection({
               <AlertTriangle className="w-4 h-4 text-orange-500" /> Alert dan Tindak Lanjut
             </h2>
             <div className="flex items-center gap-1.5">
-              <span className="text-[10px] bg-red-100 text-red-700 px-2 py-0.5 rounded-full font-bold">{merahAlerts.length} Merah</span>
-              <span className="text-[10px] bg-yellow-100 text-yellow-700 px-2 py-0.5 rounded-full font-bold">{kuningAlerts.length} Kuning</span>
+              <span className="text-xs bg-red-100 text-red-700 px-2 py-0.5 rounded-full font-bold">{merahAlerts.length} Merah</span>
+              <span className="text-xs bg-yellow-100 text-yellow-700 px-2 py-0.5 rounded-full font-bold">{kuningAlerts.length} Kuning</span>
             </div>
           </div>
           <div className="divide-y divide-slate-100 bg-white">
@@ -67,7 +67,7 @@ export default function PuskesmasAlertsSection({
                     <div className="flex flex-wrap items-center gap-2 mb-1">
                       <h3 className="font-bold text-slate-900 truncate">{alertCard.patientName}</h3>
                       <span className="text-xs text-slate-500 bg-white border px-1.5 py-0.5 rounded shadow-sm">{alertCard.timestamp}</span>
-                      {isGroupedEmergency && <span className="text-[10px] bg-red-100 text-red-700 px-2 py-0.5 rounded-full font-bold">{alertCard.alerts.length} emergensi digabung</span>}
+                      {isGroupedEmergency && <span className="text-xs bg-red-100 text-red-700 px-2 py-0.5 rounded-full font-bold">{alertCard.alerts.length} emergensi digabung</span>}
                     </div>
                     {alertCard.alerts.length === 1 ? (
                       <p className={`text-xs font-semibold leading-snug ${alertCard.level === 'MERAH' ? 'text-red-700' : 'text-yellow-700'}`}>
@@ -77,7 +77,7 @@ export default function PuskesmasAlertsSection({
                       <div className="space-y-2">
                         {alertCard.alerts.map((item) => (
                           <div key={item.id} className="rounded-xl border border-red-100 bg-white/80 px-3 py-2.5">
-                            <p className="text-[11px] font-semibold leading-snug text-red-700">{item.message}</p>
+                            <p className="text-[13px] font-semibold leading-snug text-red-700">{item.message}</p>
                           </div>
                         ))}
                       </div>
@@ -86,14 +86,14 @@ export default function PuskesmasAlertsSection({
                       <Info className="w-3 h-3" /> Dipicu oleh: {alertCard.source}
                     </p>
                     <div className="mt-3 space-y-2">
-                      <div className={`rounded-xl border px-3 py-2.5 text-[11px] ${alertAction.actionType === 'REFER_TO_HOSPITAL' ? 'border-red-200 bg-red-50 text-red-800' : alertAction.actionType === 'CALL_PATIENT' ? 'border-amber-200 bg-amber-50 text-amber-800' : 'border-slate-200 bg-white text-slate-700'}`}>
-                        <p className="text-[9px] uppercase tracking-wider font-bold mb-1">Tindakan</p>
+                      <div className={`rounded-xl border px-3 py-2.5 text-[13px] ${alertAction.actionType === 'REFER_TO_HOSPITAL' ? 'border-red-200 bg-red-50 text-red-800' : alertAction.actionType === 'CALL_PATIENT' ? 'border-amber-200 bg-amber-50 text-amber-800' : 'border-slate-200 bg-white text-slate-700'}`}>
+                        <p className="text-[11px] uppercase tracking-wider font-bold mb-1">Tindakan</p>
                         <p className="font-semibold leading-snug">{alertAction.recommendedAction}</p>
-                        <p className="text-[10px] mt-1 opacity-80">Tujuan eskalasi: {alertAction.escalationTarget}</p>
+                        <p className="text-xs mt-1 opacity-80">Tujuan eskalasi: {alertAction.escalationTarget}</p>
                       </div>
                       {alertAction.actionType === 'REFER_TO_HOSPITAL' && (
                         <div className="rounded-xl border border-slate-200 bg-white px-3 py-3">
-                          <p className="text-[10px] uppercase tracking-wider font-bold text-slate-500 mb-2">Tujuan Rujukan RS</p>
+                          <p className="text-xs uppercase tracking-wider font-bold text-slate-500 mb-2">Tujuan Rujukan RS</p>
                           <div className="mb-2">
                             <input
                               value={referralSearchTerms[alertCard.draftKey] || ''}
@@ -101,7 +101,7 @@ export default function PuskesmasAlertsSection({
                                 ...prev,
                                 [alertCard.draftKey]: event.target.value,
                               }))}
-                              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-[11px] outline-none focus:border-red-400 focus:bg-white"
+                              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-[13px] outline-none focus:border-red-400 focus:bg-white"
                               placeholder="Cari nama / kode / tipe / alamat RS"
                             />
                           </div>
@@ -121,7 +121,7 @@ export default function PuskesmasAlertsSection({
                             return (
                           <>
                           {alertCard.patientDistrict && (
-                            <div className="mb-2 flex flex-wrap gap-2 text-[10px] font-bold">
+                            <div className="mb-2 flex flex-wrap gap-2 text-xs font-bold">
                               <span className="rounded-full bg-red-50 px-2.5 py-1 text-red-700 ring-1 ring-red-200">Prioritas dekat: Kec. {alertCard.patientDistrict}</span>
                             </div>
                           )}
@@ -137,49 +137,49 @@ export default function PuskesmasAlertsSection({
                                   address: selectedHospital?.address || referralDraft.address,
                                 });
                               }}
-                              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-[11px] outline-none focus:border-red-400 focus:bg-white"
+                              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-[13px] outline-none focus:border-red-400 focus:bg-white"
                             >
                               {filteredHospitals.map((hospital) => (
                                 <option key={hospital.name} value={hospital.name}>{hospital.code ? `${hospital.code} • ` : ''}{hospital.name} {hospital.district ? `• ${hospital.district}` : ''}</option>
                               ))}
                             </select>
-                            <input value={referralDraft.unitName} onChange={(event) => updateReferralDraft(alertCard.draftKey, { unitName: event.target.value })} className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-[11px] outline-none focus:border-red-400 focus:bg-white" placeholder="Unit tujuan / poli / IGD" />
-                            <input value={referralDraft.contactNumber} onChange={(event) => updateReferralDraft(alertCard.draftKey, { contactNumber: event.target.value })} className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-[11px] outline-none focus:border-red-400 focus:bg-white" placeholder="Kontak tujuan" />
-                            <input value={referralDraft.transportPlan} onChange={(event) => updateReferralDraft(alertCard.draftKey, { transportPlan: event.target.value })} className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-[11px] outline-none focus:border-red-400 focus:bg-white" placeholder="Transport ambulans / keluarga" />
+                            <input value={referralDraft.unitName} onChange={(event) => updateReferralDraft(alertCard.draftKey, { unitName: event.target.value })} className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-[13px] outline-none focus:border-red-400 focus:bg-white" placeholder="Unit tujuan / poli / IGD" />
+                            <input value={referralDraft.contactNumber} onChange={(event) => updateReferralDraft(alertCard.draftKey, { contactNumber: event.target.value })} className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-[13px] outline-none focus:border-red-400 focus:bg-white" placeholder="Kontak tujuan" />
+                            <input value={referralDraft.transportPlan} onChange={(event) => updateReferralDraft(alertCard.draftKey, { transportPlan: event.target.value })} className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-[13px] outline-none focus:border-red-400 focus:bg-white" placeholder="Transport ambulans / keluarga" />
                           </div>
                           </>
                             );
                           })()}
-                          <div className="mt-3 rounded-xl border border-slate-200 bg-slate-50 px-3 py-3 text-[11px] text-slate-700">
-                            <p className="text-[10px] uppercase tracking-wider font-bold text-slate-500">Alamat RS Tujuan</p>
+                          <div className="mt-3 rounded-xl border border-slate-200 bg-slate-50 px-3 py-3 text-[13px] text-slate-700">
+                            <p className="text-xs uppercase tracking-wider font-bold text-slate-500">Alamat RS Tujuan</p>
                             <p className="mt-2 font-bold text-slate-900">{referralDraft.hospitalName}</p>
-                            <div className="mt-2 flex flex-wrap gap-2 text-[9px] font-bold">
+                            <div className="mt-2 flex flex-wrap gap-2 text-[11px] font-bold">
                               <span className="rounded-full bg-white px-2 py-0.5 text-slate-700 ring-1 ring-slate-200">{selectedHospitalMeta?.type || 'RS'}</span>
                               <span className="rounded-full bg-white px-2 py-0.5 text-slate-700 ring-1 ring-slate-200">Tipe {selectedHospitalMeta?.hospitalClass || '-'}</span>
                               <span className="rounded-full bg-white px-2 py-0.5 text-slate-700 ring-1 ring-slate-200">Kec. {selectedHospitalMeta?.district || '-'}</span>
                             </div>
-                            <p className="mt-2 text-[10px] leading-relaxed text-slate-600">{referralDraft.address || 'Alamat belum tersedia.'}</p>
-                            <p className="mt-1 text-[10px] font-bold text-slate-700">Telepon: {referralDraft.contactNumber || selectedHospitalMeta?.phone || '-'}</p>
+                            <p className="mt-2 text-xs leading-relaxed text-slate-600">{referralDraft.address || 'Alamat belum tersedia.'}</p>
+                            <p className="mt-1 text-xs font-bold text-slate-700">Telepon: {referralDraft.contactNumber || selectedHospitalMeta?.phone || '-'}</p>
                           </div>
                         </div>
                       )}
                       {alertAction.recipients.length > 0 && (
                         <div className="flex flex-wrap gap-1.5">
                           {alertAction.recipients.map((recipient) => (
-                            <span key={`${alertCard.id}-${recipient}`} className="rounded-full bg-white border border-slate-200 px-2 py-1 text-[10px] font-bold text-slate-600">{recipient}</span>
+                            <span key={`${alertCard.id}-${recipient}`} className="rounded-full bg-white border border-slate-200 px-2 py-1 text-xs font-bold text-slate-600">{recipient}</span>
                           ))}
                         </div>
                       )}
                       {alertCommunicationHistory.length > 0 && (
                         <div className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5">
-                          <p className="text-[10px] uppercase tracking-wider font-bold text-slate-500">Jejak Notifikasi</p>
-                          <div className="mt-2 space-y-1.5 text-[11px] text-slate-600">
+                          <p className="text-xs uppercase tracking-wider font-bold text-slate-500">Jejak Notifikasi</p>
+                          <div className="mt-2 space-y-1.5 text-[13px] text-slate-600">
                             {alertCommunicationHistory.map((entry) => {
                               const statusMeta = getCommunicationStatusMeta(entry.status);
                               return (
                                 <div key={entry.id} className="flex items-center justify-between gap-2">
                                   <p><span className="font-bold text-slate-700">{entry.type === 'REFERRAL' ? 'Rujukan' : 'Notif'}</span> ke {entry.target || entry.to} · {entry.timestamp}</p>
-                                  <span className={`rounded-full px-2 py-1 text-[10px] font-bold ${statusMeta.tone}`}>{statusMeta.label}</span>
+                                  <span className={`rounded-full px-2 py-1 text-xs font-bold ${statusMeta.tone}`}>{statusMeta.label}</span>
                                 </div>
                               );
                             })}
@@ -187,22 +187,22 @@ export default function PuskesmasAlertsSection({
                         </div>
                       )}
                       {saveState?.message && (
-                        <p className={`text-[11px] ${saveState.message.toLowerCase().includes('gagal') ? 'text-red-600' : 'text-emerald-600'}`}>{saveState.message}</p>
+                        <p className={`text-[13px] ${saveState.message.toLowerCase().includes('gagal') ? 'text-red-600' : 'text-emerald-600'}`}>{saveState.message}</p>
                       )}
                     </div>
                   </div>
                   <div className="shrink-0 w-full sm:w-auto mt-2 sm:mt-0 flex flex-col gap-2">
                     {alertAction.actionType === 'REFER_TO_HOSPITAL' && (
-                      <button onClick={() => handleEscalateHospitalReferral(alertCard)} className="w-full sm:w-auto px-3 py-2 text-[11px] font-bold bg-red-50 border border-red-200 rounded-lg shadow-sm hover:bg-red-100 hover:text-red-800 transition-colors flex items-center justify-center gap-1 text-red-700">
+                      <button onClick={() => handleEscalateHospitalReferral(alertCard)} className="w-full sm:w-auto px-3 py-2 text-[13px] font-bold bg-red-50 border border-red-200 rounded-lg shadow-sm hover:bg-red-100 hover:text-red-800 transition-colors flex items-center justify-center gap-1 text-red-700">
                         <ArrowRight className="w-3.5 h-3.5" /> Rujuk ke {alertAction.escalationTarget || 'RS'}
                       </button>
                     )}
                     {alertAction.actionType === 'REFER_TO_HOSPITAL' && (
-                      <button onClick={() => handlePrintReferralLetter(alertCard)} className="w-full sm:w-auto px-3 py-2 text-[11px] font-bold bg-white border border-slate-300 rounded-lg shadow-sm hover:bg-slate-50 hover:text-slate-900 transition-colors flex items-center justify-center gap-1 text-slate-700">
+                      <button onClick={() => handlePrintReferralLetter(alertCard)} className="w-full sm:w-auto px-3 py-2 text-[13px] font-bold bg-white border border-slate-300 rounded-lg shadow-sm hover:bg-slate-50 hover:text-slate-900 transition-colors flex items-center justify-center gap-1 text-slate-700">
                         <Printer className="w-3.5 h-3.5" /> Cetak Surat Rujukan
                       </button>
                     )}
-                    <button onClick={() => focusOutreachForm(alertCard.patientId)} className="w-full sm:w-auto px-3 py-2 text-[11px] font-bold bg-teal-50 border border-teal-200 rounded-lg shadow-sm hover:bg-teal-100 hover:text-teal-800 transition-colors flex items-center justify-center gap-1 text-teal-700">
+                    <button onClick={() => focusOutreachForm(alertCard.patientId)} className="w-full sm:w-auto px-3 py-2 text-[13px] font-bold bg-teal-50 border border-teal-200 rounded-lg shadow-sm hover:bg-teal-100 hover:text-teal-800 transition-colors flex items-center justify-center gap-1 text-teal-700">
                       <PhoneOutgoing className="w-3.5 h-3.5" /> Tindak Lanjut
                     </button>
                     <button
@@ -211,7 +211,7 @@ export default function PuskesmasAlertsSection({
                           await resolveAlert(entry.id);
                         }
                       }}
-                      className="w-full sm:w-auto px-3 py-2 text-[11px] font-bold bg-white border border-slate-300 rounded-lg shadow-sm hover:bg-teal-50 hover:text-teal-700 hover:border-teal-200 transition-colors flex items-center justify-center gap-1 text-slate-700"
+                      className="w-full sm:w-auto px-3 py-2 text-[13px] font-bold bg-white border border-slate-300 rounded-lg shadow-sm hover:bg-teal-50 hover:text-teal-700 hover:border-teal-200 transition-colors flex items-center justify-center gap-1 text-slate-700"
                     >
                       <CheckSquare className="w-3.5 h-3.5" /> {alertCard.alerts.length > 1 ? 'Tandai Semua Selesai' : 'Tandai Selesai'}
                     </button>
@@ -224,10 +224,10 @@ export default function PuskesmasAlertsSection({
           {totalAlertCards > 0 && (
             <div className="border-t border-slate-200 bg-slate-50 px-4 py-4 sm:px-6 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
               <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-3">
-                <p className="text-[11px] text-slate-500">
+                <p className="text-[13px] text-slate-500">
                   Menampilkan {((alertPage - 1) * alertPageSize) + 1}-{Math.min(alertPage * alertPageSize, totalAlertCards)} dari {totalAlertCards} alert.
                 </p>
-                <label className="flex items-center gap-2 text-[11px] text-slate-500">
+                <label className="flex items-center gap-2 text-[13px] text-slate-500">
                   <span>Item per halaman</span>
                   <select
                     value={alertPageSize}
@@ -235,7 +235,7 @@ export default function PuskesmasAlertsSection({
                       onAlertPageSizeChange(Number(event.target.value));
                       onAlertPageChange(1);
                     }}
-                    className="rounded-xl border border-slate-200 bg-white px-2 py-1.5 text-[11px] font-bold text-slate-700 outline-none focus:border-orange-400"
+                    className="rounded-xl border border-slate-200 bg-white px-2 py-1.5 text-[13px] font-bold text-slate-700 outline-none focus:border-orange-400"
                   >
                     {pageSizeOptions.map((option) => (
                       <option key={`alert-page-size-${option}`} value={option}>{option}</option>
@@ -249,7 +249,7 @@ export default function PuskesmasAlertsSection({
                     type="button"
                     onClick={() => onAlertPageChange((page) => Math.max(1, page - 1))}
                     disabled={alertPage === 1}
-                    className="rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-[11px] font-bold text-slate-700 transition-colors hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50"
+                    className="rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-[13px] font-bold text-slate-700 transition-colors hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     Sebelumnya
                   </button>
@@ -258,7 +258,7 @@ export default function PuskesmasAlertsSection({
                       key={`alert-page-${page}`}
                       type="button"
                       onClick={() => onAlertPageChange(page)}
-                      className={`min-w-8 rounded-xl px-2.5 py-1.5 text-[11px] font-bold transition-colors ${alertPage === page ? 'bg-orange-500 text-white' : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-100'}`}
+                      className={`min-w-8 rounded-xl px-2.5 py-1.5 text-[13px] font-bold transition-colors ${alertPage === page ? 'bg-orange-500 text-white' : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-100'}`}
                     >
                       {page}
                     </button>
@@ -267,7 +267,7 @@ export default function PuskesmasAlertsSection({
                     type="button"
                     onClick={() => onAlertPageChange((page) => Math.min(alertTotalPages, page + 1))}
                     disabled={alertPage === alertTotalPages}
-                    className="rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-[11px] font-bold text-slate-700 transition-colors hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50"
+                    className="rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-[13px] font-bold text-slate-700 transition-colors hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     Berikutnya
                   </button>
@@ -284,26 +284,26 @@ export default function PuskesmasAlertsSection({
       <aside className="space-y-4">
         <div className="bg-cyan-50/80 rounded-2xl border border-cyan-100 shadow-sm p-4">
           <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-4 mb-4">
-            <p className="text-[10px] uppercase tracking-wider font-bold text-slate-500 mb-3">Distribusi Alert</p>
+            <p className="text-xs uppercase tracking-wider font-bold text-slate-500 mb-3">Distribusi Alert</p>
             <div className="grid grid-cols-2 gap-2">
               <div className="rounded-xl bg-red-50 border border-red-100 p-3">
-                <p className="text-[10px] uppercase tracking-wider font-bold text-red-600">Merah</p>
+                <p className="text-xs uppercase tracking-wider font-bold text-red-600">Merah</p>
                 <p className="text-xl font-black text-red-700 mt-0.5">{merahAlerts.length}</p>
               </div>
               <div className="rounded-xl bg-yellow-50 border border-yellow-100 p-3">
-                <p className="text-[10px] uppercase tracking-wider font-bold text-yellow-600">Kuning</p>
+                <p className="text-xs uppercase tracking-wider font-bold text-yellow-600">Kuning</p>
                 <p className="text-xl font-black text-yellow-700 mt-0.5">{kuningAlerts.length}</p>
               </div>
               <div className="rounded-xl bg-green-50 border border-green-100 p-3 col-span-2">
-                <p className="text-[10px] uppercase tracking-wider font-bold text-green-600">Tingkat penyelesaian</p>
+                <p className="text-xs uppercase tracking-wider font-bold text-green-600">Tingkat penyelesaian</p>
                 <p className="text-xl font-black text-green-700 mt-0.5">{alertResolutionRate}%</p>
               </div>
             </div>
           </div>
 
           <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-4 mb-4">
-            <p className="text-[10px] uppercase tracking-wider font-bold text-slate-500 mb-3">Aturan Triage</p>
-            <div className="space-y-2 text-[11px]">
+            <p className="text-xs uppercase tracking-wider font-bold text-slate-500 mb-3">Aturan Triage</p>
+            <div className="space-y-2 text-[13px]">
               <div className="rounded-xl bg-slate-50 border border-slate-200 p-3">
                 <p className="font-bold text-slate-900">Alert merah</p>
                 <p className="text-slate-500 mt-0.5">Prioritaskan outreach segera. Bila rekomendasi CDSS menunjukkan rujuk RS/IGD, aktifkan rujukan dan informasikan keluarga.</p>
@@ -317,17 +317,17 @@ export default function PuskesmasAlertsSection({
 
           <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-4">
             <div className="flex items-center justify-between gap-2 mb-3">
-              <p className="text-[10px] uppercase tracking-wider font-bold text-slate-500">Notifikasi & Rujukan Otomatis</p>
-              <span className="text-[9px] bg-sky-100 text-sky-700 px-1.5 py-0.5 rounded-full font-bold">{recentCommunicationLogs.length} terbaru</span>
+              <p className="text-xs uppercase tracking-wider font-bold text-slate-500">Notifikasi & Rujukan Otomatis</p>
+              <span className="text-[11px] bg-sky-100 text-sky-700 px-1.5 py-0.5 rounded-full font-bold">{recentCommunicationLogs.length} terbaru</span>
             </div>
-            <div className="space-y-2 text-[11px]">
+            <div className="space-y-2 text-[13px]">
               {recentCommunicationLogs.length > 0 ? recentCommunicationLogs.map((entry) => (
                 <div key={entry.id} className="rounded-xl bg-slate-50 border border-slate-200 p-3">
                   <div className="flex items-center justify-between gap-2">
                     <p className="font-bold text-slate-900">{entry.type === 'REFERRAL' ? 'Rujukan' : 'Notifikasi'} ke {entry.target || entry.to}</p>
                     <div className="flex items-center gap-1.5">
-                      <span className={`text-[9px] px-1.5 py-0.5 rounded-full font-bold ${getCommunicationStatusMeta(entry.status).tone}`}>{getCommunicationStatusMeta(entry.status).label}</span>
-                      <span className="text-[9px] text-slate-500">{entry.timestamp}</span>
+                      <span className={`text-[11px] px-1.5 py-0.5 rounded-full font-bold ${getCommunicationStatusMeta(entry.status).tone}`}>{getCommunicationStatusMeta(entry.status).label}</span>
+                      <span className="text-[11px] text-slate-500">{entry.timestamp}</span>
                     </div>
                   </div>
                   <p className="text-slate-500 mt-1">Pasien: {entry.patient}</p>

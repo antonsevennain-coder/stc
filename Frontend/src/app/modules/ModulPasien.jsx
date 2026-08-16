@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Bell, Calendar, CheckCircle, ClipboardCheck, History, Home, LogOut, Pill, Smartphone, X, XCircle } from 'lucide-react';
 import { getMedicationAdministrationCopy, normalizeMedicationRoute } from '../medicationRoutes';
+import { syncPatientReminders } from '../localNotifications';
 import useModuleNotifications from '../useModuleNotifications';
 import ModuleNotificationCenter from './ModuleNotificationCenter';
 import PatientCheckInSection from './PatientCheckInSection';
@@ -112,6 +113,10 @@ export default function ModulPasien({ patients, alerts = [], syncLog = [], selfC
   const medicationTimeline = useMemo(() => buildMedicationTimeline(patient?.medicationTracker || {}), [patient?.medicationTracker]);
   const checkInTimeline = useMemo(() => buildCheckInTimeline(selfCheckEntries), [selfCheckEntries]);
   const medicationCompletion = useMemo(() => getMedicationCompletion(patient?.medications || [], medsTaken), [patient, medsTaken]);
+  const medicationReminderSignature = useMemo(
+    () => JSON.stringify((patient?.medications || []).map((medication) => [medication.name, medication.dose, medication.time])),
+    [patient?.medications],
+  );
   const backendNotificationSignals = useMemo(() => buildBackendEventNotificationSignals(patientSyncLogs, patient?.name), [patientSyncLogs, patient?.name]);
   const latestBackendAlertId = useMemo(() => getLatestBackendAlertId(patientSyncLogs, patient?.name), [patientSyncLogs, patient?.name]);
   const unreadBackendAlertCount = useMemo(
@@ -181,6 +186,17 @@ export default function ModulPasien({ patients, alerts = [], syncLog = [], selfC
 
     window.localStorage.setItem(MEDICATION_TRACKER_STORAGE_KEY, JSON.stringify(medsTaken));
   }, [medsTaken]);
+
+  // Pengingat obat harian dan kontrol (H-1 + hari-H) dijadwalkan ulang setiap
+  // jadwal pasien berubah. Hanya aktif di aplikasi Android; di web tidak berefek.
+  useEffect(() => {
+    if (!patient) {
+      return;
+    }
+
+    void syncPatientReminders(patient);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [patient?.id, patient?.appointmentDate, patient?.appointmentTime, patient?.followUpFacility, medicationReminderSignature]);
 
   useEffect(() => {
     if (typeof window === 'undefined') {
@@ -472,7 +488,7 @@ export default function ModulPasien({ patients, alerts = [], syncLog = [], selfC
 
   const buildSelfCheckSubmission = () => {
     if (!patient) {
-      return { error: 'Data pasien belum tersedia untuk check-in mandiri.' };
+      return { error: 'Data pasien belum tersedia untuk periksa mandiri.' };
     }
 
     return {
@@ -497,7 +513,7 @@ export default function ModulPasien({ patients, alerts = [], syncLog = [], selfC
     if (submission.error) {
       setSelfCheckSubmitFeedback({
         tone: 'error',
-        title: 'Check-in mandiri belum siap dikirim',
+        title: 'Periksa mandiri belum siap dikirim',
         message: submission.error,
       });
       return;
@@ -529,11 +545,11 @@ export default function ModulPasien({ patients, alerts = [], syncLog = [], selfC
             : closedSelfCheckAction === 'manual_review'
               ? 'Monitoring mandiri terkirim dan ditandai untuk review manual Puskesmas.'
               : alertCount > 0
-                ? `Monitoring mandiri pasca-penutupan terkirim. ${alertCount} alert baru terdeteksi.`
+                ? `Monitoring mandiri pasca-penutupan terkirim. ${alertCount} peringatan baru terdeteksi.`
                 : 'Monitoring mandiri pasca-penutupan berhasil dikirim.'
           : alertCount > 0
-            ? `Check-in mandiri terkirim. ${alertCount} alert baru terdeteksi.`
-            : 'Check-in mandiri berhasil dikirim.',
+            ? `Periksa mandiri terkirim. ${alertCount} peringatan baru terdeteksi.`
+            : 'Periksa mandiri berhasil dikirim.',
         alertCount > 0 ? 'warning' : 'success',
         { targetSubmenu: 'history' },
       );
@@ -547,19 +563,19 @@ export default function ModulPasien({ patients, alerts = [], syncLog = [], selfC
             : closedSelfCheckAction === 'manual_review'
               ? 'Monitoring pasca-penutupan ditandai untuk review manual'
               : alertCount > 0
-                ? 'Monitoring pasca-penutupan terkirim dengan alert baru'
+                ? 'Monitoring pasca-penutupan terkirim dengan peringatan baru'
                 : 'Monitoring pasca-penutupan berhasil dikirim'
-          : alertCount > 0 ? 'Check-in terkirim dengan alert baru' : 'Check-in mandiri berhasil dikirim',
+          : alertCount > 0 ? 'Hasil periksa terkirim dengan peringatan baru' : 'Periksa mandiri berhasil dikirim',
         message: isClosedSelfCheck
           ? closedSelfCheckAction === 'reopened'
             ? `Input mandiri ${submissionPatient.name} memicu alert risiko tinggi, sehingga workflow PKM dibuka ulang otomatis untuk tindak lanjut.`
             : closedSelfCheckAction === 'manual_review'
               ? `Input mandiri ${submissionPatient.name} tetap disimpan pada kasus yang sudah ditutup dan otomatis ditandai untuk review manual oleh Puskesmas.`
               : alertCount > 0
-                ? `Input mandiri ${submissionPatient.name} tetap disimpan meski kasus sudah ditutup, dan sistem CDSS memicu ${alertCount} alert baru untuk ditinjau.`
+                ? `Input mandiri ${submissionPatient.name} tetap disimpan meski kasus sudah ditutup, dan sistem CDSS memicu ${alertCount} peringatan baru untuk ditinjau.`
                 : `Input mandiri ${submissionPatient.name} tetap disimpan sebagai monitoring pasca-penutupan tanpa membuka ulang workflow secara otomatis.`
           : alertCount > 0
-            ? `Sistem CDSS memicu ${alertCount} alert baru dari input mandiri ${submissionPatient.name}.`
+            ? `Sistem mendeteksi ${alertCount} peringatan baru dari hasil periksa mandiri ${submissionPatient.name}.`
             : `Input mandiri ${submissionPatient.name} berhasil disimpan dan belum memicu alert baru.`,
       });
       setSelfCheckConfirmationState(null);
@@ -587,7 +603,7 @@ export default function ModulPasien({ patients, alerts = [], syncLog = [], selfC
       setSelfCheckSubmitFeedback({
         tone: 'error',
         title: 'Gagal menyimpan input mandiri',
-        message: error.message || 'Terjadi kesalahan saat mengirim check-in mandiri ke sistem STC.',
+        message: error.message || 'Terjadi kesalahan saat mengirim periksa mandiri ke sistem STC.',
       });
       pushToast(error.message || 'Gagal menyimpan input mandiri.', 'error', {
         targetSubmenu: 'checkin',
@@ -645,12 +661,12 @@ export default function ModulPasien({ patients, alerts = [], syncLog = [], selfC
       <div className={`${shellContainerClassName} animate-in slide-in-from-bottom-8 duration-500`}>
         <div className={shellFrameClassName}>
           {showDeviceShell && <div className="absolute top-0 inset-x-0 h-6 bg-slate-800 rounded-b-xl w-32 mx-auto z-20"></div>}
-          <div className={`flex-1 bg-gradient-to-b from-indigo-600 via-indigo-500 to-indigo-50 px-6 pb-8 text-white ${showDeviceShell ? 'pt-16' : 'pt-10 min-h-screen'}`}>
+          <div className={`flex-1 bg-gradient-to-b from-brand-600 via-brand-500 to-brand-50 px-6 pb-8 text-white ${showDeviceShell ? 'pt-16' : 'pt-10 min-h-screen'}`}>
             <div className="bg-white/15 border border-white/20 rounded-3xl p-5 backdrop-blur-sm">
               <div className="w-12 h-12 rounded-2xl bg-white/15 flex items-center justify-center mb-4">
                 <Smartphone className="w-6 h-6" />
               </div>
-              <p className="text-sm text-indigo-50 leading-relaxed">Belum ada data pasien yang dapat ditampilkan dari backend.</p>
+              <p className="text-base text-brand-50 leading-relaxed">Belum ada data pasien yang dapat ditampilkan dari backend.</p>
             </div>
           </div>
         </div>
@@ -674,13 +690,13 @@ export default function ModulPasien({ patients, alerts = [], syncLog = [], selfC
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between gap-3">
-                      <span className={`rounded-full px-2 py-1 text-[10px] font-black uppercase tracking-[0.18em] ${toneStyles.badge}`}>{toneStyles.label}</span>
+                      <span className={`rounded-full px-2 py-1 text-xs font-bold uppercase tracking-[0.1em] ${toneStyles.badge}`}>{toneStyles.label}</span>
                       <button type="button" onClick={() => dismissToast(toast.id)} className="rounded-full p-1 text-current/60 hover:bg-white/70 hover:text-current transition-colors">
                         <X className="h-4 w-4" />
                       </button>
                     </div>
-                    <p className="mt-2 text-sm font-medium leading-relaxed">{toast.message}</p>
-                    <p className="mt-1 text-[11px] text-current/70">{toast.createdAt}</p>
+                    <p className="mt-2 text-base font-medium leading-relaxed">{toast.message}</p>
+                    <p className="mt-1 text-[13px] text-current/70">{toast.createdAt}</p>
                   </div>
                 </div>
               </div>
@@ -692,11 +708,11 @@ export default function ModulPasien({ patients, alerts = [], syncLog = [], selfC
       <div className={shellFrameClassName}>
         {showDeviceShell && <div className="absolute top-0 inset-x-0 h-6 bg-slate-800 rounded-b-xl w-32 mx-auto z-20"></div>}
 
-        <div className={`bg-gradient-to-b from-indigo-700 via-indigo-600 to-indigo-500 text-white px-5 pb-5 shrink-0 shadow-sm relative z-10 ${showDeviceShell ? 'pt-10' : 'pt-3'}`} style={mobileHeaderStyle}>
+        <div className={`bg-gradient-to-b from-brand-700 via-brand-600 to-brand-500 text-white px-5 pb-5 shrink-0 shadow-sm relative z-10 ${showDeviceShell ? 'pt-10' : 'pt-3'}`} style={mobileHeaderStyle}>
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0 flex-1 pr-2">
-              <p className="text-[10px] uppercase tracking-[0.28em] text-indigo-100 font-semibold">Self Care</p>
-              <p className="mt-1 truncate text-base font-black leading-tight text-white">{selfCareAccountName}</p>
+              <p className="text-xs uppercase tracking-[0.14em] text-brand-100 font-semibold">Perawatan Mandiri</p>
+              <p className="mt-1 truncate text-base font-bold leading-tight text-white">{selfCareAccountName}</p>
             </div>
             <div className="shrink-0">
               <ModuleNotificationCenter
@@ -704,8 +720,8 @@ export default function ModulPasien({ patients, alerts = [], syncLog = [], selfC
                 unreadCount={unreadNotificationCount}
                 hasPulse={unreadNotificationCount > 0}
                 activeIconClassName="text-amber-200"
-                idleIconClassName="text-indigo-50"
-                ringClassName="ring-indigo-700"
+                idleIconClassName="text-brand-50"
+                ringClassName="ring-brand-700"
                 buttonLabel={unreadNotificationCount > 0 ? `${unreadNotificationCount} notifikasi` : notificationHistory.length > 0 ? 'Riwayat notifikasi' : 'Notifikasi'}
                 isOpen={isNotificationCenterOpen}
                 onToggle={() => setIsNotificationCenterOpen((current) => !current)}
@@ -718,12 +734,12 @@ export default function ModulPasien({ patients, alerts = [], syncLog = [], selfC
                 getItemMeta={(item) => ({
                   icon: item.tone === 'danger' ? Pill : item.tone === 'warning' ? ClipboardCheck : Bell,
                   cardClass: item.read
-                    ? 'hover:border-indigo-200 hover:bg-indigo-50/70 border-slate-200 bg-slate-50/80'
+                    ? 'hover:border-brand-200 hover:bg-brand-50/70 border-slate-200 bg-slate-50/80'
                     : item.tone === 'danger'
-                      ? 'hover:border-indigo-200 hover:bg-indigo-50/70 border-rose-200 bg-rose-50/90'
+                      ? 'hover:border-brand-200 hover:bg-brand-50/70 border-rose-200 bg-rose-50/90'
                       : item.tone === 'warning'
-                        ? 'hover:border-indigo-200 hover:bg-indigo-50/70 border-amber-200 bg-amber-50/90'
-                        : 'hover:border-indigo-200 hover:bg-indigo-50/70 border-blue-200 bg-blue-50/90',
+                        ? 'hover:border-brand-200 hover:bg-brand-50/70 border-amber-200 bg-amber-50/90'
+                        : 'hover:border-brand-200 hover:bg-brand-50/70 border-blue-200 bg-blue-50/90',
                   iconBadgeClass: item.read
                     ? 'bg-white text-slate-500 border border-slate-200'
                     : item.tone === 'danger'
@@ -746,34 +762,31 @@ export default function ModulPasien({ patients, alerts = [], syncLog = [], selfC
               />
             </div>
           </div>
-          <div className="grid grid-cols-2 gap-3 text-xs mt-4">
-            <div className="rounded-2xl bg-white/12 border border-white/10 px-3 py-2.5 backdrop-blur-sm">
-              <p className="text-indigo-100">Nama pasien</p>
-              <p className="font-bold mt-0.5 truncate">{patient.name}</p>
-            </div>
-            <div className="rounded-2xl bg-white/12 border border-white/10 px-3 py-2.5 backdrop-blur-sm">
-              <p className="text-indigo-100">Kontrol</p>
-              <p className="font-bold mt-0.5">{appointmentMeta.countdownLabel}</p>
-            </div>
+          <div className="mt-4 rounded-2xl bg-white/12 border border-white/10 px-3 py-2.5 text-sm backdrop-blur-sm">
+            <p className="text-brand-100">Kontrol berikutnya</p>
+            <p className="font-bold mt-0.5 truncate">
+              {appointmentMeta.countdownLabel}
+              {patient.followUpFacility ? ` · ${patient.followUpFacility}` : ''}
+            </p>
           </div>
         </div>
 
-        <div ref={contentScrollRootRef} data-module-scroll-root="true" className="flex-1 overflow-y-auto scrollbar-hide bg-[radial-gradient(circle_at_top,_rgba(99,102,241,0.12),_transparent_36%),linear-gradient(180deg,#f8fafc_0%,#eef2ff_100%)]">
+        <div ref={contentScrollRootRef} data-module-scroll-root="true" className="flex-1 overflow-y-auto scrollbar-hide bg-[radial-gradient(circle_at_top,_rgba(13,148,136,0.1),_transparent_36%),linear-gradient(180deg,#f8fafc_0%,#f0fdfa_100%)]">
           {expeditedControlSubmitFeedback ? (
             <div ref={expeditedFeedbackRef} className="px-4 pt-4">
-              <div className={`rounded-[1.5rem] border px-4 py-3 shadow-sm ${expeditedControlSubmitFeedback.tone === 'error' ? 'border-rose-200 bg-rose-50 text-rose-800' : expeditedControlSubmitFeedback.tone === 'warning' ? 'border-amber-200 bg-amber-50 text-amber-800' : 'border-indigo-200 bg-indigo-50 text-indigo-800'}`}>
+              <div className={`rounded-[1.5rem] border px-4 py-3 shadow-sm ${expeditedControlSubmitFeedback.tone === 'error' ? 'border-rose-200 bg-rose-50 text-rose-800' : expeditedControlSubmitFeedback.tone === 'warning' ? 'border-amber-200 bg-amber-50 text-amber-800' : 'border-brand-200 bg-brand-50 text-brand-800'}`}>
                 <div className="flex items-start gap-3">
-                  <div className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl ${expeditedControlSubmitFeedback.tone === 'error' ? 'bg-rose-100 text-rose-700' : expeditedControlSubmitFeedback.tone === 'warning' ? 'bg-amber-100 text-amber-700' : 'bg-indigo-100 text-indigo-700'}`}>
+                  <div className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl ${expeditedControlSubmitFeedback.tone === 'error' ? 'bg-rose-100 text-rose-700' : expeditedControlSubmitFeedback.tone === 'warning' ? 'bg-amber-100 text-amber-700' : 'bg-brand-100 text-brand-700'}`}>
                     {expeditedControlSubmitFeedback.tone === 'error' ? <XCircle className="h-4 w-4" /> : <Calendar className="h-4 w-4" />}
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="text-sm font-black">{expeditedControlSubmitFeedback.title}</p>
-                    <p className="mt-1 text-xs leading-relaxed opacity-90">{expeditedControlSubmitFeedback.message}</p>
+                    <p className="text-base font-bold">{expeditedControlSubmitFeedback.title}</p>
+                    <p className="mt-1 text-sm leading-relaxed opacity-90">{expeditedControlSubmitFeedback.message}</p>
                   </div>
                   <button
                     type="button"
                     onClick={() => setExpeditedControlSubmitFeedback(null)}
-                    className="shrink-0 rounded-full border border-current/15 px-2 py-1 text-[10px] font-bold uppercase tracking-[0.18em] opacity-80 transition-opacity hover:opacity-100"
+                    className="shrink-0 rounded-full border border-current/15 px-2 py-1 text-xs font-bold uppercase tracking-[0.1em] opacity-80 transition-opacity hover:opacity-100"
                   >
                     Tutup
                   </button>
@@ -790,13 +803,13 @@ export default function ModulPasien({ patients, alerts = [], syncLog = [], selfC
                     {selfCheckSubmitFeedback.tone === 'error' ? <XCircle className="h-4 w-4" /> : <CheckCircle className="h-4 w-4" />}
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="text-sm font-black">{selfCheckSubmitFeedback.title}</p>
-                    <p className="mt-1 text-xs leading-relaxed opacity-90">{selfCheckSubmitFeedback.message}</p>
+                    <p className="text-base font-bold">{selfCheckSubmitFeedback.title}</p>
+                    <p className="mt-1 text-sm leading-relaxed opacity-90">{selfCheckSubmitFeedback.message}</p>
                   </div>
                   <button
                     type="button"
                     onClick={() => setSelfCheckSubmitFeedback(null)}
-                    className="shrink-0 rounded-full border border-current/15 px-2 py-1 text-[10px] font-bold uppercase tracking-[0.18em] opacity-80 transition-opacity hover:opacity-100"
+                    className="shrink-0 rounded-full border border-current/15 px-2 py-1 text-xs font-bold uppercase tracking-[0.1em] opacity-80 transition-opacity hover:opacity-100"
                   >
                     Tutup
                   </button>
@@ -813,8 +826,8 @@ export default function ModulPasien({ patients, alerts = [], syncLog = [], selfC
                     <ClipboardCheck className="h-4 w-4" />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="text-sm font-black">Kasus PKM sudah ditutup, monitoring mandiri tetap aktif</p>
-                    <p className="mt-1 text-xs leading-relaxed opacity-90">
+                    <p className="text-base font-bold">Kasus PKM sudah ditutup, monitoring mandiri tetap aktif</p>
+                    <p className="mt-1 text-sm leading-relaxed opacity-90">
                       Anda tetap bisa mengirim hasil pemeriksaan dari rumah. Data akan tersimpan ke sistem sebagai monitoring pasca-penutupan dan tidak otomatis membuka ulang workflow, kecuali tim menemukan risiko yang perlu ditindaklanjuti.
                     </p>
                   </div>
@@ -824,24 +837,26 @@ export default function ModulPasien({ patients, alerts = [], syncLog = [], selfC
           ) : null}
 
           <div className="px-4 pt-4">
-            <div className={`rounded-[1.5rem] border px-4 py-4 shadow-sm ${expeditedControlStatusMeta ? expeditedControlStatusMeta.tone : 'border-indigo-200 bg-white text-slate-800'}`}>
-              <div className="flex items-start gap-3">
-                <div className={`mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl ${expeditedControlStatusMeta ? 'bg-white/70 text-current' : 'bg-indigo-50 text-indigo-700'}`}>
-                  <Calendar className="h-4 w-4" />
-                </div>
-                <div className="min-w-0 flex-1">
-                  <p className="text-sm font-black">{expeditedControlStatusMeta?.label || 'Butuh kontrol lebih cepat?'}</p>
-                  <p className="mt-1 text-xs leading-relaxed opacity-90">
-                    {expeditedControlStatusMeta
-                      ? `${expeditedControlRequest?.reason || 'Permintaan sudah tercatat.'}${expeditedControlRequest?.responseNote ? ` | Respons: ${expeditedControlRequest.responseNote}` : ''}`
-                      : 'Jika kondisi memburuk sebelum jadwal kontrol, kirim permintaan kontrol dipercepat agar Puskesmas meninjau kasus lebih cepat.'}
-                  </p>
+            <div className={`rounded-[1.5rem] border px-4 py-4 shadow-sm ${expeditedControlStatusMeta ? expeditedControlStatusMeta.tone : 'border-brand-200 bg-white text-slate-800'}`}>
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-start">
+                <div className="flex min-w-0 flex-1 items-start gap-3">
+                  <div className={`mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl ${expeditedControlStatusMeta ? 'bg-white/70 text-current' : 'bg-brand-50 text-brand-700'}`}>
+                    <Calendar className="h-4 w-4" />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <p className="text-base font-bold">{expeditedControlStatusMeta?.label || 'Butuh kontrol lebih cepat?'}</p>
+                    <p className="mt-1 text-sm leading-relaxed opacity-90">
+                      {expeditedControlStatusMeta
+                        ? `${expeditedControlRequest?.reason || 'Permintaan sudah tercatat.'}${expeditedControlRequest?.responseNote ? ` | Respons: ${expeditedControlRequest.responseNote}` : ''}`
+                        : 'Jika kondisi memburuk sebelum jadwal kontrol, kirim permintaan kontrol dipercepat agar Puskesmas meninjau kasus lebih cepat.'}
+                    </p>
+                  </div>
                 </div>
                 <button
                   type="button"
                   onClick={handleOpenExpeditedControlDialog}
                   disabled={isSubmittingExpeditedControl || expeditedControlRequest?.status === 'REQUESTED'}
-                  className="shrink-0 rounded-2xl bg-indigo-600 px-3 py-2 text-xs font-bold text-white transition-colors hover:bg-indigo-700 disabled:cursor-not-allowed disabled:bg-indigo-300"
+                  className="w-full shrink-0 rounded-2xl bg-brand-600 px-3 py-2.5 text-sm font-bold text-white transition-colors hover:bg-brand-700 disabled:cursor-not-allowed disabled:bg-brand-300 sm:w-auto sm:py-2"
                 >
                   {expeditedControlRequest?.status === 'REQUESTED' ? 'Sedang diproses' : 'Minta percepatan'}
                 </button>
@@ -860,8 +875,6 @@ export default function ModulPasien({ patients, alerts = [], syncLog = [], selfC
               onToggleMedication={toggleMedication}
               onOpenCheckIn={() => setActiveScreen('checkin')}
               onOpenHistory={() => setActiveScreen('history')}
-              onOpenExpeditedControl={handleOpenExpeditedControlDialog}
-              expeditedControlStatusMeta={expeditedControlStatusMeta}
             />
           ) : null}
 
@@ -903,20 +916,20 @@ export default function ModulPasien({ patients, alerts = [], syncLog = [], selfC
                   key={item.id}
                   type="button"
                   onClick={() => setActiveScreen(item.id)}
-                  className={`rounded-2xl px-3 py-2.5 text-center transition-colors ${isActive ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/20' : 'bg-slate-100 text-slate-500 hover:bg-slate-200'}`}
+                  className={`rounded-2xl px-2 py-2.5 text-center transition-colors ${isActive ? 'bg-brand-600 text-white shadow-lg shadow-brand-600/20' : 'bg-slate-100 text-slate-500 hover:bg-slate-200'}`}
                 >
                   <Icon className="w-4 h-4 mx-auto" />
-                  <span className="block text-[11px] font-semibold mt-1">{item.label}</span>
+                  <span className="block text-xs font-semibold mt-1 leading-tight">{item.label}</span>
                 </button>
               );
             })}
             <button
               type="button"
               onClick={onLogout}
-              className="rounded-2xl px-3 py-2.5 text-center transition-colors bg-slate-100 text-slate-500 hover:bg-slate-200"
+              className="rounded-2xl px-2 py-2.5 text-center transition-colors bg-slate-100 text-slate-500 hover:bg-slate-200"
             >
               <LogOut className="w-4 h-4 mx-auto" />
-              <span className="block text-[11px] font-semibold mt-1">Keluar</span>
+              <span className="block text-xs font-semibold mt-1 leading-tight">Keluar</span>
             </button>
           </div>
         </div>
@@ -926,45 +939,45 @@ export default function ModulPasien({ patients, alerts = [], syncLog = [], selfC
             <div className="w-full rounded-[2rem] border border-slate-200 bg-white shadow-2xl" onClick={(event) => event.stopPropagation()}>
               <div className="border-b border-slate-200 px-5 py-4">
                 <div className="flex items-start gap-3">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-700">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-brand-50 text-brand-700">
                     <ClipboardCheck className="h-5 w-5" />
                   </div>
                   <div>
-                    <p className="text-[10px] font-black uppercase tracking-[0.22em] text-indigo-700">Konfirmasi Kirim</p>
-                    <h3 className="mt-1 text-lg font-black text-slate-900">Kirim hasil pemeriksaan mandiri?</h3>
-                    <p className="mt-1 text-sm text-slate-500">Data akan masuk ke sistem STC dan langsung dievaluasi untuk kemungkinan alert baru.</p>
+                    <p className="text-xs font-bold uppercase tracking-[0.12em] text-brand-700">Konfirmasi Kirim</p>
+                    <h3 className="mt-1 text-lg font-bold text-slate-900">Kirim hasil pemeriksaan mandiri?</h3>
+                    <p className="mt-1 text-base text-slate-500">Data akan masuk ke sistem STC dan langsung dievaluasi untuk kemungkinan alert baru.</p>
                   </div>
                 </div>
               </div>
 
               <div className="space-y-4 px-5 py-4">
                 <div className="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3">
-                  <p className="font-black text-slate-900">{selfCheckConfirmationState.patient.name}</p>
-                  <p className="mt-1 text-xs text-slate-500">{selfCheckConfirmationState.patient.diagnosis || 'Monitoring mandiri pasien STC'} • Kontrol {selfCheckConfirmationState.patient.appointmentDate || '-'}</p>
+                  <p className="font-bold text-slate-900">{selfCheckConfirmationState.patient.name}</p>
+                  <p className="mt-1 text-sm text-slate-500">{selfCheckConfirmationState.patient.diagnosis || 'Monitoring mandiri pasien STC'} • Kontrol {selfCheckConfirmationState.patient.appointmentDate || '-'}</p>
                 </div>
 
-                <div className="grid grid-cols-2 gap-3 text-xs">
+                <div className="grid grid-cols-2 gap-3 text-sm">
                   <div className="rounded-2xl border border-slate-200 bg-white px-3 py-3">
                     <p className="font-bold uppercase tracking-wider text-slate-500">Tekanan darah</p>
-                    <p className="mt-1 text-base font-black text-slate-900">{selfCheckConfirmationState.payload.sys}/{selfCheckConfirmationState.payload.dia}</p>
+                    <p className="mt-1 text-base font-bold text-slate-900">{selfCheckConfirmationState.payload.sys}/{selfCheckConfirmationState.payload.dia}</p>
                   </div>
                   <div className="rounded-2xl border border-slate-200 bg-white px-3 py-3">
                     <p className="font-bold uppercase tracking-wider text-slate-500">Gula darah</p>
-                    <p className="mt-1 text-base font-black text-slate-900">GDS {selfCheckConfirmationState.payload.gds ?? '-'} / GDP {selfCheckConfirmationState.payload.gdp ?? '-'} <span className="text-[10px] font-medium text-slate-400">mg/dL</span></p>
+                    <p className="mt-1 text-base font-bold text-slate-900">GDS {selfCheckConfirmationState.payload.gds ?? '-'} / GDP {selfCheckConfirmationState.payload.gdp ?? '-'} <span className="text-xs font-medium text-slate-400">mg/dL</span></p>
                   </div>
                   <div className="rounded-2xl border border-slate-200 bg-white px-3 py-3">
                     <p className="font-bold uppercase tracking-wider text-slate-500">Kolesterol</p>
-                    <p className="mt-1 text-base font-black text-slate-900">{selfCheckConfirmationState.payload.cholesterol ?? '-'} <span className="text-[10px] font-medium text-slate-400">mg/dL</span></p>
+                    <p className="mt-1 text-base font-bold text-slate-900">{selfCheckConfirmationState.payload.cholesterol ?? '-'} <span className="text-xs font-medium text-slate-400">mg/dL</span></p>
                   </div>
                   <div className="rounded-2xl border border-slate-200 bg-white px-3 py-3 col-span-2">
                     <p className="font-bold uppercase tracking-wider text-slate-500">Kepatuhan obat & keluhan</p>
-                    <p className="mt-1 text-sm font-semibold text-slate-800">Kepatuhan: {selfCheckConfirmationState.payload.adherence}</p>
-                    <p className="mt-1 text-xs text-slate-500">{selfCheckConfirmationState.payload.symptoms.length > 0 ? `${selfCheckConfirmationState.payload.symptoms.length} keluhan dipilih` : 'Tidak ada keluhan yang dipilih.'}</p>
-                    {selfCheckConfirmationState.payload.notes ? <p className="mt-2 text-xs text-slate-600 line-clamp-3">Catatan: {selfCheckConfirmationState.payload.notes}</p> : null}
+                    <p className="mt-1 text-base font-semibold text-slate-800">Kepatuhan: {selfCheckConfirmationState.payload.adherence}</p>
+                    <p className="mt-1 text-sm text-slate-500">{selfCheckConfirmationState.payload.symptoms.length > 0 ? `${selfCheckConfirmationState.payload.symptoms.length} keluhan dipilih` : 'Tidak ada keluhan yang dipilih.'}</p>
+                    {selfCheckConfirmationState.payload.notes ? <p className="mt-2 text-sm text-slate-600 line-clamp-3">Catatan: {selfCheckConfirmationState.payload.notes}</p> : null}
                   </div>
                 </div>
 
-                <div className="rounded-2xl border border-amber-100 bg-amber-50 px-4 py-3 text-xs text-amber-800">
+                <div className="rounded-2xl border border-amber-100 bg-amber-50 px-4 py-3 text-sm text-amber-800">
                   Pastikan data yang Anda isi sudah sesuai. Setelah dikirim, Puskesmas dapat melihat hasil terbaru dan sistem bisa membuat alert baru bila diperlukan.
                 </div>
               </div>
@@ -974,7 +987,7 @@ export default function ModulPasien({ patients, alerts = [], syncLog = [], selfC
                   type="button"
                   onClick={() => setSelfCheckConfirmationState(null)}
                   disabled={isSubmittingSelfCheck}
-                  className="rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-bold text-slate-700 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="rounded-2xl border border-slate-200 bg-white px-4 py-3 text-base font-bold text-slate-700 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   Batal
                 </button>
@@ -982,7 +995,7 @@ export default function ModulPasien({ patients, alerts = [], syncLog = [], selfC
                   type="button"
                   onClick={handleConfirmSelfCheckSubmit}
                   disabled={isSubmittingSelfCheck}
-                  className="inline-flex items-center justify-center gap-2 rounded-2xl bg-indigo-600 px-4 py-3 text-sm font-bold text-white transition-colors hover:bg-indigo-700 disabled:cursor-not-allowed disabled:bg-indigo-300"
+                  className="inline-flex items-center justify-center gap-2 rounded-2xl bg-brand-600 px-4 py-3 text-base font-bold text-white transition-colors hover:bg-brand-700 disabled:cursor-not-allowed disabled:bg-brand-300"
                 >
                   <ClipboardCheck className="h-4 w-4" /> {isSubmittingSelfCheck ? 'Mengirim...' : 'Ya, Kirim ke Sistem'}
                 </button>
@@ -996,35 +1009,35 @@ export default function ModulPasien({ patients, alerts = [], syncLog = [], selfC
             <div className="w-full rounded-[2rem] border border-slate-200 bg-white shadow-2xl" onClick={(event) => event.stopPropagation()}>
               <div className="border-b border-slate-200 px-5 py-4">
                 <div className="flex items-start gap-3">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-700">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-brand-50 text-brand-700">
                     <Calendar className="h-5 w-5" />
                   </div>
                   <div>
-                    <p className="text-[10px] font-black uppercase tracking-[0.22em] text-indigo-700">Kontrol Dipercepat</p>
-                    <h3 className="mt-1 text-lg font-black text-slate-900">Kirim permintaan ke Puskesmas?</h3>
-                    <p className="mt-1 text-sm text-slate-500">Gunakan saat kondisi memburuk sebelum jadwal kontrol reguler.</p>
+                    <p className="text-xs font-bold uppercase tracking-[0.12em] text-brand-700">Kontrol Dipercepat</p>
+                    <h3 className="mt-1 text-lg font-bold text-slate-900">Kirim permintaan ke Puskesmas?</h3>
+                    <p className="mt-1 text-base text-slate-500">Gunakan saat kondisi memburuk sebelum jadwal kontrol reguler.</p>
                   </div>
                 </div>
               </div>
 
               <div className="space-y-4 px-5 py-4">
                 <div className="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3">
-                  <p className="font-black text-slate-900">{patient.name}</p>
-                  <p className="mt-1 text-xs text-slate-500">Kontrol saat ini {patient.appointmentDate || '-'} {patient.appointmentTime || ''}</p>
+                  <p className="font-bold text-slate-900">{patient.name}</p>
+                  <p className="mt-1 text-sm text-slate-500">Kontrol saat ini {patient.appointmentDate || '-'} {patient.appointmentTime || ''}</p>
                 </div>
                 <textarea
                   value={expeditedControlDialog.reason}
                   onChange={(event) => setExpeditedControlDialog((current) => ({ ...current, reason: event.target.value }))}
-                  className="w-full min-h-[110px] rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:border-indigo-500"
+                  className="w-full min-h-[110px] rounded-2xl border border-slate-200 bg-white px-4 py-3 text-base outline-none focus:border-brand-500"
                   placeholder="Contoh: TD sangat tinggi, gula darah naik drastis, sesak, atau keluhan memburuk sebelum hari kontrol."
                 />
                 <input
                   type="date"
                   value={expeditedControlDialog.preferredDate}
                   onChange={(event) => setExpeditedControlDialog((current) => ({ ...current, preferredDate: event.target.value }))}
-                  className="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:border-indigo-500"
+                  className="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-base outline-none focus:border-brand-500"
                 />
-                <div className="rounded-2xl border border-amber-100 bg-amber-50 px-4 py-3 text-xs text-amber-800">
+                <div className="rounded-2xl border border-amber-100 bg-amber-50 px-4 py-3 text-sm text-amber-800">
                   Permintaan akan masuk ke antrean butuh kontrol cepat di Modul Puskesmas dengan SLA awal 24 jam.
                 </div>
               </div>
@@ -1034,7 +1047,7 @@ export default function ModulPasien({ patients, alerts = [], syncLog = [], selfC
                   type="button"
                   onClick={() => setExpeditedControlDialog({ open: false, reason: '', preferredDate: '' })}
                   disabled={isSubmittingExpeditedControl}
-                  className="rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-bold text-slate-700 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="rounded-2xl border border-slate-200 bg-white px-4 py-3 text-base font-bold text-slate-700 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   Batal
                 </button>
@@ -1042,7 +1055,7 @@ export default function ModulPasien({ patients, alerts = [], syncLog = [], selfC
                   type="button"
                   onClick={handleSubmitExpeditedControl}
                   disabled={isSubmittingExpeditedControl || !expeditedControlDialog.reason.trim()}
-                  className="inline-flex items-center justify-center gap-2 rounded-2xl bg-indigo-600 px-4 py-3 text-sm font-bold text-white transition-colors hover:bg-indigo-700 disabled:cursor-not-allowed disabled:bg-indigo-300"
+                  className="inline-flex items-center justify-center gap-2 rounded-2xl bg-brand-600 px-4 py-3 text-base font-bold text-white transition-colors hover:bg-brand-700 disabled:cursor-not-allowed disabled:bg-brand-300"
                 >
                   <Calendar className="h-4 w-4" /> {isSubmittingExpeditedControl ? 'Mengirim...' : 'Kirim ke Puskesmas'}
                 </button>
