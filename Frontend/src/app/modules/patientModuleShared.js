@@ -23,14 +23,7 @@ export const SELF_CHECK_DEFAULTS = {
   notes: '',
 };
 
-export const PATIENT_SELF_SYMPTOMS = [
-  'Pusing berputar/Pingsan',
-  'Sesak napas',
-  'Nyeri dada',
-  'Mual atau muntah',
-  'Lemas berlebih',
-  'Bengkak kaki',
-];
+export { PATIENT_SELF_SYMPTOMS } from '../clinicalSymptoms';
 
 export function safeJsonParse(value, fallback) {
   if (!value) {

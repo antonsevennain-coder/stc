@@ -1,3 +1,6 @@
+// Kosakata gejala harus sama persis dengan Frontend/src/app/clinicalSymptoms.js.
+// Pencocokan dilakukan string-to-string, jadi selisih penulisan sekecil apa pun
+// membuat laporan gejala dari aplikasi tidak pernah memicu aturan di bawah.
 const severeSymptoms = [
   'Nyeri dada',
   'Sesak napas',
@@ -6,6 +9,9 @@ const severeSymptoms = [
   'Penglihatan kabur mendadak',
   'Kesemutan parah/lumpuh',
 ];
+
+// Gejala penyerta untuk aturan hipotensi simptomatik (sistolik di bawah 90).
+const hypotensionSymptoms = ['Pusing berputar/Pingsan', 'Lemas/lelah berlebihan'];
 
 function createAlert(patient, level, message, source, offset = 0, metadata = {}) {
   return {
@@ -62,9 +68,7 @@ export function evaluateHealthData(patient, data, source) {
     );
   } else if (
     data.sys < 90 &&
-    data.symptoms?.some((symptom) =>
-      ['Pusing berputar/Pingsan', 'Lemas/lelah berlebihan'].includes(symptom),
-    )
+    data.symptoms?.some((symptom) => hypotensionSymptoms.includes(symptom))
   ) {
     pushAlert(
       'KUNING',

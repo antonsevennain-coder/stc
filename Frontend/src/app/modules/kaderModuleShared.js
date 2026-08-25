@@ -12,15 +12,7 @@ export const DEFAULT_VITALS = {
   notes: '',
 };
 
-export const DANGER_SYMPTOMS = [
-  'Nyeri dada',
-  'Sesak napas',
-  'Pusing berputar/Pingsan',
-  'Lemas/lelah berlebihan',
-  'Luka tidak sembuh',
-  'Penglihatan kabur mendadak',
-  'Kesemutan parah/lumpuh',
-];
+export { DANGER_SYMPTOMS } from '../clinicalSymptoms';
 
 export const MOBILE_NAV_ITEMS = [
   { id: 'home', label: 'Beranda' },
