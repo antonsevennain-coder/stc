@@ -36,3 +36,8 @@ backend/data/
 backend/tests/tmp/
 
 *.log
+
+# Hasil render dokumen — dibuat ulang lewat tools/render-dokumen.py
+docs/*.pdf
+docs/*.docx
+docs/gambar/*.png

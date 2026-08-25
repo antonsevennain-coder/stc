@@ -1,0 +1,67 @@
+---
+title: "Rantai Alur Layanan Antar Aktor STC"
+---
+%%{init: {"flowchart": {"wrappingWidth": 240, "nodeSpacing": 45, "rankSpacing": 55}} }%%
+flowchart TB
+    subgraph RS["1. RUMAH SAKIT"]
+        direction LR
+        R1["TK-1 Asesmen kelayakan pulang dan skor LACE"] --> R2["TK-2 E-Discharge: obat, jam minum, edukasi, jadwal kontrol"] --> R3["Serah terima digital ke Puskesmas"]
+    end
+
+    subgraph PKM["2. PUSKESMAS"]
+        direction LR
+        P1["TK-3 Verifikasi penerimaan maksimal 1x24 jam kerja"] --> P2["Stratifikasi risiko dan konfirmasi jadwal kontrol"] --> P3["Penugasan kader sesuai wilayah"]
+    end
+
+    subgraph LAP["3. KADER, PASIEN, DAN KELUARGA"]
+        direction LR
+        K1["TK-4 Kunjungan rumah kader: tensi, kepatuhan, tanda bahaya"]
+        S1["Pasien dan keluarga: minum obat sesuai jam dibantu pengingat"] --> S2["Periksa mandiri: tensi, gula darah, keluhan"]
+    end
+
+    subgraph SIS["4. SISTEM STC"]
+        direction LR
+        C1["TK-5 Evaluasi CDSS otomatis pada setiap data baru"]
+    end
+
+    subgraph RESP["5. RESPONS DAN PENUTUPAN OLEH PUSKESMAS"]
+        direction LR
+        T1["TK-6 Triage alert dan keputusan rujukan"] --> T2["Rujukan RS bila kondisi memburuk"]
+        T1 --> T3["TK-7 Penutupan kasus setelah masa transisi 30 hari"]
+        T2 --> T3
+    end
+
+    R3 --> P1
+    P3 --> K1
+    P2 --> S1
+    K1 --> C1
+    S2 --> C1
+    C1 -->|"MERAH: respons maksimal 1 jam kerja"| T1
+    C1 -->|"KUNING: respons maksimal 1x24 jam kerja"| T1
+    S2 -.->|"Permintaan kontrol dipercepat"| T1
+    K1 -.->|"Eskalasi temuan lapangan"| T1
+    T2 -.->|"Rujukan balik ke RS"| RS
+
+    subgraph KET["KETERANGAN"]
+        direction LR
+        L1["TK-1 s.d. TK-7 = titik kontrol klinis wajib"]
+        L2["Garis penuh = alur utama"]
+        L3["Garis putus-putus = jalur eskalasi dan umpan balik"]
+    end
+
+    classDef lane fill:#ffffff,stroke:#94a3b8,stroke-width:1px,color:#334155
+    classDef ket fill:#f8fafc,stroke:#cbd5e1,color:#475569
+    class RS,PKM,LAP,SIS,RESP,KET lane
+    class L1,L2,L3 ket
+    classDef rs fill:#eff6ff,stroke:#2563eb,stroke-width:1.5px,color:#1e3a8a
+    classDef pkm fill:#f0fdfa,stroke:#0d9488,stroke-width:1.5px,color:#134e4a
+    classDef kdr fill:#ecfdf5,stroke:#059669,stroke-width:1.5px,color:#064e3b
+    classDef psn fill:#f5f3ff,stroke:#7c3aed,stroke-width:1.5px,color:#4c1d95
+    classDef sis fill:#fff7ed,stroke:#ea580c,stroke-width:1.5px,color:#7c2d12
+    classDef resp fill:#fef2f2,stroke:#dc2626,stroke-width:1.5px,color:#7f1d1d
+    class R1,R2,R3 rs
+    class P1,P2,P3 pkm
+    class K1 kdr
+    class S1,S2 psn
+    class C1 sis
+    class T1,T2,T3 resp

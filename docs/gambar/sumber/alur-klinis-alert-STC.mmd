@@ -1,0 +1,91 @@
+---
+title: "Alur Klinis Sistem Alert STC (CDSS) — Versi 1"
+---
+%%{init: {"flowchart": {"wrappingWidth": 250, "nodeSpacing": 40, "rankSpacing": 60}} }%%
+flowchart TB
+    IN["Data klinis baru masuk dari kader, pasien/keluarga, atau Puskesmas"]
+
+    subgraph TD["JALUR TEKANAN DARAH"]
+        direction TB
+        A1{"Sistolik ≥180 atau diastolik ≥120"}
+        A2{"Sistolik ≥160 atau diastolik ≥100"}
+        A3{"Sistolik kurang dari 90 disertai pusing atau lemas"}
+        M1["MERAH TD-1 rujuk IGD segera"]
+        K1["KUNING TD-2 telepon pasien, cek kepatuhan"]
+        K2["KUNING TD-3 evaluasi dosis obat"]
+        A1 -->|Ya| M1
+        A1 -->|Tidak| A2
+        A2 -->|Ya| K1
+        A2 -->|Tidak| A3
+        A3 -->|Ya| K2
+    end
+
+    subgraph GD["JALUR GULA DARAH"]
+        direction TB
+        B1{"GDS ≥300 atau GDP di atas 200"}
+        B2{"GDS ≥250 atau GDP di atas 160"}
+        B3{"GDS kurang dari 70"}
+        M2["MERAH GD-1 rujuk RS untuk stabilisasi"]
+        K3["KUNING GD-2 evaluasi diet dan obat"]
+        M3["MERAH GD-3 asupan manis segera"]
+        B1 -->|Ya| M2
+        B1 -->|Tidak| B2
+        B2 -->|Ya| K3
+        B2 -->|Tidak| B3
+        B3 -->|Ya| M3
+    end
+
+    subgraph LN["JALUR KOLESTEROL, GEJALA, DAN KEPATUHAN"]
+        direction TB
+        C1{"Kolesterol ≥240"}
+        C2{"Kolesterol 200 sampai 239"}
+        C3{"Ada gejala bahaya"}
+        C4{"Obat tidak diminum"}
+        M4["MERAH KO-1 evaluasi klinis prioritas"]
+        K4["KUNING KO-2 perkuat edukasi"]
+        M5["MERAH GJ-1 pertimbangkan rujukan"]
+        K5["KUNING KP-1 konseling kepatuhan"]
+        C1 -->|Ya| M4
+        C1 -->|Tidak| C2
+        C2 -->|Ya| K4
+        C3 -->|Ya| M5
+        C4 -->|Ya| K5
+    end
+
+    IN --> A1
+    IN --> B1
+    IN --> C1
+    IN --> C3
+    IN --> C4
+
+    M1 --> PR
+    K1 --> PR
+    K2 --> PR
+    M2 --> PR
+    K3 --> PR
+    M3 --> PR
+    M4 --> PR
+    K4 --> PR
+    M5 --> PR
+    K5 --> PR
+
+    PR{"Ada alert MERAH?"}
+    PR -->|Ya| R1["Respons maksimal 1 jam kerja oleh tenaga kesehatan Puskesmas"]
+    PR -->|Tidak| PR2{"Ada alert KUNING?"}
+    PR2 -->|Ya| R2["Respons maksimal 1x24 jam kerja"]
+    PR2 -->|Tidak| R3["Tanpa alert: lanjut monitoring rutin"]
+    R1 --> EP{"Alert ≥3 dalam 24 jam?"}
+    R2 --> EP
+    EP -->|Ya| EP1["Tangani sebagai satu episode perburukan, jangan tutup satu per satu"]
+    EP -->|Tidak| EP2["Verifikasi, catat tindakan, lalu tutup alert"]
+
+    classDef merah fill:#fee2e2,stroke:#dc2626,stroke-width:2px,color:#7f1d1d
+    classDef kuning fill:#fef3c7,stroke:#d97706,stroke-width:2px,color:#78350f
+    classDef aman fill:#ecfdf5,stroke:#059669,stroke-width:1.5px,color:#064e3b
+    classDef mulai fill:#eff6ff,stroke:#2563eb,stroke-width:2px,color:#1e3a8a
+    classDef lane fill:#ffffff,stroke:#94a3b8,color:#334155
+    class M1,M2,M3,M4,M5 merah
+    class K1,K2,K3,K4,K5 kuning
+    class R3,EP2 aman
+    class IN,R1,R2,EP1 mulai
+    class TD,GD,LN lane
