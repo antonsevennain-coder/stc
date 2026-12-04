@@ -55,9 +55,11 @@ LAMA=$(git rev-parse HEAD)
 echo "== Versi server sebelum deploy: $(git log --oneline -1)"
 
 echo "== Cadangan basis data sebelum migrasi"
-mkdir -p "$CADANGAN" && chown postgres:postgres "$CADANGAN" && chmod 700 "$CADANGAN"
+# Folder milik root; pg_dump (user postgres) menulis lewat stdout yang dibuka root,
+# sebab postgres tidak dapat menembus /www/backup.
+mkdir -p "$CADANGAN" && chown root:root "$CADANGAN" && chmod 700 "$CADANGAN"
 BERKAS="$CADANGAN/mstc_production-pradeploy-$CAP.dump"
-sudo -u postgres "$PGBIN/pg_dump" -Fc mstc_production -f "$BERKAS"
+( umask 077; sudo -u postgres "$PGBIN/pg_dump" -Fc mstc_production > "$BERKAS" )
 [ -s "$BERKAS" ] || { echo "Cadangan kosong; batal."; exit 1; }
 ls -lh "$BERKAS"
 
@@ -129,7 +131,7 @@ Rollback bila perlu:
   backend  : cd $DIR && git checkout $LAMA -- backend && $PM2 restart $APP
              (sebelum deploy berikutnya: git checkout HEAD -- backend)
   basis data (jarang perlu; migrasi 028/029 hanya menambah kolom):
-    sudo -u postgres $PGBIN/pg_restore --clean --if-exists -d mstc_production $BERKAS
+    sudo -u postgres $PGBIN/pg_restore --clean --if-exists -d mstc_production < $BERKAS
 INFO
 REMOTE
 

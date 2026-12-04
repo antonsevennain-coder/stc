@@ -10,14 +10,17 @@ RETENSI_HARI=14
 
 [ "$(id -u)" -eq 0 ] || { echo "Jalankan sebagai root"; exit 1; }
 [ -x "$PGBIN/pg_dump" ] || { echo "pg_dump tidak ditemukan di $PGBIN"; exit 1; }
-mkdir -p "$TUJUAN" && chown postgres:postgres "$TUJUAN" && chmod 700 "$TUJUAN"
+# Folder milik root; pg_dump (user postgres) menulis lewat stdout yang dibuka root,
+# sebab postgres tidak dapat menembus /www/backup.
+mkdir -p "$TUJUAN" && chown root:root "$TUJUAN" && chmod 700 "$TUJUAN"
 
 cat > /usr/local/bin/stc-cadangan-db.sh <<SKRIP
 #!/usr/bin/env bash
 set -euo pipefail
+umask 077
 cap=\$(date +%Y%m%d-%H%M)
 for db in mstc_production mstc_staging; do
-  sudo -u postgres $PGBIN/pg_dump -Fc "\$db" -f "$TUJUAN/\$db-\$cap.dump"
+  sudo -u postgres $PGBIN/pg_dump -Fc "\$db" > "$TUJUAN/\$db-\$cap.dump"
 done
 find "$TUJUAN" -name 'mstc_*.dump' -mtime +$RETENSI_HARI -delete
 SKRIP
@@ -34,7 +37,7 @@ ls -lh "$terbaru"
 echo "== uji pemulihan ke basis data sementara"
 sudo -u postgres $PGBIN/dropdb --if-exists stc_uji_pulih
 sudo -u postgres $PGBIN/createdb stc_uji_pulih
-sudo -u postgres $PGBIN/pg_restore -d stc_uji_pulih "$terbaru"
+sudo -u postgres $PGBIN/pg_restore -d stc_uji_pulih < "$terbaru"
 sudo -u postgres $PGBIN/psql -d stc_uji_pulih -tAc \
   "SELECT 'pulih: '||(SELECT count(*) FROM mstc.users)||' pengguna, '||(SELECT count(*) FROM mstc.patients)||' pasien'"
 sudo -u postgres $PGBIN/dropdb stc_uji_pulih
