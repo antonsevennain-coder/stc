@@ -35,6 +35,10 @@ export const DANGER_SYMPTOMS = [
   GEJALA.KESEMUTAN_LUMPUH,
 ];
 
+// Gejala penyerta: tidak memicu alert merah sendirian, hanya bermakna pada aturan hipotensi.
+// Ditampilkan terpisah di formulir kader agar tidak dikira gejala bahaya (isu I-8).
+export const ACCOMPANYING_SYMPTOMS = [GEJALA.LEMAS];
+
 // Gejala yang menyertai penilaian hipotensi simptomatik (tensi sistolik di bawah 90).
 export const HYPOTENSION_SYMPTOMS = [GEJALA.PUSING_PINGSAN, GEJALA.LEMAS];
 

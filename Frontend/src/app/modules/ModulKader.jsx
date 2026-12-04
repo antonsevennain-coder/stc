@@ -6,6 +6,7 @@ import KaderHistorySection from './KaderHistorySection';
 import KaderHomeSection from './KaderHomeSection';
 import KaderVisitSection from './KaderVisitSection';
 import ModuleNotificationCenter from './ModuleNotificationCenter';
+import { nilaiAtauKosong, periksaNilaiKlinis } from '../clinicalRanges';
 import {
   DANGER_SYMPTOMS,
   DEFAULT_VITALS,
@@ -145,7 +146,7 @@ function buildNotificationSignals({ escalatedPatients, overduePatients, todayCon
           tone: 'warning',
           label: 'Kontrol lewat',
           title: 'Kontrol pasien terlewat',
-          message: `${overduePatients.length} pasien sudah melewati jadwal kontrol dan perlu follow-up cepat.`,
+          message: `${overduePatients.length} pasien sudah melewati jadwal kontrol dan perlu tindak lanjut cepat.`,
           actionLabel: `Buka ${overduePatients[0].name}`,
           targetScreen: 'history',
           patientId: String(overduePatients[0].id),
@@ -173,7 +174,7 @@ function buildAssignmentNotificationSignals(syncLog = [], currentUser = null) {
   return syncLog
     .filter((entry) => {
       const detail = String(entry?.detail || '').trim();
-      if (entry?.type !== 'WORKFLOW' || !/assignment kader|ditugaskan ke kader|dialihkan ke kader|dialihkan ke daftar anda/i.test(detail)) {
+      if (entry?.type !== 'WORKFLOW' || !/assignment kader|penugasan kader|ditugaskan ke kader|dialihkan ke kader|dialihkan ke daftar anda/i.test(detail)) {
         return false;
       }
 
@@ -188,8 +189,8 @@ function buildAssignmentNotificationSignals(syncLog = [], currentUser = null) {
         id: `kader-assignment-sync-${entry.id}`,
         signature: `kader-assignment-sync:${entry.id}`,
         tone: isRemoval ? 'info' : 'success',
-        label: 'Assignment',
-        title: isRemoval ? 'Assignment pasien diperbarui' : 'Ada assignment pasien baru',
+        label: 'Penugasan',
+        title: isRemoval ? 'Penugasan pasien diperbarui' : 'Ada penugasan pasien baru',
         message: entry.patient ? `${entry.patient}: ${detail}` : detail,
         actionLabel: 'Buka beranda kader',
         targetScreen: 'home',
@@ -465,8 +466,8 @@ export default function ModulKader({ patients, alerts = [], syncLog = [], curren
 
     if (hasStoredAssignmentHistory) {
       return {
-        eyebrow: 'Assignment Diperbarui',
-        title: 'Assignment pasien Anda telah diperbarui',
+        eyebrow: 'Penugasan Diperbarui',
+        title: 'Penugasan pasien Anda telah diperbarui',
         description: 'Pasien yang sebelumnya masuk ke daftar Anda saat ini sudah tidak lagi ditugaskan ke akun ini, sehingga daftar kunjungan untuk sementara kosong.',
         guidance: 'Jika perubahan ini tidak sesuai, konfirmasikan penugasan terbaru ke petugas Puskesmas.',
         tone: 'border-sky-200 bg-sky-500/20',
@@ -484,10 +485,10 @@ export default function ModulKader({ patients, alerts = [], syncLog = [], curren
     }
 
     return {
-      eyebrow: 'Belum Ada Assignment',
+      eyebrow: 'Belum Ada Penugasan',
       title: 'Belum ada pasien yang ditugaskan',
       description: 'Akun Anda aktif, tetapi saat ini belum ada pasien yang masuk ke daftar kunjungan kader.',
-      guidance: 'Assignment pasien akan muncul otomatis setelah ditetapkan oleh petugas Puskesmas. Silakan cek kembali beberapa saat lagi.',
+      guidance: 'Penugasan pasien akan muncul otomatis setelah ditetapkan oleh petugas Puskesmas. Silakan cek kembali beberapa saat lagi.',
       tone: 'border-emerald-200 bg-white/15',
       iconTone: 'bg-emerald-100 text-emerald-700',
       eyebrowTone: 'text-emerald-100',
@@ -553,7 +554,7 @@ export default function ModulKader({ patients, alerts = [], syncLog = [], curren
 
     if (previousCount !== null && previousCount > 0 && patients.length === 0) {
       setAssignmentChangeBanner({
-        title: 'Daftar assignment kader diperbarui',
+        title: 'Daftar penugasan kader diperbarui',
         message: 'Pasien yang sebelumnya ditugaskan ke akun ini saat ini sudah tidak ada di daftar. Muat ulang data atau konfirmasi ke Puskesmas bila diperlukan.',
       });
     }
@@ -754,8 +755,9 @@ export default function ModulKader({ patients, alerts = [], syncLog = [], curren
       return { error: 'Pilih pasien terlebih dahulu sebelum mengirim hasil kunjungan.' };
     }
 
-    if (vitals.sys > 250 || vitals.sys < 50) {
-      return { error: 'Nilai sistolik di luar batas wajar. Harap ulangi pengukuran sebelum dikirim.' };
+    const { galat, perluCekUlang } = periksaNilaiKlinis(vitals);
+    if (galat.length > 0) {
+      return { error: galat.join(' ') };
     }
 
     const patient = patients.find((item) => item.id === Number(normalizedPatientId));
@@ -769,17 +771,20 @@ export default function ModulKader({ patients, alerts = [], syncLog = [], curren
       return { error: `Isi alasan ketidakpatuhan untuk obat ${missingReasonMedication.medication.name} sebelum mengirim.` };
     }
 
+    // Isian kosong dikirim sebagai tidak diukur; nilai lama pasien tidak boleh dicatat
+    // seolah-olah hasil pengukuran kunjungan ini.
     return {
       patient,
       medicationSummary,
+      perluCekUlang,
       payload: {
         sys: parseInt(vitals.sys, 10),
         dia: parseInt(vitals.dia, 10),
-        gds: vitals.gds ? parseInt(vitals.gds, 10) : patient.gds,
-        gdp: vitals.gdp ? parseInt(vitals.gdp, 10) : undefined,
-        cholesterol: vitals.cholesterol ? parseInt(vitals.cholesterol, 10) : undefined,
-        pulse: vitals.pulse ? parseInt(vitals.pulse, 10) : undefined,
-        weight: vitals.weight ? parseFloat(vitals.weight) : patient.weight,
+        gds: nilaiAtauKosong(vitals.gds),
+        gdp: nilaiAtauKosong(vitals.gdp),
+        cholesterol: nilaiAtauKosong(vitals.cholesterol),
+        pulse: nilaiAtauKosong(vitals.pulse),
+        weight: nilaiAtauKosong(vitals.weight, Number.parseFloat),
         adherence: medicationSummary.overallAdherence,
         nonAdherenceReason: medicationSummary.overallAdherence === 'Tidak' ? medicationSummary.combinedReason : null,
         symptoms,
@@ -878,7 +883,7 @@ export default function ModulKader({ patients, alerts = [], syncLog = [], curren
       setVisitSubmitFeedback({
         tone: 'error',
         title: 'Gagal mengirim kunjungan kader',
-        message: error.message || 'Terjadi kesalahan saat mengirim data visit ke sistem STC.',
+        message: error.message || 'Terjadi kesalahan saat mengirim data kunjungan ke sistem STC.',
       });
     } finally {
       setIsSubmittingVisit(false);
@@ -1231,6 +1236,13 @@ export default function ModulKader({ patients, alerts = [], syncLog = [], curren
                   <p className="mt-1 text-sm text-slate-500">Kontrol {visitConfirmationState.patient.appointmentDate || '-'} • {visitConfirmationState.patient.followUpFacility || 'Fasilitas belum diisi'}</p>
                 </div>
 
+                {visitConfirmationState.perluCekUlang?.length > 0 && (
+                  <div className="rounded-2xl border border-amber-300 bg-amber-50 px-4 py-3">
+                    <p className="text-sm font-bold text-amber-900">Mohon periksa ulang sebelum mengirim</p>
+                    <p className="mt-1 text-sm text-amber-800">Nilai berikut jauh dari biasanya dan akan memicu peringatan: <span className="font-bold">{visitConfirmationState.perluCekUlang.join(', ')}</span>. Bila ini salah ketik, tekan Batal lalu perbaiki.</p>
+                  </div>
+                )}
+
                 <div className="grid grid-cols-2 gap-3 text-sm">
                   <div className="rounded-2xl border border-slate-200 bg-white px-3 py-3">
                     <p className="font-bold uppercase tracking-wider text-slate-500">Tekanan darah</p>
@@ -1243,7 +1255,7 @@ export default function ModulKader({ patients, alerts = [], syncLog = [], curren
                   <div className="rounded-2xl border border-slate-200 bg-white px-3 py-3 col-span-2">
                     <p className="font-bold uppercase tracking-wider text-slate-500">Kepatuhan obat & gejala</p>
                     <p className="mt-1 text-base font-semibold text-slate-800">Kepatuhan keseluruhan: {visitConfirmationState.payload.adherence}</p>
-                    <p className="mt-1 text-sm text-slate-500">{visitConfirmationState.medicationSummary.nonAdherentEntries.length > 0 ? `${visitConfirmationState.medicationSummary.nonAdherentEntries.length} regimen obat belum dikonfirmasi` : 'Semua regimen obat discharge sudah dikonfirmasi sesuai rute pemberian.'}</p>
+                    <p className="mt-1 text-sm text-slate-500">{visitConfirmationState.medicationSummary.nonAdherentEntries.length > 0 ? `${visitConfirmationState.medicationSummary.nonAdherentEntries.length} regimen obat belum dikonfirmasi` : 'Semua obat dari resep pulang sudah dikonfirmasi sesuai rute pemberian.'}</p>
                     {visitConfirmationState.medicationSummary.nonAdherentEntries.length > 0 ? (
                       <div className="mt-2 space-y-1.5">
                         {visitConfirmationState.medicationSummary.nonAdherentEntries.map((entry) => (

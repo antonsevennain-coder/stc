@@ -914,9 +914,9 @@ export default function App() {
     return notificationState;
   }, []);
 
-  const handleResolveAlert = async (id) => {
+  const handleResolveAlert = async (id, resolutionNote) => {
     try {
-      await reloadAfterMutation(() => resolveAlertRequest(id));
+      await reloadAfterMutation(() => resolveAlertRequest(id, resolutionNote));
     } catch (error) {
       setErrorMessage(error.message || 'Gagal menyelesaikan alert');
       throw error;

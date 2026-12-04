@@ -36,7 +36,7 @@ export default function RsSettingsSection({
             <p><span className="font-semibold text-slate-600">Jabatan:</span> {profileSettings.roleLabel || currentUser?.profileSettings?.roleLabel || currentUser?.role || '-'}</p>
             <p><span className="font-semibold text-slate-600">Institusi / Unit:</span> {profileSettings.unitName || currentUser?.profileSettings?.unitName || '-'}</p>
             <p><span className="font-semibold text-slate-600">Ext / Hotline:</span> {profileSettings.extension || currentUser?.profileSettings?.extension || '-'}</p>
-            <p><span className="font-semibold text-slate-600">Fasilitas follow-up default:</span> {profileSettings.defaultFollowUpFacility || '-'}</p>
+            <p><span className="font-semibold text-slate-600">Fasilitas kontrol lanjutan default:</span> {profileSettings.defaultFollowUpFacility || '-'}</p>
           </div>
         </div>
 

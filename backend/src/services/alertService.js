@@ -30,7 +30,11 @@ function mapAlert(row) {
     escalationTarget: row.escalation_target || '',
     recipients: parseStoredArray(row.recipients),
     timestamp: row.timestamp,
+    createdAt: row.created_at || '',
     status: row.status,
+    resolutionNote: row.resolution_note || '',
+    resolvedBy: row.resolved_by || '',
+    resolvedAt: row.resolved_at || '',
   };
 }
 
@@ -62,7 +66,19 @@ export async function getAlerts(status, viewer = null) {
   return rows.map(mapAlert);
 }
 
-export async function resolveAlert(alertId, viewer = null) {
+export async function resolveAlert(alertId, viewer = null, { resolutionNote = '' } = {}) {
+  const note = String(resolutionNote || '').trim();
+
+  // Dijaga juga di lapis layanan agar pemanggil selain rute HTTP tidak bisa melewatinya.
+  if (note.length < 10) {
+    const error = new Error('Catatan tindakan wajib diisi minimal 10 karakter sebelum alert ditutup');
+    error.status = 400;
+    throw error;
+  }
+
+  const resolvedBy = viewer?.name || viewer?.username || 'Petugas';
+  const resolvedAt = new Date().toISOString();
+
   const result = await withTransaction(async (db) => {
     const row = await db.get(
       `SELECT alerts.*, patients.follow_up_facility, patients.source_hospital
@@ -83,19 +99,32 @@ export async function resolveAlert(alertId, viewer = null) {
       throw error;
     }
 
-    await db.run('UPDATE alerts SET status = ? WHERE id = ?', ['RESOLVED', Number(alertId)]);
+    if (row.status === 'RESOLVED') {
+      const error = new Error('Alert ini sudah ditutup sebelumnya');
+      error.status = 409;
+      throw error;
+    }
+
+    await db.run(
+      'UPDATE alerts SET status = ?, resolution_note = ?, resolved_by = ?, resolved_at = ? WHERE id = ?',
+      ['RESOLVED', note, resolvedBy, resolvedAt, Number(alertId)],
+    );
+    const ringkasan = note.length > 140 ? `${note.slice(0, 137)}...` : note;
     await addSyncLog(db, {
       from: 'Puskesmas',
       to: 'Sistem CDSS',
       type: 'ALERT_RESOLVED',
       patientId: row.patient_id,
       patient: row.patient_name,
-      detail: `Alert ${row.level} ditandai selesai`,
+      detail: `Alert ${row.level} ditutup oleh ${resolvedBy}. Tindakan: ${ringkasan}`,
     });
 
     return {
       ...mapAlert(row),
       status: 'RESOLVED',
+      resolutionNote: note,
+      resolvedBy,
+      resolvedAt,
     };
   });
 

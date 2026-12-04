@@ -118,7 +118,7 @@ export function getLatestVitalSummary(patient) {
   }
 
   const latestEntry = patient.vitalHistory?.[patient.vitalHistory.length - 1] || null;
-  const sourceUnit = latestEntry?.sourceUnit || patient.sourceHospital ? (latestEntry?.sourceUnit || `${patient.sourceHospital} (RS discharge)`) : 'Sumber belum tercatat';
+  const sourceUnit = latestEntry?.sourceUnit || patient.sourceHospital ? (latestEntry?.sourceUnit || `${patient.sourceHospital} (saat pulang)`) : 'Sumber belum tercatat';
 
   return {
     sourceUnit,
@@ -332,7 +332,7 @@ export function buildDynamicEducationCards(patient, alerts = []) {
     ? [{
         id: 'edu-plan',
         badge: 'Rencana pulang',
-        title: 'Ikuti rencana perawatan dari discharge',
+        title: 'Ikuti rencana perawatan saat pulang dari RS',
         description: [patient?.diet, patient?.activityLimit, patient?.followUpNotes].filter(Boolean).join(' | '),
         tone: 'border-brand-200 bg-brand-50 text-brand-800',
       }]

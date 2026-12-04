@@ -18,6 +18,8 @@ import usePuskesmasReferralActions from './usePuskesmasReferralActions';
 import usePuskesmasPatientViewModel from './usePuskesmasPatientViewModel';
 import { usePuskesmasReferralData } from './usePuskesmasReferralData';
 import { createDefaultMedication } from '../medicationRoutes';
+import ResolveAlertDialog from './ResolveAlertDialog';
+import { hitungEpisode, statusTunggu } from '../alertTiming';
 
 // ============================================================================
 // MODUL 2: PUSKESMAS (DASHBOARD MONITORING & CDSS)
@@ -224,6 +226,26 @@ export default function ModulPuskesmas({ patients, alerts, resolveAlert, syncLog
   const coordinationTextareaClassName = 'w-full min-h-[76px] rounded-xl border border-slate-300 bg-white px-3 py-2 text-[13px] text-slate-800 shadow-sm shadow-slate-200/70 outline-none transition placeholder:text-slate-400 focus:border-teal-500 focus:ring-2 focus:ring-teal-100';
   const coordinationTextareaClassNameMd = 'w-full min-h-[88px] rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-xs text-slate-800 shadow-sm shadow-slate-200/70 outline-none transition placeholder:text-slate-400 focus:border-teal-500 focus:ring-2 focus:ring-teal-100';
   const [selectedPatient, setSelectedPatient] = useState(null);
+  const [resolveDialog, setResolveDialog] = useState({ open: false, alerts: [], patientName: '', submitting: false, error: '' });
+  const openResolveDialog = (alertsToResolve, patientName) => {
+    const daftar = alertsToResolve.filter(Boolean);
+    const episode = daftar.length > 0 ? episodePerPasien.get(String(daftar[0].patientId)) || null : null;
+    setResolveDialog({ open: true, alerts: daftar, patientName: patientName || '', episode, submitting: false, error: '' });
+  };
+  const closeResolveDialog = () => {
+    setResolveDialog((current) => (current.submitting ? current : { open: false, alerts: [], patientName: '', submitting: false, error: '' }));
+  };
+  const submitResolveDialog = async (resolutionNote) => {
+    setResolveDialog((current) => ({ ...current, submitting: true, error: '' }));
+    try {
+      for (const alert of resolveDialog.alerts) {
+        await resolveAlert(alert.id, resolutionNote);
+      }
+      setResolveDialog({ open: false, alerts: [], patientName: '', submitting: false, error: '' });
+    } catch (error) {
+      setResolveDialog((current) => ({ ...current, submitting: false, error: error.message || 'Gagal menutup alert' }));
+    }
+  };
   const [puskesmasSubmenuInternal, setPuskesmasSubmenuInternal] = useState('dashboard');
   const puskesmasSubmenu = externalSubmenu !== undefined ? externalSubmenu : puskesmasSubmenuInternal;
   const setPuskesmasSubmenu = (value) => {
@@ -316,6 +338,14 @@ export default function ModulPuskesmas({ patients, alerts, resolveAlert, syncLog
   const knownNotificationSignaturesRef = useRef(null);
   const overdueExpeditedAudioSignatureRef = useRef('');
   const activeAlerts = alerts.filter(a => a.status === 'OPEN');
+  // Jam acuan waktu tunggu alert; diperbarui tiap menit agar label "menunggu" tetap benar.
+  const [waktuSekarang, setWaktuSekarang] = useState(() => new Date());
+  useEffect(() => {
+    const penghitung = window.setInterval(() => setWaktuSekarang(new Date()), 60 * 1000);
+    return () => window.clearInterval(penghitung);
+  }, []);
+  const episodePerPasien = useMemo(() => hitungEpisode(alerts), [alerts]);
+  const jumlahAlertLewatBatas = activeAlerts.filter((alert) => statusTunggu([alert], waktuSekarang)?.lewatBatas).length;
   const resolvedAlerts = alerts.filter(a => a.status === 'RESOLVED');
   const merahAlerts = activeAlerts.filter(a => a.level === 'MERAH');
   const kuningAlerts = activeAlerts.filter(a => a.level === 'KUNING');
@@ -866,7 +896,7 @@ export default function ModulPuskesmas({ patients, alerts, resolveAlert, syncLog
       pushToast(
         assignedKaderUserId
           ? `${patient.name} ditugaskan ke ${assignedKader?.displayName || assignedKader?.username || 'kader terpilih'}.`
-          : `Assignment kader ${patient.name} dilepas.`,
+          : `Penugasan kader ${patient.name} dilepas.`,
         'success',
         { targetSubmenu: 'patients', patientId: patient.id },
       );
@@ -877,15 +907,15 @@ export default function ModulPuskesmas({ patients, alerts, resolveAlert, syncLog
           saving: false,
           message: assignedKaderUserId
             ? `Kader ${assignedKader?.displayName || assignedKader?.username || 'terpilih'} berhasil ditetapkan.`
-            : 'Assignment kader dilepas.',
+            : 'Penugasan kader dilepas.',
         },
       }));
       return true;
     } catch (error) {
-      pushToast(error.message || 'Gagal menyimpan assignment kader.', 'error', { targetSubmenu: 'patients', patientId: patient.id });
+      pushToast(error.message || 'Gagal menyimpan penugasan kader.', 'error', { targetSubmenu: 'patients', patientId: patient.id });
       setWorkflowSaveState((prev) => ({
         ...prev,
-        [patient.id]: { saving: false, message: error.message || 'Gagal menyimpan assignment kader.' },
+        [patient.id]: { saving: false, message: error.message || 'Gagal menyimpan penugasan kader.' },
       }));
       return false;
     }
@@ -919,7 +949,7 @@ export default function ModulPuskesmas({ patients, alerts, resolveAlert, syncLog
 
     return (
       <div>
-        <label className="block text-xs uppercase tracking-wider font-bold text-slate-500 mb-1">Assignment kader</label>
+        <label className="block text-xs uppercase tracking-wider font-bold text-slate-500 mb-1">Penugasan kader</label>
         <div className="rounded-xl border border-slate-200 bg-white p-3 space-y-2">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <div className="min-w-0">
@@ -946,7 +976,7 @@ export default function ModulPuskesmas({ patients, alerts, resolveAlert, syncLog
               disabled={saveState.saving || !onUpdateKaderAssignment}
               className="rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 disabled:bg-slate-100 disabled:text-slate-400 disabled:border-slate-200 px-3.5 py-2 text-xs font-bold text-rose-700 transition-colors"
             >
-              Lepas Assignment
+              Lepas Penugasan
             </button>
           )}
         </div>
@@ -1762,7 +1792,10 @@ export default function ModulPuskesmas({ patients, alerts, resolveAlert, syncLog
             updateReferralDraft={updateReferralDraft}
             getCommunicationStatusMeta={getCommunicationStatusMeta}
             focusOutreachForm={focusOutreachForm}
-            resolveAlert={resolveAlert}
+            onRequestResolveAlert={openResolveDialog}
+            episodePerPasien={episodePerPasien}
+            waktuSekarang={waktuSekarang}
+            jumlahAlertLewatBatas={jumlahAlertLewatBatas}
             handleEscalateHospitalReferral={handleEscalateHospitalReferral}
             handlePrintReferralLetter={handlePrintReferralLetter}
             alertResolutionRate={alertResolutionRate}
@@ -1894,7 +1927,7 @@ export default function ModulPuskesmas({ patients, alerts, resolveAlert, syncLog
                 const saveState = workflowSaveState[p.id] || { saving: false, message: '' };
                 const postClosedActivityMeta = getDisplayPostClosedActivityMeta(p);
                 const transitionIssues = [
-                  !p.followUpFacility ? 'Fasilitas follow-up belum ada' : null,
+                  !p.followUpFacility ? 'Fasilitas kontrol lanjutan belum ada' : null,
                   !p.caregiverName ? 'Pendamping belum diisi' : null,
                   !p.carePlan ? 'Rencana perawatan belum lengkap' : null,
                 ].filter(Boolean);
@@ -2028,7 +2061,7 @@ export default function ModulPuskesmas({ patients, alerts, resolveAlert, syncLog
                         </button>
                         {patientOpenAlerts[0] && (
                           <button
-                            onClick={() => resolveAlert(patientOpenAlerts[0].id)}
+                            onClick={() => openResolveDialog([patientOpenAlerts[0]], p.name)}
                             className="px-2.5 py-1.5 text-[13px] font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 rounded-lg border border-emerald-200 transition-colors inline-flex items-center gap-1"
                           >
                             <CheckSquare className="w-3 h-3" /> Tutup Alert
@@ -2140,7 +2173,7 @@ export default function ModulPuskesmas({ patients, alerts, resolveAlert, syncLog
                                 ? 'bg-violet-50/40 hover:bg-violet-50/60'
                                 : 'hover:bg-slate-50';
                     const transitionIssues = [
-                      !p.followUpFacility ? 'Fasilitas follow-up belum ada' : null,
+                      !p.followUpFacility ? 'Fasilitas kontrol lanjutan belum ada' : null,
                       !p.caregiverName ? 'Pendamping belum diisi' : null,
                       !p.carePlan ? 'Rencana perawatan belum lengkap' : null,
                     ].filter(Boolean);
@@ -2261,7 +2294,7 @@ export default function ModulPuskesmas({ patients, alerts, resolveAlert, syncLog
                             </button>
                             {patientOpenAlerts[0] && (
                               <button
-                                onClick={() => resolveAlert(patientOpenAlerts[0].id)}
+                                onClick={() => openResolveDialog([patientOpenAlerts[0]], p.name)}
                                 className="px-3 py-1.5 text-xs font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 rounded-lg border border-emerald-200 transition-colors inline-flex items-center gap-1"
                               >
                                 <CheckSquare className="w-3.5 h-3.5" /> Tutup Alert
@@ -2469,7 +2502,7 @@ export default function ModulPuskesmas({ patients, alerts, resolveAlert, syncLog
                         <span className={`px-1.5 py-0.5 rounded-full text-[11px] font-bold ${workflowStatus.tone}`}>{workflowStatus.label}</span>
                         {postClosedActivityMeta.value !== 'NONE' ? <span className={`px-1.5 py-0.5 rounded-full text-[11px] font-bold ${postClosedActivityMeta.tone}`}>{postClosedActivityMeta.label}</span> : null}
                       </div>
-                      <p className="text-xs text-slate-500 mt-1">{patient.diagnosis} • {patient.followUpFacility || 'Fasilitas follow-up belum diisi'}</p>
+                      <p className="text-xs text-slate-500 mt-1">{patient.diagnosis} • {patient.followUpFacility || 'Fasilitas kontrol lanjutan belum diisi'}</p>
                       <div className="mt-2 flex flex-wrap gap-1.5 text-[11px]">
                         <span className="px-1.5 py-0.5 rounded-full bg-cyan-50 text-cyan-700 font-bold">{getPatientLaceSummary(patient)}</span>
                         <span className="px-1.5 py-0.5 rounded-full bg-slate-100 text-slate-600 font-bold">Alert aktif {getDisplayPatientOpenAlerts(patient.id).length}</span>
@@ -2649,7 +2682,7 @@ export default function ModulPuskesmas({ patients, alerts, resolveAlert, syncLog
               <div className="min-w-0">
                 <p className="text-[13px] uppercase tracking-[0.12em] font-bold text-slate-500">Penugasan Kader</p>
                 <h3 className="mt-2 text-xl font-black text-slate-900 break-words">{kaderPickerState.patient.name}</h3>
-                <p className="mt-2 text-sm text-slate-500 break-words">Fasilitas follow-up: {kaderPickerState.patient.followUpFacility || 'Belum diisi'}</p>
+                <p className="mt-2 text-sm text-slate-500 break-words">Fasilitas kontrol lanjutan: {kaderPickerState.patient.followUpFacility || 'Belum diisi'}</p>
               </div>
               <button type="button" onClick={closeKaderPicker} className="rounded-2xl border border-slate-200 bg-white p-2 text-slate-500 hover:bg-slate-100 transition-colors">
                 <X className="w-4 h-4" />
@@ -2675,7 +2708,7 @@ export default function ModulPuskesmas({ patients, alerts, resolveAlert, syncLog
                   onClick={() => handleKaderPickerAssign('')}
                   className="rounded-2xl border border-rose-200 bg-rose-50 hover:bg-rose-100 px-4 py-3 text-sm font-bold text-rose-700 transition-colors"
                 >
-                  Lepas Assignment
+                  Lepas Penugasan
                 </button>
               </div>
 
@@ -2715,6 +2748,16 @@ export default function ModulPuskesmas({ patients, alerts, resolveAlert, syncLog
           </div>
         </div>
       )}
+      <ResolveAlertDialog
+        open={resolveDialog.open}
+        patientName={resolveDialog.patientName}
+        alerts={resolveDialog.alerts}
+        episode={resolveDialog.episode}
+        submitting={resolveDialog.submitting}
+        errorMessage={resolveDialog.error}
+        onSubmit={submitResolveDialog}
+        onClose={closeResolveDialog}
+      />
     </div>
   );
 }

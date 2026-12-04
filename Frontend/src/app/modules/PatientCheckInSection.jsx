@@ -252,7 +252,7 @@ export default function PatientCheckInSection({
         <section className="bg-rose-50/95 rounded-2xl border border-rose-100 p-3 shadow-sm space-y-2.5">
           <div className="flex items-center justify-between gap-2">
             <h3 className="text-sm font-bold text-rose-800 flex items-center gap-1.5"><AlertTriangle className="w-3.5 h-3.5" /> Keluhan hari ini</h3>
-            <span className="text-xs uppercase tracking-[0.12em] text-rose-500 font-bold">Screening</span>
+            <span className="text-xs uppercase tracking-[0.12em] text-rose-500 font-bold">Penapisan</span>
           </div>
 
           <div className="space-y-2">

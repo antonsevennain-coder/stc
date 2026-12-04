@@ -246,7 +246,7 @@ export default function PuskesmasDashboardSection({
                       <p className="font-bold text-xs text-slate-900">{patient.name}</p>
                       <span className="px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 text-[11px] font-bold">{patient.appointmentDate}</span>
                     </div>
-                    <p className="text-xs text-slate-500 mt-1 leading-tight">{patient.followUpFacility || 'Fasilitas follow-up belum diisi'}</p>
+                    <p className="text-xs text-slate-500 mt-1 leading-tight">{patient.followUpFacility || 'Fasilitas kontrol lanjutan belum diisi'}</p>
                     <p className="text-xs text-slate-600 mt-1.5">{getAppointmentDelta(patient) < 0 ? `${Math.abs(getAppointmentDelta(patient))} hari terlewat` : `${getAppointmentDelta(patient)} hari lagi`}</p>
                   </div>
                 ))}

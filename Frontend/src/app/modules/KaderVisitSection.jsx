@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { formatPatientAddress } from '../helpers';
 import { formatMedicationSchedule, getMedicationAdministrationCopy, normalizeMedicationRoute } from '../medicationRoutes';
+import { ACCOMPANYING_SYMPTOMS } from '../clinicalSymptoms';
 
 export default function KaderVisitSection({
   patients,
@@ -124,7 +125,7 @@ export default function KaderVisitSection({
           <div className="flex items-center justify-between gap-3 mb-2">
             <div>
               <p className="text-xs uppercase tracking-[0.12em] text-slate-400 font-bold">Target kunjungan</p>
-              <h3 className="text-sm font-bold text-slate-800 mt-0.5">Pilih pasien untuk visit</h3>
+              <h3 className="text-sm font-bold text-slate-800 mt-0.5">Pilih pasien untuk dikunjungi</h3>
             </div>
             <div className="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
               <User className="w-4 h-4" />
@@ -302,7 +303,7 @@ export default function KaderVisitSection({
             <>
               <div className="rounded-xl bg-emerald-50 border border-emerald-100 p-2.5 text-xs text-emerald-900">
                 <div className="flex items-center justify-between gap-2">
-                  <p className="font-semibold">Obat discharge</p>
+                  <p className="font-semibold">Obat dari resep pulang</p>
                   <span className="rounded-full bg-white px-2 py-0.5 text-xs font-bold text-emerald-700 ring-1 ring-emerald-200">{selectedPatient.medications.length} item</span>
                 </div>
                 <div className="mt-2 space-y-1.5">
@@ -356,30 +357,45 @@ export default function KaderVisitSection({
                 </div>
                 {vitals.adherence === 'Tidak' ? <p className="mt-0.5 text-xs leading-relaxed">Pastikan setiap regimen yang belum diberikan memiliki alasan agar penilaian sistem dan tindak lanjut Puskesmas tetap akurat.</p> : null}
               </div>
-              {showMedicationError ? <p className="text-xs font-medium text-rose-700">Tinjau semua obat discharge dan isi alasan bila ada yang belum diberikan.</p> : null}
+              {showMedicationError ? <p className="text-xs font-medium text-rose-700">Tinjau semua obat dari resep pulang dan isi alasan bila ada yang belum diberikan.</p> : null}
             </>
           ) : (
             <div className="rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-2.5 text-xs text-slate-500">
-              Belum ada obat discharge yang tercatat untuk pasien ini.
+              Belum ada obat dari resep pulang yang tercatat untuk pasien ini.
             </div>
           )}
         </section>
 
         <section className="bg-rose-50/95 p-3 rounded-2xl shadow-sm border border-rose-100 space-y-2">
           <div className="flex items-center justify-between gap-2">
-            <h3 className="font-bold text-sm text-rose-800 flex items-center gap-1.5"><AlertTriangle className="w-3.5 h-3.5" /> Tanda bahaya saat visit</h3>
-            <span className="text-xs uppercase tracking-[0.12em] text-rose-500 font-bold">Screening</span>
+            <h3 className="font-bold text-sm text-rose-800 flex items-center gap-1.5"><AlertTriangle className="w-3.5 h-3.5" /> Tanda bahaya saat kunjungan</h3>
+            <span className="text-xs uppercase tracking-[0.12em] text-rose-500 font-bold">Penapisan</span>
           </div>
           <p className="text-xs text-rose-700 leading-relaxed">Tandai semua gejala yang dilaporkan pasien saat ini agar Puskesmas bisa memprioritaskan tindak lanjut.</p>
 
+          {/* Gejala penyerta tidak memicu alert merah sendirian (isu I-8); ditampilkan terpisah
+              agar kader tidak mengira centangnya sudah cukup untuk memanggil respons cepat. */}
           <div className="space-y-1.5">
-            {dangerSymptoms.map((symptom) => (
+            {dangerSymptoms.filter((symptom) => !ACCOMPANYING_SYMPTOMS.includes(symptom)).map((symptom) => (
               <label key={symptom} className={`flex items-start gap-2 text-sm p-2 rounded-xl border transition-colors ${symptoms.includes(symptom) ? 'bg-white border-rose-300 shadow-sm' : 'bg-white/80 border-rose-100'}`}>
                 <input type="checkbox" className="mt-0.5 rounded text-rose-600 focus:ring-rose-500 w-3.5 h-3.5 border-slate-300" checked={symptoms.includes(symptom)} onChange={() => onToggleSymptom(symptom)} />
                 <span className="font-medium leading-tight text-slate-700">{symptom}</span>
               </label>
             ))}
           </div>
+
+          {dangerSymptoms.some((symptom) => ACCOMPANYING_SYMPTOMS.includes(symptom)) && (
+            <div className="pt-1 space-y-1.5">
+              <p className="text-xs font-semibold text-slate-600">Gejala penyerta — bermakna bila tensi rendah</p>
+              {dangerSymptoms.filter((symptom) => ACCOMPANYING_SYMPTOMS.includes(symptom)).map((symptom) => (
+                <label key={symptom} className={`flex items-start gap-2 text-sm p-2 rounded-xl border transition-colors ${symptoms.includes(symptom) ? 'bg-white border-amber-300 shadow-sm' : 'bg-white/80 border-slate-200'}`}>
+                  <input type="checkbox" className="mt-0.5 rounded text-amber-600 focus:ring-amber-500 w-3.5 h-3.5 border-slate-300" checked={symptoms.includes(symptom)} onChange={() => onToggleSymptom(symptom)} />
+                  <span className="font-medium leading-tight text-slate-700">{symptom}</span>
+                </label>
+              ))}
+              <p className="text-xs text-slate-500 leading-relaxed">Bila pasien tampak lemah berat atau tidak membaik, hubungi Puskesmas tanpa menunggu alert.</p>
+            </div>
+          )}
         </section>
 
         <section className="bg-white/95 p-3 rounded-2xl shadow-sm border border-slate-200/80 space-y-2.5">

@@ -46,7 +46,7 @@ export default function KaderHomeSection({
         <div className="flex items-start justify-between gap-3">
           <div>
             <p className="text-xs uppercase tracking-[0.12em] text-slate-300 font-semibold">Ringkasan hari ini</p>
-            <h3 className="text-base font-bold mt-0.5">Dashboard kader lapangan</h3>
+            <h3 className="text-base font-bold mt-0.5">Ringkasan kader lapangan</h3>
             <p className="text-xs text-slate-300 mt-0.5 leading-relaxed">Pantau pasien prioritas, kunjungan terjadwal, dan sinyal alert sebelum turun ke lapangan.</p>
           </div>
           <div className="w-8 h-8 rounded-xl bg-white/10 border border-white/10 flex items-center justify-center">
@@ -56,7 +56,7 @@ export default function KaderHomeSection({
 
         <div className="grid grid-cols-3 gap-2 mt-3 text-xs">
           <div className="rounded-xl bg-white/5 border border-white/10 p-2">
-            <p className="text-slate-400">Belum visit</p>
+            <p className="text-slate-400">Belum dikunjungi</p>
             <p className="text-base font-bold mt-0.5">{visitQueueSummary[visitStatusEnum.PENDING]}</p>
           </div>
           <div className="rounded-xl bg-white/5 border border-white/10 p-2">
@@ -106,7 +106,7 @@ export default function KaderHomeSection({
                 <div className="flex items-start justify-between gap-2">
                   <button type="button" onClick={() => onOpenVisit(patient.id)} className="min-w-0 text-left">
                     <p className="text-sm font-bold text-slate-900 truncate">{patient.name}</p>
-                    <p className="text-xs text-slate-500 mt-0.5 truncate">{patient.followUpFacility || 'Fasilitas follow-up belum diisi'}</p>
+                    <p className="text-xs text-slate-500 mt-0.5 truncate">{patient.followUpFacility || 'Fasilitas kontrol lanjutan belum diisi'}</p>
                   </button>
                   <span className={`px-2 py-0.5 rounded-full border text-xs font-bold ${statusMeta.tone}`}>{statusMeta.shortLabel}</span>
                 </div>
@@ -130,7 +130,7 @@ export default function KaderHomeSection({
                 <div className="grid grid-cols-3 gap-1.5 mt-1.5">
                   <a href={patient.caregiverPhone ? `tel:${patient.caregiverPhone}` : undefined} className={`rounded-lg px-2 py-1.5 text-center text-xs font-semibold border ${patient.caregiverPhone ? 'border-slate-200 bg-white text-slate-700 hover:bg-slate-100' : 'pointer-events-none border-slate-200 bg-slate-100 text-slate-400'}`}>Telepon</a>
                   <button type="button" onClick={() => onOpenHistory(patient.id)} className="rounded-lg px-2 py-1.5 text-xs font-semibold border border-slate-200 bg-white text-slate-700 hover:bg-slate-100">Riwayat</button>
-                  <button type="button" onClick={() => onOpenVisit(patient.id)} className="rounded-lg px-2 py-1.5 text-xs font-semibold border border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100">Mulai visit</button>
+                  <button type="button" onClick={() => onOpenVisit(patient.id)} className="rounded-lg px-2 py-1.5 text-xs font-semibold border border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100">Mulai kunjungan</button>
                 </div>
               </div>
             );
@@ -159,18 +159,18 @@ export default function KaderHomeSection({
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
                     <p className="text-sm font-bold text-slate-900 truncate">{patient.name}</p>
-                    <p className="text-xs text-slate-500 mt-0.5 truncate">{patient.followUpFacility || 'Fasilitas follow-up belum diisi'}</p>
+                    <p className="text-xs text-slate-500 mt-0.5 truncate">{patient.followUpFacility || 'Fasilitas kontrol lanjutan belum diisi'}</p>
                   </div>
                   <span className={`px-2 py-0.5 rounded-full border text-xs font-bold ${statusMeta.tone}`}>{statusMeta.shortLabel}</span>
                 </div>
                 <div className="flex items-center justify-between text-xs text-slate-500 mt-2">
                   <span className="flex items-center gap-1"><Calendar className="w-3 h-3" /> {formatVisitDate(patient.appointmentDate)}</span>
-                  <span className="flex items-center gap-1 text-emerald-700 font-semibold">Mulai visit <ChevronRight className="w-3 h-3" /></span>
+                  <span className="flex items-center gap-1 text-emerald-700 font-semibold">Mulai kunjungan <ChevronRight className="w-3 h-3" /></span>
                 </div>
                 <div className="grid grid-cols-3 gap-1.5 mt-2">
                   <a href={patient.caregiverPhone ? `tel:${patient.caregiverPhone}` : undefined} className={`rounded-lg px-2 py-1.5 text-center text-xs font-semibold border ${patient.caregiverPhone ? 'border-slate-200 bg-white text-slate-700 hover:bg-slate-100' : 'pointer-events-none border-slate-200 bg-slate-100 text-slate-400'}`}>Telepon</a>
                   <button type="button" onClick={() => onOpenHistory(patient.id)} className="rounded-lg px-2 py-1.5 text-xs font-semibold border border-slate-200 bg-white text-slate-700 hover:bg-slate-100">Riwayat</button>
-                  <button type="button" onClick={() => onOpenVisit(patient.id)} className="rounded-lg px-2 py-1.5 text-xs font-semibold border border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100">Mulai visit</button>
+                  <button type="button" onClick={() => onOpenVisit(patient.id)} className="rounded-lg px-2 py-1.5 text-xs font-semibold border border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100">Mulai kunjungan</button>
                 </div>
               </div>
             );

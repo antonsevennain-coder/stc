@@ -1,8 +1,10 @@
 import React from 'react';
 import { ArrowDownRight, ArrowUpRight, Minus as MinusIcon } from 'lucide-react';
 
-export default function Sparkline({ data, color = '#0d9488', width = 120, height = 32, threshold = null, thresholdColor = '#ef4444' }) {
-  if (!data || data.length < 2) return <div className="text-xs text-slate-400">Tidak ada data</div>;
+export default function Sparkline({ data: dataMentah, color = '#0d9488', width = 120, height = 32, threshold = null, thresholdColor = '#ef4444' }) {
+  // Titik tanpa pengukuran (null) dilewati agar garis tidak jatuh ke nol.
+  const data = (dataMentah || []).map(Number).filter((nilai) => Number.isFinite(nilai) && nilai > 0);
+  if (data.length < 2) return <div className="text-xs text-slate-400">Tidak ada data</div>;
   const min = Math.min(...data) * 0.95;
   const max = Math.max(...data) * 1.05;
   const range = max - min || 1;

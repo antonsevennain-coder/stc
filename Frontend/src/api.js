@@ -515,9 +515,10 @@ export function createApiClient(
         body: JSON.stringify(payload),
       });
     },
-    resolveAlert(alertId) {
+    resolveAlert(alertId, resolutionNote) {
       return request(`/api/alerts/${alertId}/resolve`, {
         method: 'PATCH',
+        body: JSON.stringify({ resolutionNote }),
       });
     },
     fetchUsers(params = {}) {
@@ -680,8 +681,8 @@ export function updateSyncLogStatus(logId, payload) {
   return defaultClient.updateSyncLogStatus(logId, payload);
 }
 
-export function resolveAlert(alertId) {
-  return defaultClient.resolveAlert(alertId);
+export function resolveAlert(alertId, resolutionNote) {
+  return defaultClient.resolveAlert(alertId, resolutionNote);
 }
 
 export function fetchUsers(params = {}) {

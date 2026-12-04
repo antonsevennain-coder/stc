@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { AlertTriangle, ArrowRight, CheckCircle, CheckSquare, Info, PhoneOutgoing, Printer, ShieldAlert } from 'lucide-react';
 import { subangReferralHospitals } from '../constants';
+import { statusTunggu } from '../alertTiming';
 
 export default function PuskesmasAlertsSection({
   merahAlerts,
@@ -14,7 +15,10 @@ export default function PuskesmasAlertsSection({
   updateReferralDraft,
   getCommunicationStatusMeta,
   focusOutreachForm,
-  resolveAlert,
+  onRequestResolveAlert,
+  episodePerPasien = new Map(),
+  waktuSekarang = new Date(),
+  jumlahAlertLewatBatas = 0,
   handleEscalateHospitalReferral,
   handlePrintReferralLetter,
   alertResolutionRate,
@@ -41,6 +45,9 @@ export default function PuskesmasAlertsSection({
             <div className="flex items-center gap-1.5">
               <span className="text-xs bg-red-100 text-red-700 px-2 py-0.5 rounded-full font-bold">{merahAlerts.length} Merah</span>
               <span className="text-xs bg-yellow-100 text-yellow-700 px-2 py-0.5 rounded-full font-bold">{kuningAlerts.length} Kuning</span>
+              {jumlahAlertLewatBatas > 0 && (
+                <span className="text-xs bg-rose-600 text-white px-2 py-0.5 rounded-full font-bold" title="MERAH lebih dari 1 jam atau KUNING lebih dari 24 jam belum ditutup">{jumlahAlertLewatBatas} lewat batas waktu</span>
+              )}
             </div>
           </div>
           <div className="divide-y divide-slate-100 bg-white">
@@ -57,6 +64,8 @@ export default function PuskesmasAlertsSection({
               const saveState = workflowSaveState[alertCard.patientId];
               const isGroupedEmergency = alertCard.alerts.length > 1 && alertAction.actionType === 'REFER_TO_HOSPITAL';
               const selectedHospitalMeta = subangReferralHospitals.find((hospital) => hospital.name === referralDraft.hospitalName) || null;
+              const tunggu = statusTunggu(alertCard.alerts, waktuSekarang);
+              const episode = episodePerPasien.get(String(alertCard.patientId)) || null;
 
               return (
                 <div key={alertCard.id} className={`p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center gap-4 transition-colors hover:bg-slate-50 ${alertCard.level === 'MERAH' ? 'bg-red-50/30' : ''}`}>
@@ -68,6 +77,19 @@ export default function PuskesmasAlertsSection({
                       <h3 className="font-bold text-slate-900 truncate">{alertCard.patientName}</h3>
                       <span className="text-xs text-slate-500 bg-white border px-1.5 py-0.5 rounded shadow-sm">{alertCard.timestamp}</span>
                       {isGroupedEmergency && <span className="text-xs bg-red-100 text-red-700 px-2 py-0.5 rounded-full font-bold">{alertCard.alerts.length} emergensi digabung</span>}
+                      {tunggu && (
+                        <span
+                          className={`text-xs px-2 py-0.5 rounded-full font-bold ${tunggu.lewatBatas ? 'bg-rose-600 text-white' : 'bg-slate-100 text-slate-600'}`}
+                          title={`Batas respons ${alertCard.level}: ${tunggu.batasJam} jam sejak alert masuk (jam kalender)`}
+                        >
+                          Menunggu {tunggu.label}{tunggu.lewatBatas ? ` · lewat batas ${tunggu.batasJam} jam` : ''}
+                        </span>
+                      )}
+                      {episode && (
+                        <span className="text-xs bg-rose-100 text-rose-800 border border-rose-300 px-2 py-0.5 rounded-full font-bold" title="Algoritma klinis: tangani sebagai satu episode perburukan, asesmen menyeluruh sebelum menutup">
+                          Episode perburukan · {episode.jumlah} alert/24 jam
+                        </span>
+                      )}
                     </div>
                     {alertCard.alerts.length === 1 ? (
                       <p className={`text-xs font-semibold leading-snug ${alertCard.level === 'MERAH' ? 'text-red-700' : 'text-yellow-700'}`}>
@@ -206,11 +228,7 @@ export default function PuskesmasAlertsSection({
                       <PhoneOutgoing className="w-3.5 h-3.5" /> Tindak Lanjut
                     </button>
                     <button
-                      onClick={async () => {
-                        for (const entry of alertCard.alerts) {
-                          await resolveAlert(entry.id);
-                        }
-                      }}
+                      onClick={() => onRequestResolveAlert(alertCard.alerts, alertCard.patientName)}
                       className="w-full sm:w-auto px-3 py-2 text-[13px] font-bold bg-white border border-slate-300 rounded-lg shadow-sm hover:bg-teal-50 hover:text-teal-700 hover:border-teal-200 transition-colors flex items-center justify-center gap-1 text-slate-700"
                     >
                       <CheckSquare className="w-3.5 h-3.5" /> {alertCard.alerts.length > 1 ? 'Tandai Semua Selesai' : 'Tandai Selesai'}

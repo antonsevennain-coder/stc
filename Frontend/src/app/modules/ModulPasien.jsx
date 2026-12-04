@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Bell, Calendar, CheckCircle, ClipboardCheck, History, Home, LogOut, Pill, Smartphone, X, XCircle } from 'lucide-react';
 import { getMedicationAdministrationCopy, normalizeMedicationRoute } from '../medicationRoutes';
 import { syncPatientReminders } from '../localNotifications';
+import { nilaiAtauKosong, periksaNilaiKlinis } from '../clinicalRanges';
 import useModuleNotifications from '../useModuleNotifications';
 import ModuleNotificationCenter from './ModuleNotificationCenter';
 import PatientCheckInSection from './PatientCheckInSection';
@@ -491,14 +492,21 @@ export default function ModulPasien({ patients, alerts = [], syncLog = [], selfC
       return { error: 'Data pasien belum tersedia untuk periksa mandiri.' };
     }
 
+    const { galat, perluCekUlang } = periksaNilaiKlinis(selfCheck);
+    if (galat.length > 0) {
+      return { error: galat.join(' ') };
+    }
+
+    // Isian kosong dikirim sebagai tidak diukur, bukan diisi nilai lama pasien.
     return {
       patient,
+      perluCekUlang,
       payload: {
-        sys: Number.parseInt(selfCheck.sys, 10) || patient.sys,
-        dia: Number.parseInt(selfCheck.dia, 10) || patient.dia,
-        gds: Number.parseInt(selfCheck.gds, 10) || patient.gds,
-        gdp: selfCheck.gdp ? Number.parseInt(selfCheck.gdp, 10) : undefined,
-        cholesterol: selfCheck.cholesterol ? Number.parseInt(selfCheck.cholesterol, 10) : undefined,
+        sys: Number.parseInt(selfCheck.sys, 10),
+        dia: Number.parseInt(selfCheck.dia, 10),
+        gds: nilaiAtauKosong(selfCheck.gds),
+        gdp: nilaiAtauKosong(selfCheck.gdp),
+        cholesterol: nilaiAtauKosong(selfCheck.cholesterol),
         adherence: selfCheck.adherence,
         symptoms: selectedSymptoms,
         notes: selfCheck.notes,
@@ -955,6 +963,13 @@ export default function ModulPasien({ patients, alerts = [], syncLog = [], selfC
                   <p className="font-bold text-slate-900">{selfCheckConfirmationState.patient.name}</p>
                   <p className="mt-1 text-sm text-slate-500">{selfCheckConfirmationState.patient.diagnosis || 'Monitoring mandiri pasien STC'} • Kontrol {selfCheckConfirmationState.patient.appointmentDate || '-'}</p>
                 </div>
+
+                {selfCheckConfirmationState.perluCekUlang?.length > 0 && (
+                  <div className="rounded-2xl border border-amber-300 bg-amber-50 px-4 py-3">
+                    <p className="text-sm font-bold text-amber-900">Mohon periksa ulang sebelum mengirim</p>
+                    <p className="mt-1 text-sm text-amber-800">Nilai berikut jauh dari biasanya dan akan memicu peringatan: <span className="font-bold">{selfCheckConfirmationState.perluCekUlang.join(', ')}</span>. Bila ini salah ketik, tekan Batal lalu perbaiki.</p>
+                  </div>
+                )}
 
                 <div className="grid grid-cols-2 gap-3 text-sm">
                   <div className="rounded-2xl border border-slate-200 bg-white px-3 py-3">

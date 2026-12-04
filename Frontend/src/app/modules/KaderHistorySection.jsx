@@ -1,5 +1,6 @@
 import React from 'react';
 import { HeartPulse, History, Phone } from 'lucide-react';
+import { labelSumberData } from '../labelTampilan';
 
 export default function KaderHistorySection({
   recentVisitHistory,
@@ -42,7 +43,7 @@ export default function KaderHistorySection({
                   <div className="min-w-0">
                     <p className="font-bold text-slate-900 truncate">{patient.name}</p>
                     <p className={`text-sm mt-1 ${isSelected ? 'text-emerald-700' : 'text-slate-500'}`}>Update terakhir {formatVisitDate(latestVitals.date)}</p>
-                    <p className={`text-[13px] mt-1 truncate ${isSelected ? 'text-emerald-800' : 'text-slate-500'}`}>Sumber: {latestVitals.sourceUnit}</p>
+                    <p className={`text-[13px] mt-1 truncate ${isSelected ? 'text-emerald-800' : 'text-slate-500'}`}>Sumber: {labelSumberData(latestVitals.sourceUnit)}</p>
                   </div>
                   <div className="flex items-center gap-2 shrink-0">
                     {isSelected ? <span className="px-2.5 py-1 rounded-full bg-emerald-600 text-white text-xs font-bold shadow-sm">Terpilih</span> : null}
@@ -68,7 +69,7 @@ export default function KaderHistorySection({
               <h3 className="text-base font-bold mt-1">{selectedPatient.name}</h3>
               <p className="text-sm text-slate-300 mt-1">{selectedPatient.followUpNotes || 'Belum ada catatan tindak lanjut tambahan.'}</p>
             </div>
-            <button type="button" onClick={() => onOpenVisit(selectedPatient.id)} className="px-3 py-2 rounded-xl bg-white/10 border border-white/10 text-sm font-semibold">Buka visit</button>
+            <button type="button" onClick={() => onOpenVisit(selectedPatient.id)} className="px-3 py-2 rounded-xl bg-white/10 border border-white/10 text-sm font-semibold">Buka kunjungan</button>
           </div>
 
           <div className="grid grid-cols-2 gap-3 mt-4 text-sm">
@@ -91,7 +92,7 @@ export default function KaderHistorySection({
             <h3 className="text-base font-bold">Hasil pemeriksaan terakhir</h3>
           </div>
           <div className="mb-3">
-            <span className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-bold text-slate-600">Sumber: {selectedPatientVitals.sourceUnit}</span>
+            <span className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-bold text-slate-600">Sumber: {labelSumberData(selectedPatientVitals.sourceUnit)}</span>
           </div>
           <div className="grid grid-cols-3 gap-3 text-sm">
             <div className="rounded-xl bg-slate-50 border border-slate-100 p-3">

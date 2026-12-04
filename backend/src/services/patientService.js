@@ -570,6 +570,15 @@ function computeRisk(laceScore) {
   return 'RENDAH';
 }
 
+// Kosong, null, 0, atau bukan angka berarti tidak diukur.
+function nilaiTerukur(value) {
+  if (value === undefined || value === null || String(value).trim() === '') {
+    return null;
+  }
+  const angka = Number(value);
+  return Number.isFinite(angka) && angka !== 0 ? angka : null;
+}
+
 function normalizeNumber(value, fallback = 0) {
   const parsed = Number(value);
   return Number.isFinite(parsed) ? parsed : fallback;
@@ -1063,8 +1072,8 @@ export async function updatePatientKaderAssignment(patientId, payload, actor = n
         patientId: Number(patientId),
         patient: row.name,
         detail: assignedKaderUserId
-          ? `Assignment pasien dialihkan ke kader ${assignedKaderName}`
-          : 'Assignment kader dilepas dan menunggu penugasan ulang',
+          ? `Penugasan pasien dialihkan ke kader ${assignedKaderName}`
+          : 'Penugasan kader dilepas dan menunggu penugasan ulang',
       });
     }
 
@@ -1087,7 +1096,7 @@ export async function updatePatientKaderAssignment(patientId, payload, actor = n
         type: 'WORKFLOW',
         patientId: Number(patientId),
         patient: row.name,
-        detail: 'Assignment kader dilepas dan menunggu penugasan ulang',
+        detail: 'Penugasan kader dilepas dan menunggu penugasan ulang',
       });
     }
 
@@ -1856,16 +1865,16 @@ export async function evaluatePatientData(patientId, payload, viewer = null) {
     const sourceUnit = String(payload.source || getViewerUnitName(viewer) || existingPatient.followUpFacility || 'Puskesmas').trim();
     const sys = normalizeNumber(payload.sys, existingPatient.sys);
     const dia = normalizeNumber(payload.dia, existingPatient.dia);
-    const gds = normalizeNumber(payload.gds, existingPatient.gds);
-    const gdp = payload.gdp !== undefined && payload.gdp !== null && String(payload.gdp).trim() !== ''
-      ? normalizeNumber(payload.gdp, existingPatient.gdp)
-      : existingPatient.gdp;
-    const hba1c = payload.hba1c !== undefined && payload.hba1c !== null && String(payload.hba1c).trim() !== ''
-      ? Number(payload.hba1c)
-      : existingPatient.hba1c;
-    const cholesterol = payload.cholesterol !== undefined && payload.cholesterol !== null && String(payload.cholesterol).trim() !== ''
-      ? Number(payload.cholesterol)
-      : existingPatient.cholesterol;
+    // Nilai yang benar-benar diukur pada evaluasi ini. Riwayat dan CDSS hanya memakai nilai
+    // terukur; nilai terakhir yang diketahui tetap disimpan pada data pasien.
+    const gdsTerukur = nilaiTerukur(payload.gds);
+    const gdpTerukur = nilaiTerukur(payload.gdp);
+    const hba1cTerukur = nilaiTerukur(payload.hba1c);
+    const kolesterolTerukur = nilaiTerukur(payload.cholesterol);
+    const gds = gdsTerukur ?? existingPatient.gds;
+    const gdp = gdpTerukur ?? existingPatient.gdp;
+    const hba1c = hba1cTerukur ?? existingPatient.hba1c;
+    const cholesterol = kolesterolTerukur ?? existingPatient.cholesterol;
     const weight = payload.weight ? normalizeNumber(payload.weight, existingPatient.weight) : existingPatient.weight;
     const recordedAt = new Date().toISOString();
     const lastUpdate = new Date().toISOString().split('T')[0];
@@ -1877,7 +1886,7 @@ export async function evaluatePatientData(patientId, payload, viewer = null) {
 
     await db.run(
       'INSERT INTO vital_history (patient_id, date, sys, dia, gds, gdp, hba1c, cholesterol, source_unit) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
-      [Number(patientId), recordedAt, sys, dia, gds, gdp ?? null, hba1c ?? null, cholesterol ?? null, sourceUnit],
+      [Number(patientId), recordedAt, sys, dia, gdsTerukur, gdpTerukur, hba1cTerukur, kolesterolTerukur, sourceUnit],
     );
 
     const generatedAlerts = evaluateHealthData(
@@ -1886,10 +1895,10 @@ export async function evaluatePatientData(patientId, payload, viewer = null) {
         ...payload,
         sys,
         dia,
-        gds,
-        gdp,
-        hba1c,
-        cholesterol,
+        gds: gdsTerukur ?? undefined,
+        gdp: gdpTerukur ?? undefined,
+        hba1c: hba1cTerukur ?? undefined,
+        cholesterol: kolesterolTerukur ?? undefined,
         weight,
       },
       source,
@@ -1908,10 +1917,10 @@ export async function evaluatePatientData(patientId, payload, viewer = null) {
         source,
         sys,
         dia,
-        gds,
-        gdp ?? null,
-        hba1c ?? null,
-        cholesterol ?? null,
+        gdsTerukur,
+        gdpTerukur,
+        hba1cTerukur,
+        kolesterolTerukur,
         payload.adherence || 'Ya',
         String(payload.notes || ''),
         String(payload.educationNotes || ''),
@@ -1932,8 +1941,8 @@ export async function evaluatePatientData(patientId, payload, viewer = null) {
       await db.run(
         `INSERT INTO alerts (
           patient_id, patient_name, level, message, source, timestamp, status,
-          action_type, recommended_action, escalation_target, recipients
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+          action_type, recommended_action, escalation_target, recipients, created_at
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
         [
           Number(patientId),
           existingPatient.name,
@@ -1946,6 +1955,7 @@ export async function evaluatePatientData(patientId, payload, viewer = null) {
           alert.recommendedAction || '',
           alert.escalationTarget || '',
           stringifyStoredArray(alert.recipients),
+          recordedAt,
         ],
       );
 

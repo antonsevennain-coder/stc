@@ -1,6 +1,7 @@
 import React from 'react';
 import { BookOpen, Calendar, HeartPulse, Pill } from 'lucide-react';
 import { formatMedicationSchedule, getMedicationAdministrationCopy, normalizeMedicationRoute } from '../medicationRoutes';
+import { labelSumberData, labelSumberObat } from '../labelTampilan';
 
 // Permintaan kontrol dipercepat tidak lagi diulang di sini: banner permanen di
 // ModulPasien sudah menampilkan aksi dan statusnya di semua layar.
@@ -42,7 +43,7 @@ export default function PatientHomeSection({
         <div className="mt-3 rounded-xl bg-gradient-to-br from-brand-600 to-brand-700 p-3 text-white">
           <div className="flex items-start justify-between gap-2">
             <div>
-              <p className="text-xs uppercase tracking-[0.12em] text-brand-100 font-bold">Fasilitas follow-up</p>
+              <p className="text-xs uppercase tracking-[0.12em] text-brand-100 font-bold">Fasilitas kontrol lanjutan</p>
               <p className="text-sm font-bold mt-0.5">{patient.followUpFacility || 'Belum ditentukan'}</p>
               <p className="text-xs text-brand-100 mt-1">{patient.appointmentDate || 'Belum ada tanggal'} {patient.appointmentTime || ''}</p>
             </div>
@@ -79,7 +80,7 @@ export default function PatientHomeSection({
                   <div className="min-w-0">
                     <p className={`text-sm font-bold truncate ${isTaken ? 'text-brand-800 line-through opacity-80' : 'text-slate-800'}`}>{normalizedMedication.name} {normalizedMedication.dose}</p>
                     <p className="text-xs text-slate-500 mt-0.5">{formatMedicationSchedule(normalizedMedication)}</p>
-                    <p className="text-xs font-semibold text-brand-700 mt-0.5">{medication.sourceLabel || 'RS discharge'}</p>
+                    <p className="text-xs font-semibold text-brand-700 mt-0.5">{labelSumberObat(medication.sourceLabel)}</p>
                   </div>
                   <span className={`rounded-full border px-2 py-0.5 text-xs font-bold ${isTaken ? 'border-brand-200 bg-white text-brand-700' : 'border-slate-200 bg-white text-slate-500'}`}>
                     {isTaken ? administrationCopy.shortPositive : 'Belum'}
@@ -99,7 +100,7 @@ export default function PatientHomeSection({
         <div className="mb-2 flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
           <p className="text-xs uppercase tracking-[0.12em] text-slate-400 font-bold">Hasil pemeriksaan terakhir</p>
           <span className="max-w-full rounded-full border border-slate-200 bg-white px-2 py-0.5 text-xs font-bold text-slate-600">
-            {latestVitalSummary?.sourceUnit || 'Sumber belum tercatat'}
+            {labelSumberData(latestVitalSummary?.sourceUnit) || 'Sumber belum tercatat'}
           </span>
         </div>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">

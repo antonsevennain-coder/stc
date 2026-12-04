@@ -3,6 +3,7 @@ import { AlertTriangle, BarChart3, Bell, Calendar, CheckSquare, ClipboardList, H
 import { getLaceAcuteAdmissionLabel, getLaceComorbidityLabel, getLaceEmergencyVisitLabel, getLaceLosRangeLabel } from '../helpers';
 import { createDefaultMedication, formatMedicationSchedule, MEDICATION_ROUTE_OPTIONS, normalizeMedicationRoute } from '../medicationRoutes';
 import Sparkline from './Sparkline';
+import { labelSumberData, labelSumberObat } from '../labelTampilan';
 
 export default function PatientDetailModal({ patient, alerts, syncLog = [], onUpdatePuskesmasMedication, onStopPuskesmasMedication, onReactivatePuskesmasMedication, onClose }) {
   if (!patient) return null;
@@ -18,7 +19,7 @@ export default function PatientDetailModal({ patient, alerts, syncLog = [], onUp
   const patientAlerts = alerts.filter((alert) => patientRecordIds.has(String(alert.patientId)));
   const sysHistory = patient.vitalHistory?.map(v => v.sys) || [];
   const diaHistory = patient.vitalHistory?.map(v => v.dia) || [];
-  const gdsHistory = patient.vitalHistory?.map(v => v.gds) || [];
+  const gdsHistory = patient.vitalHistory?.map(v => v.gds).filter((value) => value !== null && value !== undefined) || [];
   const gdpHistory = patient.vitalHistory?.map(v => v.gdp).filter((value) => value !== null && value !== undefined) || [];
   const cholesterolHistory = patient.vitalHistory?.map(v => v.cholesterol).filter((value) => value !== null && value !== undefined) || [];
   const recentVitalEntries = (patient.vitalHistory || []).slice(-5).reverse();
@@ -26,7 +27,7 @@ export default function PatientDetailModal({ patient, alerts, syncLog = [], onUp
   const dischargeChecklistCount = patient.dischargeChecklist?.length || 0;
   const educationChecklistCount = patient.educationChecklist?.length || 0;
   const careCoordinationFlags = [
-    !patient.followUpFacility ? 'Fasilitas follow-up belum tercatat' : null,
+    !patient.followUpFacility ? 'Fasilitas kontrol lanjutan belum tercatat' : null,
     !patient.caregiverName ? 'Pendamping belum tercatat' : null,
     !patient.carePlan ? 'Rencana perawatan di rumah belum diisi' : null,
     activePatientAlerts.length ? `${activePatientAlerts.length} alert masih aktif` : null,
@@ -51,7 +52,7 @@ export default function PatientDetailModal({ patient, alerts, syncLog = [], onUp
   };
   const hasWorkflowFollowUp = ['followup_active', 'resume_completed', 'closed'].includes(patient.workflowStatus);
   const followUpStatus = activePatientAlerts.length > 0
-    ? { label: 'Perlu follow-up aktif', tone: 'bg-red-500 text-white' }
+    ? { label: 'Perlu tindak lanjut aktif', tone: 'bg-red-500 text-white' }
     : appointmentDelta !== null && appointmentDelta < 0
       ? { label: 'Kontrol terlewat', tone: 'bg-orange-400 text-orange-950' }
       : latestFollowUpEntry || hasWorkflowFollowUp
@@ -171,7 +172,7 @@ export default function PatientDetailModal({ patient, alerts, syncLog = [], onUp
       .find((value) => String(value || '').trim());
 
     if (directSource) {
-      return directSource;
+      return labelSumberData(directSource);
     }
 
     const entryDateKey = getDateKey(entry?.date);
@@ -188,7 +189,7 @@ export default function PatientDetailModal({ patient, alerts, syncLog = [], onUp
     }
 
     if (patient.sourceHospital) {
-      return `${patient.sourceHospital} (RS discharge)`;
+      return `${patient.sourceHospital} (saat pulang)`;
     }
 
     return 'Sumber pemeriksaan belum tercatat';
@@ -553,7 +554,7 @@ export default function PatientDetailModal({ patient, alerts, syncLog = [], onUp
               </h4>
               <div className="space-y-2 text-sm text-slate-700">
                 <p><span className="font-semibold text-slate-500">Pendamping:</span> {patient.caregiverName || '-'} {patient.caregiverPhone ? `(${patient.caregiverPhone})` : ''}</p>
-                <p><span className="font-semibold text-slate-500">Fasilitas follow-up:</span> {patient.followUpFacility || '-'}</p>
+                <p><span className="font-semibold text-slate-500">Fasilitas kontrol lanjutan:</span> {patient.followUpFacility || '-'}</p>
                 <p><span className="font-semibold text-slate-500">Transport:</span> {patient.transportPlan || '-'}</p>
                 <p><span className="font-semibold text-slate-500">Rencana perawatan:</span> {patient.carePlan || '-'}</p>
                 <p><span className="font-semibold text-slate-500">Catatan untuk Puskesmas:</span> {patient.followUpNotes || '-'}</p>
@@ -579,7 +580,7 @@ export default function PatientDetailModal({ patient, alerts, syncLog = [], onUp
                         <p className="mt-1 text-xs text-slate-500">KRS {entry.krsDate || '-'} • MRS {entry.mrsDate || '-'} • LOS {entry.los || '-'} hari</p>
                       </div>
                       <div className="text-xs text-slate-500 sm:text-right">
-                        <p>Follow-up: <span className="font-semibold text-slate-700">{entry.followUpFacility || '-'}</span></p>
+                        <p>Tindak lanjut: <span className="font-semibold text-slate-700">{entry.followUpFacility || '-'}</span></p>
                         <p className="mt-1">Status: <span className="font-semibold text-slate-700">{entry.workflowStatus || '-'}</span></p>
                       </div>
                     </div>
@@ -691,8 +692,8 @@ export default function PatientDetailModal({ patient, alerts, syncLog = [], onUp
                   <p className="text-slate-500 mt-1">{workflowStatus.label}</p>
                 </div>
                 <div className="rounded-lg bg-slate-50 border border-slate-100 p-3">
-                  <p className="font-semibold text-slate-900">Follow-up terakhir</p>
-                  <p className="text-slate-500 mt-1">{latestFollowUpEntry ? `${latestFollowUpEntry.timestamp} • ${latestFollowUpEntry.detail}` : patient.workflowUpdatedAt ? `${formatVitalDate(patient.workflowUpdatedAt)} • ${patient.workflowNote || workflowStatus.note}` : 'Belum ada follow-up yang tercatat.'}</p>
+                  <p className="font-semibold text-slate-900">Tindak lanjut terakhir</p>
+                  <p className="text-slate-500 mt-1">{latestFollowUpEntry ? `${latestFollowUpEntry.timestamp} • ${latestFollowUpEntry.detail}` : patient.workflowUpdatedAt ? `${formatVitalDate(patient.workflowUpdatedAt)} • ${patient.workflowNote || workflowStatus.note}` : 'Belum ada tindak lanjut yang tercatat.'}</p>
                 </div>
                 <div className="rounded-lg bg-slate-50 border border-slate-100 p-3">
                   <p className="font-semibold text-slate-900">Status kontrol</p>
@@ -758,7 +759,7 @@ export default function PatientDetailModal({ patient, alerts, syncLog = [], onUp
                           <p className="font-bold text-slate-800 text-sm">{normalizeMedicationRoute(m).name} {normalizeMedicationRoute(m).dose}</p>
                           <p className="text-xs text-slate-500">{formatMedicationSchedule(normalizeMedicationRoute(m))}</p>
                           <div className="mt-1 flex flex-wrap items-center gap-2">
-                            <p className="text-[13px] font-semibold text-purple-700">Sumber: {m.sourceLabel || 'RS discharge'}</p>
+                            <p className="text-[13px] font-semibold text-purple-700">Sumber: {labelSumberObat(m.sourceLabel)}</p>
                             {String(m.sourceLabel || '').trim().toLowerCase() !== 'rs discharge' && <span className="rounded-full bg-teal-100 px-2 py-0.5 text-xs font-bold text-teal-700">Kelola di Puskesmas</span>}
                           </div>
                         </>
@@ -840,7 +841,7 @@ export default function PatientDetailModal({ patient, alerts, syncLog = [], onUp
                   <div key={entry.id} className="rounded-xl border border-teal-100 bg-teal-50 p-3">
                     <div className="flex flex-wrap items-center gap-2 text-[13px] font-bold text-teal-700">
                       <span>{formatVitalDate(entry.createdAt)}</span>
-                      <span className="rounded-full border border-teal-200 bg-white px-2 py-0.5">{entry.sourceUnit || 'Puskesmas'}</span>
+                      <span className="rounded-full border border-teal-200 bg-white px-2 py-0.5">{labelSumberData(entry.sourceUnit) || 'Puskesmas'}</span>
                       <span className="rounded-full border border-teal-200 bg-white px-2 py-0.5 text-teal-800">{therapyChangeLabelMap[entry.changeType] || entry.changeType}</span>
                     </div>
                     <p className="mt-2 text-sm font-bold text-slate-800">{entry.medicationName} {entry.dose}</p>

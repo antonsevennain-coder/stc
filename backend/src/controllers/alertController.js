@@ -10,7 +10,7 @@ export async function getAlertsController(req, res, next) {
 
 export async function resolveAlertController(req, res, next) {
   try {
-    res.json(await resolveAlert(req.params.id, req.user));
+    res.json(await resolveAlert(req.params.id, req.user, { resolutionNote: req.body.resolutionNote }));
   } catch (error) {
     next(error);
   }

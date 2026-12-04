@@ -83,7 +83,7 @@ export function getLatestVitalSummary(patient) {
     gdp: latestEntry?.gdp ?? patient?.gdp ?? '-',
     cholesterol: latestEntry?.cholesterol ?? patient?.cholesterol ?? '-',
     date: latestEntry?.date || patient?.appointmentDate || '-',
-    sourceUnit: latestEntry?.sourceUnit || (patient?.sourceHospital ? `${patient.sourceHospital} (RS discharge)` : 'Sumber belum tercatat'),
+    sourceUnit: latestEntry?.sourceUnit || (patient?.sourceHospital ? `${patient.sourceHospital} (saat pulang)` : 'Sumber belum tercatat'),
   };
 }
 

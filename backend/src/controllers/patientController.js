@@ -199,7 +199,7 @@ export async function updatePatientKaderAssignmentController(req, res, next) {
       entityId: String(patient.id),
       detail: patient.assignedKaderUsername
         ? `Kader pasien ${patient.name} diubah menjadi ${patient.assignedKaderName || patient.assignedKaderUsername}`
-        : `Assignment kader pasien ${patient.name} dilepas`,
+        : `Penugasan kader pasien ${patient.name} dilepas`,
     });
     res.json(patient);
   } catch (error) {

@@ -9,6 +9,7 @@ import {
   ShieldAlert,
 } from 'lucide-react';
 import { formatMedicationSchedule, normalizeMedicationRoute } from '../medicationRoutes';
+import { labelSumberObat } from '../labelTampilan';
 
 export default function PatientHistorySection({
   patient,
@@ -50,7 +51,7 @@ export default function PatientHistorySection({
                 </div>
                 <div className="rounded-lg bg-white p-2 border border-slate-200">
                   <p className="text-xs text-slate-500">GDS</p>
-                  <p className="mt-0.5 font-bold text-slate-800">{entry.gds}</p>
+                  <p className="mt-0.5 font-bold text-slate-800">{entry.gds ?? '-'}</p>
                 </div>
                 <div className="rounded-lg bg-white p-2 border border-slate-200">
                   <p className="text-xs text-slate-500">GDP</p>
@@ -140,7 +141,7 @@ export default function PatientHistorySection({
                       </div>
                       <div className="rounded-md bg-slate-50 px-2 py-1.5">
                         <p className="text-slate-500">GDS</p>
-                        <p className="mt-0.5 font-bold text-slate-800">{item.gds}</p>
+                        <p className="mt-0.5 font-bold text-slate-800">{item.gds ?? '-'}</p>
                       </div>
                       <div className="rounded-md bg-slate-50 px-2 py-1.5">
                         <p className="text-slate-500">GDP</p>
@@ -196,7 +197,7 @@ export default function PatientHistorySection({
               <div key={`${medication.name}-${index}`} className="rounded-xl border border-slate-200 bg-slate-50 p-2.5 text-sm text-slate-700">
                 <p className="font-bold text-slate-800">{normalizedMedication.name} {normalizedMedication.dose}</p>
                 <p className="mt-0.5 text-xs text-slate-500">{formatMedicationSchedule(normalizedMedication)}</p>
-                <p className="mt-0.5 text-xs font-semibold text-brand-700">{medication.sourceLabel || 'RS discharge'}</p>
+                <p className="mt-0.5 text-xs font-semibold text-brand-700">{labelSumberObat(medication.sourceLabel)}</p>
               </div>
             );
           })}

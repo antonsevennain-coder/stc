@@ -617,7 +617,7 @@ export default function ModulAdminUser({ users, patients, auditLogs, currentUser
                   </select>
                 )}
                 {form.role === 'kader' && !isUnitAdmin && (
-                  <p className="mt-1 text-xs text-slate-500">Daftar Puskesmas dibuat terstandar agar akun kader tidak salah unit dan tidak masuk ke assignment lintas fasilitas.</p>
+                  <p className="mt-1 text-xs text-slate-500">Daftar Puskesmas dibuat terstandar agar akun kader tidak salah unit dan tidak masuk ke penugasan lintas fasilitas.</p>
                 )}
               </div>
             </div>

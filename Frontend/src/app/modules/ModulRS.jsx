@@ -451,7 +451,7 @@ export default function ModulRS({ onDischarge, patients = [], syncLog = [], curr
   const selectedFacilityIsRecommended = Boolean(selectedFollowUpFacility && recommendedPuskesmasOptions.some((item) => item.name === selectedFollowUpFacility.name));
   const routingValidationItems = [
     { label: 'Alamat domisili lengkap', complete: Boolean(formData.addressLine && formData.addressDistrict) },
-    { label: 'Fasilitas follow-up dipilih', complete: Boolean(formData.followUpFacility) },
+    { label: 'Fasilitas kontrol lanjutan dipilih', complete: Boolean(formData.followUpFacility) },
     { label: 'Pendamping tercatat', complete: Boolean(formData.caregiverName && formData.caregiverPhone) },
     { label: 'Jadwal kontrol tersedia', complete: Boolean(formData.appointmentDate && formData.appointmentTime) },
   ];
@@ -460,7 +460,7 @@ export default function ModulRS({ onDischarge, patients = [], syncLog = [], curr
     : recommendedPuskesmasOptions.length === 0
       ? { label: 'Perlu verifikasi manual', tone: 'bg-rose-100 text-rose-700', note: 'Kecamatan belum punya peta routing otomatis. Pilih fasilitas secara manual.' }
       : selectedFacilityIsRecommended
-        ? { label: 'Presisi tinggi', tone: 'bg-emerald-100 text-emerald-700', note: 'Fasilitas follow-up sudah sesuai rekomendasi wilayah pasien.' }
+        ? { label: 'Presisi tinggi', tone: 'bg-emerald-100 text-emerald-700', note: 'Fasilitas kontrol lanjutan sudah sesuai rekomendasi wilayah pasien.' }
         : { label: 'Perlu verifikasi', tone: 'bg-amber-100 text-amber-700', note: 'Pilihan fasilitas di luar rekomendasi wilayah. Pastikan alasan rujukan jelas.' };
   const clinicalFlags = [
     Number(formData.sys) >= 160 ? 'Tekanan darah sistolik masih tinggi saat pulang' : null,
@@ -606,7 +606,7 @@ export default function ModulRS({ onDischarge, patients = [], syncLog = [], curr
     { value: 'resume_completed', label: 'Resume selesai', tone: 'bg-blue-100 text-blue-700', note: 'Resume lengkap dan siap diverifikasi unit' },
     { value: 'sync_pending', label: 'Menunggu sinkronisasi', tone: 'bg-slate-100 text-slate-700', note: 'Resume sudah dibuat tetapi log sinkronisasi belum terlihat' },
     { value: 'awaiting_puskesmas', label: 'Perlu konfirmasi Puskesmas', tone: 'bg-rose-100 text-rose-700', note: 'Pasien butuh konfirmasi layanan lanjutan' },
-    { value: 'followup_active', label: 'Tindak lanjut berjalan', tone: 'bg-emerald-100 text-emerald-700', note: 'Sudah ada follow-up aktif dari layanan lanjutan' },
+    { value: 'followup_active', label: 'Tindak lanjut berjalan', tone: 'bg-emerald-100 text-emerald-700', note: 'Sudah ada tindak lanjut aktif dari layanan lanjutan' },
     { value: 'closed', label: 'Kasus ditutup', tone: 'bg-violet-100 text-violet-700', note: 'Episode discharge selesai dipantau' },
   ];
   const rsPatientsByFacility = Object.entries(rsPatients.reduce((accumulator, patient) => {

@@ -70,7 +70,7 @@ export const dischargeSchema = z.object({
     accessAccountMode: z.enum(['none', 'pasien', 'keluarga']).optional().default('keluarga'),
     appointmentDate: z.string().min(1, 'Tanggal kontrol wajib diisi'),
     appointmentTime: z.string().min(1, 'Waktu kontrol wajib diisi'),
-    followUpFacility: z.string().min(1, 'Fasilitas follow-up wajib diisi'),
+    followUpFacility: z.string().min(1, 'Fasilitas kontrol lanjutan wajib diisi'),
     followUpOverrideReason: z.string().max(240).optional().default(''),
     transportPlan: z.string().optional().default(''),
     diet: z.string().min(1, 'Diet wajib diisi'),
@@ -103,26 +103,65 @@ export const backfillLegacyPatientAccessScopeSchema = z.object({
   ),
 });
 
+// Batas nilai wajar untuk menangkap salah ketik, bukan ambang klinis. Rentangnya sengaja lebar
+// agar tidak pernah menolak hasil ukur yang mungkin. Padanannya ada di
+// Frontend/src/app/clinicalRanges.js.
+export const BATAS_WAJAR = {
+  sys: [40, 300],
+  dia: [20, 200],
+  gds: [10, 1500],
+  gdp: [10, 1500],
+  cholesterol: [50, 1000],
+  pulse: [20, 250],
+  weight: [2, 400],
+};
+
+function pesanRentang(label, [min, max]) {
+  return `${label} di luar batas wajar (${min}–${max}). Periksa kembali hasil pengukuran.`;
+}
+
+function nilaiWajib(label, rentang) {
+  return z.coerce
+    .number({ invalid_type_error: `${label} harus berupa angka` })
+    .min(rentang[0], pesanRentang(label, rentang))
+    .max(rentang[1], pesanRentang(label, rentang));
+}
+
+// Kosong, null, atau 0 berarti tidak diukur pada saat itu.
+function nilaiOpsional(label, rentang) {
+  return z.preprocess(
+    (v) => (v === undefined || v === null || String(v).trim() === '' || Number(v) === 0 ? undefined : v),
+    z.coerce
+      .number({ invalid_type_error: `${label} harus berupa angka` })
+      .min(rentang[0], pesanRentang(label, rentang))
+      .max(rentang[1], pesanRentang(label, rentang))
+      .optional(),
+  );
+}
+
 export const evaluateSchema = z.object({
   params: z.object({
     id: z.coerce.number().int().positive(),
   }),
   query: z.object({}).default({}),
   body: z.object({
-    sys: z.coerce.number(),
-    dia: z.coerce.number(),
-    gds: z.coerce.number(),
-    gdp: z.coerce.number().optional(),
+    sys: nilaiWajib('Sistolik', BATAS_WAJAR.sys),
+    dia: nilaiWajib('Diastolik', BATAS_WAJAR.dia),
+    gds: nilaiOpsional('GDS', BATAS_WAJAR.gds),
+    gdp: nilaiOpsional('GDP', BATAS_WAJAR.gdp),
     hba1c: z.union([z.coerce.number(), z.string().length(0), z.null()]).optional(),
-    cholesterol: z.coerce.number().optional(),
-    pulse: z.coerce.number().optional(),
-    weight: z.coerce.number().optional(),
+    cholesterol: nilaiOpsional('Kolesterol', BATAS_WAJAR.cholesterol),
+    pulse: nilaiOpsional('Nadi', BATAS_WAJAR.pulse),
+    weight: nilaiOpsional('Berat badan', BATAS_WAJAR.weight),
     adherence: z.enum(['Ya', 'Tidak']).optional(),
     nonAdherenceReason: z.string().nullable().optional(),
     symptoms: z.array(z.string()).default([]),
     notes: z.string().optional(),
     educationNotes: z.string().max(1000).optional().default(''),
     source: z.string().optional(),
+  }).refine((body) => body.sys > body.dia, {
+    message: 'Sistolik harus lebih besar dari diastolik. Periksa apakah angka atas dan bawah tertukar.',
+    path: ['sys'],
   }),
 });
 

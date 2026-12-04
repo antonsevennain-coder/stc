@@ -363,7 +363,7 @@ describe('STC backend API', () => {
     expect(kaderDashboardAfterUnassign.body.patients.some((patient) => patient.name === 'Bpk. Ahmad')).toBe(false);
     expect(kaderDashboardAfterUnassign.body.syncLogs.some((entry) => (
       entry.patient === 'Bpk. Ahmad'
-      && /Assignment kader dilepas/i.test(entry.detail)
+      && /Penugasan kader dilepas/i.test(entry.detail)
     ))).toBe(true);
 
     const assignResponse = await request(app)
