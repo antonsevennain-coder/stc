@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render dokumen Markdown STC menjadi PDF A5 dan DOCX A5.
+"""Render dokumen Markdown STC menjadi PDF dan DOCX (A5 bawaan, A4 dengan opsi --a4).
 
 Diagram mermaid tidak ditulis sebagai kode, melainkan disisipkan sebagai gambar
 hasil render mermaid-cli (lihat docs/gambar/). Nama berkas gambar mengikuti pola
@@ -22,16 +22,20 @@ from docx.shared import Mm, Pt, RGBColor
 from PIL import Image as PILImage
 from reportlab.lib import colors
 from reportlab.lib.enums import TA_CENTER, TA_JUSTIFY
-from reportlab.lib.pagesizes import A5
+from reportlab.lib.pagesizes import A4, A5
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import mm as MM
 from reportlab.platypus import (
-    BaseDocTemplate, CondPageBreak, Frame, Image, ListFlowable, ListItem,
+    BaseDocTemplate, CondPageBreak, Frame, Image, KeepTogether, ListFlowable, ListItem,
     NextPageTemplate, PageBreak, PageTemplate, Paragraph, Spacer, Table, TableStyle,
 )
 from reportlab.platypus.tableofcontents import TableOfContents
 
 AKAR = Path(__file__).resolve().parent.parent
+# Ukuran halaman aktif; diubah oleh opsi --a4 pada main().
+UKURAN = A5
+# Teks tanda air diagonal di setiap halaman; diisi lewat opsi --tanda-air.
+TANDA_AIR = None
 GAMBAR = AKAR / 'docs' / 'gambar'
 
 BODY, BOLD, ITALIC = 'Times-Roman', 'Times-Bold', 'Times-Italic'
@@ -112,6 +116,7 @@ def baca_blok(md_path):
     """Ubah Markdown menjadi daftar blok sederhana."""
     baris = md_path.read_text(encoding='utf-8').split('\n')
     blok, i, nomor_diagram = [], 0, 0
+    lebar_kolom_berikut = None
 
     while i < len(baris):
         b = baris[i]
@@ -133,6 +138,24 @@ def baca_blok(md_path):
                     print(f'  ! gambar diagram tidak ditemukan: {gambar.name}')
             continue
 
+        m_gambar = re.match(r'^!\[(.*?)\]\((.+?)\)\s*$', b.strip())
+        if m_gambar:
+            path = (md_path.parent / m_gambar.group(2)).resolve()
+            if path.exists():
+                blok.append(('img', str(path)))
+                if m_gambar.group(1):
+                    blok.append(('caption', m_gambar.group(1)))
+            else:
+                print(f'  ! gambar tidak ditemukan: {m_gambar.group(2)}')
+            i += 1
+            continue
+
+        m_lebar = re.match(r'^<!--\s*lebar-kolom:\s*([\d.,\s]+)-->\s*$', b.strip())
+        if m_lebar:
+            lebar_kolom_berikut = [float(x) for x in m_lebar.group(1).split(',') if x.strip()]
+            i += 1
+            continue
+
         if b.startswith('|') and i + 1 < len(baris) and re.match(r'^\|[\s:|-]+\|$', baris[i + 1]):
             tabel = []
             while i < len(baris) and baris[i].startswith('|'):
@@ -140,7 +163,8 @@ def baca_blok(md_path):
                     sel = [s.strip() for s in baris[i].strip().strip('|').split('|')]
                     tabel.append(sel)
                 i += 1
-            blok.append(('table', tabel))
+            blok.append(('table', {'baris': tabel, 'lebar': lebar_kolom_berikut}))
+            lebar_kolom_berikut = None
             continue
 
         if re.match(r'^#{1,4} ', b):
@@ -190,6 +214,16 @@ def baca_blok(md_path):
     return blok
 
 
+def gabung_keterangan(blok):
+    hasil = []
+    for jenis, isi in blok:
+        if jenis == 'caption' and hasil and hasil[-1][0] == 'img' and isinstance(hasil[-1][1], str):
+            hasil[-1] = ('img', (hasil[-1][1], isi))
+        else:
+            hasil.append((jenis, isi))
+    return hasil
+
+
 def pisah_sampul(blok):
     """Ambil judul dan tabel metadata pertama untuk halaman sampul."""
     judul, meta, sisa = '', [], []
@@ -198,7 +232,7 @@ def pisah_sampul(blok):
             judul = isi
             continue
         if judul and not meta and jenis == 'table':
-            meta = [b for b in isi if len(b) >= 2 and b[0]]
+            meta = [b for b in isi['baris'] if len(b) >= 2 and b[0]]
             continue
         sisa.append((jenis, isi))
     if judul:
@@ -232,11 +266,30 @@ class DokumenPDF(BaseDocTemplate):
             self.notify('TOCEntry', (1, f.getPlainText(), halaman))
 
 
+def gambar_tanda_air(canvas):
+    lebar, tinggi = UKURAN
+    canvas.saveState()
+    canvas.setFillColor(colors.HexColor('#dc2626'))
+    canvas.setFillAlpha(0.13)
+    canvas.setFont(SANS_BOLD, 30 if UKURAN == A4 else 22)
+    canvas.translate(lebar / 2, tinggi / 2)
+    canvas.rotate(45)
+    canvas.drawCentredString(0, 0, TANDA_AIR)
+    canvas.restoreState()
+    canvas.saveState()
+    canvas.setFillColor(colors.HexColor('#b91c1c'))
+    canvas.setFont(SANS_BOLD, 7.5)
+    canvas.drawCentredString(lebar / 2, tinggi - 7 * MM, TANDA_AIR)
+    canvas.restoreState()
+
+
 def hias(canvas, doc, bernomor=True):
+    if TANDA_AIR:
+        gambar_tanda_air(canvas)
     if not bernomor:
         return
     canvas.saveState()
-    lebar, tinggi = A5
+    lebar, tinggi = UKURAN
     canvas.setFont(SANS, 7)
     canvas.setFillColor(ABU)
     canvas.drawString(16 * MM, tinggi - 11 * MM, doc.judul_berjalan[:70])
@@ -248,7 +301,7 @@ def hias(canvas, doc, bernomor=True):
     canvas.restoreState()
 
 
-def flowable_tabel(tabel, lebar_isi):
+def flowable_tabel(tabel, lebar_isi, lebar_persen=None):
     kepala, *isi = tabel
     kolom = max(len(kepala), max((len(b) for b in isi), default=0))
     data = []
@@ -256,17 +309,34 @@ def flowable_tabel(tabel, lebar_isi):
         brs = list(brs) + [''] * (kolom - len(brs))
         gaya = S['sel_kepala'] if idx == 0 else S['sel']
         data.append([Paragraph(ke_markup(s), gaya) for s in brs])
-    # Lebar kolom mengikuti panjang isi, bukan dibagi rata: kolom angka tidak perlu
-    # selebar kolom uraian.
-    bobot = []
+    # Lebar kolom: setiap kolom lebih dulu dijamin cukup untuk kata terpanjangnya
+    # (kata tidak bisa dipenggal), sisanya dibagi menurut panjang rata-rata isi.
+    def bersih(s):
+        return re.sub(r'[*`~]', '', s or '')
+
+    def kata_terpanjang(k):
+        kata = [w for b in [kepala] + isi for w in bersih(b[k] if k < len(b) else '').split()]
+        return max((len(w) for w in kata), default=4)
+
+    minimum = []
+    rata = []
     for k in range(kolom):
-        panjang = [len(re.sub(r'[*`~]', '', (b[k] if k < len(b) else ''))) for b in [kepala] + isi]
-        bobot.append(max(4, sum(panjang) / len(panjang), min(len(str(kepala[k])) if k < len(kepala) else 4, 18)))
-    total = sum(bobot)
-    minimum, maksimum = 0.10, 0.62
-    proporsi = [min(maksimum, max(minimum, b / total)) for b in bobot]
-    skala = sum(proporsi)
-    lebar_kolom = [lebar_isi * p / skala for p in proporsi]
+        # 1,75 mm per huruf pada 8,2 pt, ditambah 3 mm padding sel.
+        minimum.append(min((kata_terpanjang(k) * 1.75 + 3) * MM, lebar_isi * 0.45))
+        panjang = [len(bersih(b[k] if k < len(b) else '')) for b in [kepala] + isi]
+        rata.append(max(4, sum(panjang) / len(panjang)))
+
+    if sum(minimum) > lebar_isi:
+        skala = lebar_isi / sum(minimum)
+        lebar_kolom = [m * skala for m in minimum]
+    else:
+        sisa = lebar_isi - sum(minimum)
+        total_rata = sum(rata)
+        lebar_kolom = [m + sisa * (r / total_rata) for m, r in zip(minimum, rata)]
+
+    if lebar_persen and len(lebar_persen) == kolom:
+        total_persen = sum(lebar_persen)
+        lebar_kolom = [lebar_isi * p / total_persen for p in lebar_persen]
     t = Table(data, colWidths=lebar_kolom, repeatRows=1)
     t.setStyle(TableStyle([
         ('VALIGN', (0, 0), (-1, -1), 'TOP'),
@@ -292,16 +362,16 @@ def flowable_gambar(path, lebar_isi, tinggi_isi):
 
 
 def bangun_pdf(md_path, keluaran, judul, meta, blok, offset=0):
-    doc = DokumenPDF(str(keluaran), pagesize=A5, leftMargin=16 * MM, rightMargin=16 * MM,
+    doc = DokumenPDF(str(keluaran), pagesize=UKURAN, leftMargin=16 * MM, rightMargin=16 * MM,
                      topMargin=16 * MM, bottomMargin=16 * MM, title=judul,
                      author='Minanton, S.Kep., Ns., M.Kep.')
     doc.offset_halaman = offset
     doc.judul_berjalan = judul
-    lebar_isi = A5[0] - 32 * MM
-    tinggi_isi = A5[1] - 36 * MM
+    lebar_isi = UKURAN[0] - 32 * MM
+    tinggi_isi = UKURAN[1] - 36 * MM
 
     doc.addPageTemplates([
-        PageTemplate(id='depan', frames=[Frame(16 * MM, 16 * MM, lebar_isi, A5[1] - 32 * MM)],
+        PageTemplate(id='depan', frames=[Frame(16 * MM, 16 * MM, lebar_isi, UKURAN[1] - 32 * MM)],
                      onPage=lambda c, d: hias(c, d, False)),
         PageTemplate(id='isi', frames=[Frame(16 * MM, 16 * MM, lebar_isi, tinggi_isi)],
                      onPage=lambda c, d: hias(c, d, True)),
@@ -346,12 +416,23 @@ def bangun_pdf(md_path, keluaran, judul, meta, blok, offset=0):
                                        leftIndent=14, bulletDedent=10, spaceAfter=5))
         elif jenis == 'table':
             cerita.append(Spacer(1, 2 * MM))
-            cerita.append(flowable_tabel(isi, lebar_isi))
+            cerita.append(flowable_tabel(isi['baris'], lebar_isi, isi['lebar']))
             cerita.append(Spacer(1, 3 * MM))
         elif jenis == 'img':
             cerita.append(CondPageBreak(60 * MM))
-            cerita.append(flowable_gambar(isi, lebar_isi, tinggi_isi - 12 * MM))
+            if isinstance(isi, tuple):
+                # Gambar dan keterangannya dijaga tetap satu halaman.
+                path, keterangan = isi
+                cerita.append(KeepTogether([
+                    flowable_gambar(path, lebar_isi, tinggi_isi - 20 * MM),
+                    Spacer(1, 2 * MM),
+                    Paragraph(ke_markup(keterangan), S['gambar_ket']),
+                ]))
+            else:
+                cerita.append(flowable_gambar(isi, lebar_isi, tinggi_isi - 12 * MM))
             cerita.append(Spacer(1, 4 * MM))
+        elif jenis == 'caption':
+            cerita.append(Paragraph(ke_markup(isi), S['gambar_ket']))
         elif jenis == 'hr':
             cerita.append(Spacer(1, 3 * MM))
 
@@ -388,7 +469,8 @@ def tulis_inline(paragraf, teks):
 def bangun_docx(keluaran, judul, meta, blok):
     doc = Document()
     bagian = doc.sections[0]
-    bagian.page_width, bagian.page_height = Mm(148), Mm(210)
+    lebar_mm, tinggi_mm = (210, 297) if UKURAN == A4 else (148, 210)
+    bagian.page_width, bagian.page_height = Mm(lebar_mm), Mm(tinggi_mm)
     for sisi in ('left_margin', 'right_margin', 'top_margin', 'bottom_margin'):
         setattr(bagian, sisi, Mm(16))
 
@@ -396,6 +478,14 @@ def bangun_docx(keluaran, judul, meta, blok):
     normal.font.name = 'Times New Roman'
     normal.font.size = Pt(10)
     normal.paragraph_format.space_after = Pt(5)
+
+    if TANDA_AIR:
+        kepala_docx = bagian.header.paragraphs[0]
+        kepala_docx.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        run_tanda = kepala_docx.add_run(TANDA_AIR)
+        run_tanda.bold = True
+        run_tanda.font.size = Pt(9)
+        run_tanda.font.color.rgb = RGBColor(0xB9, 0x1C, 0x1C)
 
     kaki = bagian.footer.paragraphs[0]
     kaki.alignment = WD_ALIGN_PARAGRAPH.RIGHT
@@ -419,7 +509,7 @@ def bangun_docx(keluaran, judul, meta, blok):
             tulis_inline(sel[1].paragraphs[0], nilai)
     doc.add_page_break()
 
-    lebar_isi = Mm(148 - 32)
+    lebar_isi = Mm(lebar_mm - 32)
     for jenis, isi in blok:
         if jenis in ('h1', 'h2', 'h3'):
             tingkat = {'h1': 1, 'h2': 2, 'h3': 3}[jenis]
@@ -439,8 +529,14 @@ def bangun_docx(keluaran, judul, meta, blok):
             gaya = 'List Number' if jenis == 'ol' else 'List Bullet'
             for b in isi:
                 tulis_inline(doc.add_paragraph(style=gaya), b)
+        elif jenis == 'caption':
+            p = doc.add_paragraph()
+            p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+            run = p.add_run(isi)
+            run.italic = True
+            run.font.size = Pt(8.5)
         elif jenis == 'table':
-            kepala, *baris = isi
+            kepala, *baris = isi['baris']
             kolom = max(len(kepala), max((len(b) for b in baris), default=0))
             t = doc.add_table(rows=1, cols=kolom)
             t.style = 'Table Grid'
@@ -457,6 +553,9 @@ def bangun_docx(keluaran, judul, meta, blok):
                             run.font.size = Pt(8)
             doc.add_paragraph()
         elif jenis == 'img':
+            keterangan_docx = None
+            if isinstance(isi, tuple):
+                isi, keterangan_docx = isi
             with PILImage.open(isi) as im:
                 w, h = im.size
             lebar = lebar_isi
@@ -467,6 +566,12 @@ def bangun_docx(keluaran, judul, meta, blok):
             p = doc.add_paragraph()
             p.alignment = WD_ALIGN_PARAGRAPH.CENTER
             p.add_run().add_picture(isi, width=lebar)
+            if keterangan_docx:
+                k = doc.add_paragraph()
+                k.alignment = WD_ALIGN_PARAGRAPH.CENTER
+                run = k.add_run(keterangan_docx)
+                run.italic = True
+                run.font.size = Pt(8.5)
 
     doc.save(str(keluaran))
 
@@ -474,12 +579,20 @@ def bangun_docx(keluaran, judul, meta, blok):
 # ----------------------------------------------------------------------------- main
 
 def main(argv):
+    global UKURAN, TANDA_AIR
+    if '--tanda-air' in argv:
+        i = argv.index('--tanda-air')
+        TANDA_AIR = argv[i + 1]
+        argv = argv[:i] + argv[i + 2:]
+    if '--a4' in argv:
+        UKURAN = A4
+        argv = [a for a in argv if a != '--a4']
     if not argv:
         print(__doc__)
         return 1
     for arg in argv:
         md = Path(arg).resolve()
-        blok = baca_blok(md)
+        blok = gabung_keterangan(baca_blok(md))
         judul, meta, sisa = pisah_sampul(blok)
         pdf = md.with_suffix('.pdf')
         docx = md.with_suffix('.docx')

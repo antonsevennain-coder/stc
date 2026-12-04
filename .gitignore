@@ -41,3 +41,19 @@ backend/tests/tmp/
 docs/*.pdf
 docs/*.docx
 docs/gambar/*.png
+
+# Virtualenv untuk perkakas dokumen (tools/render-dokumen.py)
+.venv-docs/
+
+# Tangkapan layar prototipe — dibuat ulang lewat tools/tangkap-layar-prototipe.sh
+docs/gambar/prototipe/
+# Lembar isian validasi pakar berisi data pribadi pakar; jangan masuk repositori
+docs/validasi/
+# Simulasi penilaian AI — dibuat ulang lewat tools/simulasi-pakar-ai.py
+docs/validasi-simulasi/
+# Dokumen workshop memuat nama, usia, dan jabatan peserta; simpan di luar repositori
+docs/STC_DOKUMEN_WORKSHOP.md
+
+# Salinan APK siap pasang; dibangun ulang dari sumber
+rilis-apk/
+*.apk
